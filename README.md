@@ -43,11 +43,10 @@ Le projet repose sur une architecture orientée objet organisée autour de plusi
 Le diagramme UML global présente les principales classes, interfaces,
 relations d'héritage, compositions, agrégations et associations du projet.
 
-[![Diagramme UML du projet](docs/UML_Jeu_Aventure_Tres_Clair.png)](docs/UML_Jeu_Aventure_Tres_Clair.pdf)
-
 > Cliquez sur l'image pour ouvrir le diagramme UML complet en PDF.
 
-📄 [Voir le diagramme UML en PDF](docs/UML_Jeu_Aventure_Tres_Clair.pdf)
+📄 [Voir le diagramme UML en PDF](Docs/UML_Jeu_Aventure_Tres_Clair.pdf)
+📄 [Voir le diagramme UML en PNG](Docs/UML_Jeu_Aventure_Tres_Clair.png)
 
 ## Structure du projet
 
