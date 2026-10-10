@@ -23,8 +23,6 @@ public class Configuration {
         setProbabiliteTouche(probabiliteTouche);
     }
 
-    // GETTERS
-
     public int getPvJoueur() {
         return this.pvJoueur;
     }
@@ -48,8 +46,6 @@ public class Configuration {
     public double getProbabiliteTouche() {
         return this.probabiliteTouche;
     }
-
-    // SETTERS
 
     public void setPvJoueur(int pvJoueur) {
         if (pvJoueur <= 0) {
