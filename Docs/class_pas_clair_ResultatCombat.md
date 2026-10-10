@@ -4,7 +4,7 @@ La classe `ResultatCombat` représente le résultat d'un combat.
 
 ## Diagramme UML
 
-```text
+```text..
 ┌────────────────────────────────┐
 │        ResultatCombat          │
 ├────────────────────────────────┤
