@@ -1,24 +1,22 @@
 # Jeu d'Aventure — Projet POO
 
-Projet réalisé dans le cadre du cours de Programmation Orientée Objet.
+Projet réalisé dans le cadre du cours de **Programmation Orientée Objet (POO)**.
 
-Le projet consiste à développer un jeu d'aventure dans lequel un joueur
-explore une maison composée de plusieurs salles, collecte des objets,
-combat des monstres et interagit avec différents personnages.
+Le projet consiste à développer un jeu d'aventure dans lequel un joueur explore une maison composée de plusieurs salles, collecte des objets, combat des monstres et interagit avec différents personnages.
 
 ## Fonctionnalités principales
 
 Le jeu permet notamment de :
 
-- explorer différentes salles ;
-- se déplacer entre les salles à travers des portes ;
-- ramasser et utiliser différents objets ;
-- gérer un inventaire ;
-- combattre des monstres ;
-- utiliser des armes et de la nourriture ;
-- ouvrir certaines portes à l'aide de clés ;
-- interagir avec des personnages secondaires ;
-- gérer les conditions de victoire et de défaite.
+- Explorer différentes salles ;
+- Se déplacer entre les salles à travers des portes ;
+- Ramasser et utiliser différents objets ;
+- Gérer un inventaire ;
+- Combattre des monstres ;
+- Utiliser des armes et de la nourriture ;
+- Ouvrir certaines portes à l'aide de clés ;
+- Interagir avec des personnages secondaires ;
+- Gérer les conditions de victoire et de défaite.
 
 ## Architecture du projet
 
@@ -36,17 +34,20 @@ Le projet repose sur une architecture orientée objet organisée autour de plusi
 - `Objet` : classe abstraite représentant les objets du jeu ;
 - `Arme`, `Nourriture`, `Cle` et `Tresor` : différents types d'objets ;
 - `StrategieCombat` : interface permettant de définir la stratégie de combat ;
-- `GameController` et `GameView` : gestion de l'interface selon une architecture MVC.
+- `CombatTourParTour` : implémentation de la stratégie de combat au tour par tour ;
+- `ResultatCombat` : représente le résultat d'un combat ;
+- `Configuration` : gestion de la configuration du jeu ;
+- `EtatJeu` : représente l'état actuel du jeu ;
+- `GameController` : contrôleur du jeu selon l'architecture MVC ;
+- `Gameview` et `TextView` : gestion de l'affichage et de l'interface utilisateur.
 
 ## Diagramme UML
 
-Le diagramme UML global présente les principales classes, interfaces,
-relations d'héritage, compositions, agrégations et associations du projet.
+Le diagramme UML global présente les principales classes, interfaces, relations d'héritage, compositions, agrégations et associations du projet.
 
-> Cliquez sur l'image pour ouvrir le diagramme UML complet en PDF.
+📄 [Voir le diagramme UML en PDF](docs/UML_Jeu_Aventure_Tres_Clair.pdf)
 
-📄 [Voir le diagramme UML en PDF](Docs/UML_Jeu_Aventure_Tres_Clair.pdf)
-📄 [Voir le diagramme UML en PNG](Docs/UML_Jeu_Aventure_Tres_Clair.png)
+📄 [Voir le diagramme UML en PNG](docs/UML_Jeu_Aventure_Tres_Clair.png)
 
 ## Structure du projet
 
@@ -57,4 +58,16 @@ POO_projetct/
 │   ├── UML_Jeu_Aventure_Tres_Clair.png
 │   └── UML_Jeu_Aventure_Tres_Clair.pdf
 ├── src/
+│   ├── AdventureGame.java
+│   ├── CombatTourParTour.java
+│   ├── Configuration.java
+│   ├── EtatJeu.java
+│   ├── GameController.java
+│   ├── Gameview.java
+│   ├── ResultatCombat.java
+│   ├── StrategieCombat.java
+│   └── TextView.java
 └── ...
+```
+
+*La structure présente les fichiers actuellement visibles dans le dossier `src/`. Les autres classes seront ajoutées progressivement.*
