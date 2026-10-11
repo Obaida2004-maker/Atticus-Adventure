@@ -1,0 +1,111 @@
+public class AdvetureGame{
+    private Maison maison;
+    private Joueur joueur;
+    private Configuration configuration;
+    private StrategieCombat strategieCombat;
+    private EtatJeu etat;
+    public AdvetureGame(Maison maison , Joueur joueur,
+       Configuration configuration,StrategieCombat strategieCombat){
+        this.maison=maison;
+        this.joueur=joueur;
+        this.configuration=configuration;
+        this.strategieCombat=strategieCombat;
+        this.etat=EtatJeu.EN_COURS;
+       }
+       public void commencer(){
+          this.etat = EtatJeu.EN_COURS;
+          this.joueur.setSalleActuelle(maison.getSalleDepart());
+       }
+
+       public boolean deplacer(Direction d){
+        if(this.etat != EtatJeu.EN_COURS) return false;
+        boolean success = this.joueur.seDeplacer(d);
+        if (success) verifierVictoire();
+    
+        return success;
+       }
+
+       public boolean ramasser(Objet o){
+    
+            if(etat!=Etatjeu.EN_Cours){
+                    return false;
+
+                }
+            Salle salle=joueur.getSalleActuelle();
+
+            if(!salle.getObjets().contains){
+                return false;
+            }
+
+            salle.retirerObjet(o);
+
+            verifierVictoire();
+
+
+            return true;
+    }
+       public ResultatCombat combattre(Monstre m){
+            if(etat!=Etatjeu.EN_Cours){
+                throw new IllegalStateException("JEU EST TERMINE!!");
+
+            }
+
+            ResultatCombat res = strategieCombat.combattre(this.joueur,m,this.joueur.getSalleActuelle().getPersonnagesSec());
+            verifierVictoire();
+            return res;
+        
+       }
+       public void consommer(Nourriture n){
+            if(this.etat!=Etatjeu.EN_Cours){
+                throw new IllegalStateException("JEU EST TERMINE!!");
+            }
+
+            if(n==null || !joueur.getSac().contient(n)){
+                return;
+            }
+
+            joueur.consommer(n);
+       }
+       public boolean ouvrirPorte(Direction d){
+         if(etat!=Etatjeu.EN_Cours){
+                return false;
+            }
+
+            Porte porte=joueur.getSalleActuelle().getPorte(d);
+
+            if(porte==null){
+                return false;
+            }
+
+            if(!porte.estVerrouillee()){
+                return true;
+            }
+
+            return joueur.utiliserCle(porte);
+
+       }
+
+       public boolean verifierVictoire() {
+            if (etat == EtatJeu.VICTOIRE) return true;
+
+            if (etat == EtatJeu.DEFAITE) return false;
+
+            if (!joueur.estVivant()) {
+                etat = EtatJeu.DEFAITE;
+                return false;
+            }
+            if (joueur.possedeTresor() && maison.estSortie(joueur.getSalleActuelle())) {
+                etat = EtatJeu.VICTOIRE;
+                return true;
+            }
+            return false;
+        }
+
+       public boolean estTermine(){
+            return etat == EtatJeu.VICTOIRE || etat == EtatJeu.DEFAITE;
+        }
+        
+
+
+
+}
