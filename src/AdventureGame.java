@@ -1,10 +1,10 @@
-public class AdvetureGame{
+public class AdventureGame{
     private Maison maison;
     private Joueur joueur;
     private Configuration configuration;
     private StrategieCombat strategieCombat;
     private EtatJeu etat;
-    public AdvetureGame(Maison maison , Joueur joueur,
+    public AdventureGame(Maison maison , Joueur joueur,
        Configuration configuration,StrategieCombat strategieCombat){
         this.maison=maison;
         this.joueur=joueur;
