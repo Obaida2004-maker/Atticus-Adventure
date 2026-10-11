@@ -1,5 +1,5 @@
 public class GameController{
-    private AdvetureGame model;
+    private AdventureGame model;
     private Gameview view;
     
     public GameController(AdventureGame model, GameView view) {
@@ -79,7 +79,7 @@ public class GameController{
         for (Objet elem : s.getObjets()) {
 
             if(commande.equalsIgnoreCase(elem.getNom())){
-                boolean reussi=model.rammasser(elem);
+                boolean reussi=model.ramasser(elem);
                 if(reussi){
                     view.afficherMessage("objet ramasser : "+elem.getNom());
 
@@ -99,37 +99,33 @@ public class GameController{
 
     private void traiterCombat(String cmd) {
 
-        String attaquant = cmd.toLowerCase();
+        String[] mots = cmd.trim().split("\\s+", 2);
 
-        String[] mots =attaquant.split(" ");
-
-        if(mots.length!=2){
+        if (mots.length < 2) {
             view.afficherMessage("Utilisation : attaquer <nom>");
             return;
         }
 
-        attaquant=mots[1];
+        String attaquant = mots[1];
 
-         for(Monstre m: model.getJoueur().getSalleActulle().getMonstres()){
-            if(attaquant.equalsIgnoreCase(m.getNom())){
-                if(m.estVivant()){
-                    ResultatCombat res=model.combattre(m);
-                    view.afficherCombat(res);
-                    return;
-                }else{
-                    view.afficherMessage("Ce Monstre est deja mort");
+        Salle salle = model.getJoueur().getSalleActuelle();
+
+        for (Monstre m : salle.getMonstres()) {
+
+            if (attaquant.equalsIgnoreCase(m.getNom())) {
+
+                if (!m.estVivant()) {
+                    view.afficherMessage("Ce monstre est déjà mort");
                     return;
                 }
 
+                ResultatCombat res = model.combattre(m);
+                view.afficherCombat(res);
+                return;
             }
+        }
 
-            view.afficherMessage("CE MONSTRE EST INTROUVABLE DANS CETTE SALLE");
-         }
-
-
-
-
-
+        view.afficherMessage("Monstre introuvable dans cette salle");
     }
 
     private void traiterInventaire(String cmd) { 
