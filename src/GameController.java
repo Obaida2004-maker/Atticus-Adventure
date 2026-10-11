@@ -10,7 +10,7 @@ public class GameController{
     public void demarrer() {
         model.commencer();
         view.afficherMessage("Bienvenue, a notre jeu d'aventure!!");
-        while(!model.estTermine){
+        while(!model.estTermine()){
             traiterCommande(view.lireCommande());
         }
         System.out.println("Fin de Jeu");
