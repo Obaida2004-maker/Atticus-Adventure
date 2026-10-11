@@ -1,7 +1,7 @@
 /**
  * Etatjeu
  */
-public enum Etatjeu {
+public enum EtatJeu {
 
     EN_Cours,
     VICTOIRE,

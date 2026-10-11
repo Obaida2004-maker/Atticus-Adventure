@@ -27,13 +27,13 @@ public class AdventureGame{
 
        public boolean ramasser(Objet o){
     
-            if(etat!=Etatjeu.EN_Cours){
+            if(etat!=EtatJeu.EN_Cours){
                     return false;
 
                 }
             Salle salle=joueur.getSalleActuelle();
 
-            if(!salle.getObjets().contains){
+            if(!salle.getObjets().contains(o)){
                 return false;
             }
 
@@ -45,7 +45,7 @@ public class AdventureGame{
             return true;
     }
        public ResultatCombat combattre(Monstre m){
-            if(etat!=Etatjeu.EN_Cours){
+            if(etat!=EtatJeu.EN_Cours){
                 throw new IllegalStateException("JEU EST TERMINE!!");
 
             }
@@ -56,7 +56,7 @@ public class AdventureGame{
         
        }
        public void consommer(Nourriture n){
-            if(this.etat!=Etatjeu.EN_Cours){
+            if(this.etat!=EtatJeu.EN_Cours){
                 throw new IllegalStateException("JEU EST TERMINE!!");
             }
 
@@ -67,7 +67,7 @@ public class AdventureGame{
             joueur.consommer(n);
        }
        public boolean ouvrirPorte(Direction d){
-         if(etat!=Etatjeu.EN_Cours){
+         if(etat!=EtatJeu.EN_Cours){
                 return false;
             }
 
