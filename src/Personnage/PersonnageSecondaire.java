@@ -6,8 +6,8 @@ public class Personnage extends Personnage {
     private Camp campReel;
     private boolean campRevele;
 
-    public personnage(String nom,int pointsVie, int pointsVieMax, Arme armeEquipee, Camp campReel) {
-        super(nom, pointsVie, pointsVieMax, armeEquipee);
+    public personnage(String nom,int pointsVieMax, Arme armeEquipee, Camp campReel) {
+        super(nom, pointsVieMax, armeEquipee);
         this.campReel = campReel;
         this.campRevele = false;
     }

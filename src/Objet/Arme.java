@@ -1,5 +1,6 @@
 import Objet.Objet.Objet;
-import java.util.Random
+import java.util.Random;
+import Configuration.*;
 
 
 public class Arme extends Objet {
@@ -12,6 +13,13 @@ public class Arme extends Objet {
         this.degats = degats;
         this.precision = precision;
         this.r =  = new Random();
+    }
+
+    public ArmeHand(String id) {
+        super(id, "Poings", "A mains nu")
+        this.degats = Configuration.degatsSansArme;
+        this.precision = Configuration.probabiliteTouche;
+        this.r = new Random();
     }
 
 

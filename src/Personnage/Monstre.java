@@ -1,10 +1,11 @@
 import Personnage.Personnage.Personnage;
+import Objet.Arme.*;
 
 public class Monstre extends Personnage {
     private int agressivite;
 
-    public monstre(String nom,int pointsVie, int pointsVieMax, int agressivite) {
-        super(nom, pointsVie, pointsVieMax, armeEquipee);
+    public monstre(String nom, int pointsVieMax, Arme armeEquipee, int agressivite) {
+        super(nom, pointsVieMax, armeEquipee);
         this.agressivite = agressivite;
     }
 

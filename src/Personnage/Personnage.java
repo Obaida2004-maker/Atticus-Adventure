@@ -1,14 +1,14 @@
 import Objet.Arme.Arme;
 
 abstract class personnage {
-    private String nom;
+    private final String nom;
     private int pointsVie;
-    private int final pointsVieMax;
+    private final int pointsVieMax;
     private Arme armeEquipee;
 
-    public personnage(String nom,int pointsVie, int pointsVieMax, Arme armeEquipee) {
+    public personnage(String nom, int pointsVieMax, Arme armeEquipee) {
         this.nom = nom;
-        this.pointsVie = pointsVie;
+        this.pointsVie = pointsVieMax;
         this.pointsVieMax = pointsVieMax;
         this.armeEquipee = armeEquipee;
     }
