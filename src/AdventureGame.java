@@ -25,10 +25,65 @@ public class AdvetureGame{
         return success;
        }
 
-       public boolean ramasser(Objet o){return true;}
-       public ResultatCombat combattre(Monstre m){}
-       public void consommer(Nourriture n){}
-       public boolean ouvrirPorte(Direction d){return true;}
+       public boolean ramasser(Objet o){
+    
+            if(etat!=Etatjeu.EN_Cours){
+                    return false;
+
+                }
+            Salle salle=joueur.getSalleActuelle();
+
+            if(!salle.getObjets().contains){
+                return false;
+            }
+
+            salle.retirerObjet(o);
+
+            verifierVictoire();
+
+
+            return true;
+    }
+       public ResultatCombat combattre(Monstre m){
+            if(etat!=Etatjeu.EN_Cours){
+                throw new IllegalStateException("JEU EST TERMINE!!");
+
+            }
+
+            ResultatCombat res = strategieCombat.combattre(this.joueur,m,this.joueur.getSalleActuelle().getPersonnagesSec());
+            verifierVictoire();
+            return res;
+        
+       }
+       public void consommer(Nourriture n){
+            if(this.etat!=Etatjeu.EN_Cours){
+                throw new IllegalStateException("JEU EST TERMINE!!");
+            }
+
+            if(n==null || !joueur.getSac().contient(n)){
+                return;
+            }
+
+            joueur.consommer(n);
+       }
+       public boolean ouvrirPorte(Direction d){
+         if(etat!=Etatjeu.EN_Cours){
+                return false;
+            }
+
+            Porte porte=joueur.getSalleActuelle().getPorte(d);
+
+            if(porte==null){
+                return false;
+            }
+
+            if(!porte.estVerrouillee()){
+                return true;
+            }
+
+            return joueur.utiliserCle(porte);
+
+       }
 
        public boolean verifierVictoire() {
             if (etat == EtatJeu.VICTOIRE) return true;
