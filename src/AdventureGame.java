@@ -54,6 +54,12 @@ public class AdventureGame{
                 throw new IllegalStateException("JEU EST TERMINE!!");
 
             }
+            Salle salle = joueur.getSalleActuelle();
+
+            if (m == null || !salle.getMonstres().contains(m)
+                    || !m.estVivant()) {
+                throw new IllegalArgumentException("Monstre invalide");
+            }
 
             ResultatCombat res = strategieCombat.combattre(this.joueur,m,this.joueur.getSalleActuelle().getPersonnagesSec());
             verifierVictoire();
