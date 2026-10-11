@@ -10,7 +10,6 @@ public class Nourriture extends Objet {
 
     public void consommer(Joueur p) {
         p.soigner(pointsSoin);
-        p.sac.retirer(this);
     }
 
 }
