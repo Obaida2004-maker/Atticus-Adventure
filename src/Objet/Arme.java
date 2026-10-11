@@ -5,12 +5,13 @@ import java.util.Random
 public class Arme extends Objet {
     private int degats;
     private double precision;
-    private Random r = new Random();
+    private Random r;
 
-    public Arme() {
-        super.id = id;
-        super.nom = nom;
-        super.description = description;
+    public Arme(String id, String nom, String description, int degats, double precision) {
+        super(id, nom, description);
+        this.degats = degats;
+        this.precision = precision;
+        this.r =  = new Random();
     }
 
 

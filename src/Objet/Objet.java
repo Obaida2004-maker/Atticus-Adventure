@@ -1,10 +1,13 @@
-
 abstract class Objet {
     private final String id;
     private final String nom;
     private final String description;
 
-
+    public Object(String id, String nom, String description) {
+        this.id = id;
+        this.nom = nom;
+        this.description = description;
+    }
 
     public String getId() {
         return this.id;

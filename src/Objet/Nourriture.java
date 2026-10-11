@@ -4,10 +4,8 @@ public class Nourriture extends Objet {
     private int pointsSoin;
 
     public Nourriture(String id, String nom, String description, int pointsSoin) {
+        super(id, nom, description);
         this.pointsSoin = pointsSoin;
-        super.id = id;
-        super.nom = nom;
-        super.description = description;
     }
 
     public void consommer(Joueur p) {
