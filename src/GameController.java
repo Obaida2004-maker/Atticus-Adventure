@@ -2,7 +2,7 @@ public class GameController{
     private AdventureGame model;
     private Gameview view;
     
-    public GameController(AdventureGame model, GameView view) {
+    public GameController(AdventureGame model, Gameview view) {
         this.model = model;
         this.view = view;
     }
@@ -74,8 +74,7 @@ public class GameController{
 
         commande=mots[1];
 
-        Salle s=model.getJoueur().getSalleActulle();
-
+        Salle s=model.getJoueur().getSalleActuelle();
         for (Objet elem : s.getObjets()) {
 
             if(commande.equalsIgnoreCase(elem.getNom())){

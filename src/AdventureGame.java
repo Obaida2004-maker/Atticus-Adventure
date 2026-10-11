@@ -12,6 +12,9 @@ public class AdventureGame{
         this.strategieCombat=strategieCombat;
         this.etat=EtatJeu.EN_COURS;
        }
+       public Joueur getJoueur() {
+            return joueur;
+        }
        public void commencer(){
           this.etat = EtatJeu.EN_COURS;
           this.joueur.setSalleActuelle(maison.getSalleDepart());
@@ -25,25 +28,27 @@ public class AdventureGame{
         return success;
        }
 
-       public boolean ramasser(Objet o){
-    
-            if(etat!=EtatJeu.EN_COURS){
-                    return false;
+       public boolean ramasser(Objet o) {
 
-                }
-            Salle salle=joueur.getSalleActuelle();
+            if (etat != EtatJeu.EN_COURS || o == null) {
+                return false;
+            }
 
-            if(!salle.getObjets().contains(o)){
+            Salle salle = joueur.getSalleActuelle();
+
+            if (!salle.getObjets().contains(o)) {
+                return false;
+            }
+
+            if (!joueur.ramasserObjet(o)) {
                 return false;
             }
 
             salle.retirerObjet(o);
-
             verifierVictoire();
 
-
             return true;
-    }
+        }
        public ResultatCombat combattre(Monstre m){
             if(etat!=EtatJeu.EN_COURS){
                 throw new IllegalStateException("JEU EST TERMINE!!");
