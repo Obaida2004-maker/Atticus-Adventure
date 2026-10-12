@@ -6,6 +6,7 @@ Le projet consiste à développer un jeu d'aventure dans lequel un joueur
 explore une maison composée de plusieurs salles, collecte des objets,
 combat des monstres et interagit avec différents personnages.
 
+
 ## Fonctionnalités principales
 
 Le jeu permet notamment de :
