@@ -1,0 +1,13 @@
+# Exemple de maison
+MAISON;Le manoir
+SALLE;hall;Hall d'entrée;Un grand hall poussiéreux.
+SALLE;salon;Salon;Un salon sombre avec une cheminée.
+SALLE;cuisine;Cuisine;Une cuisine abandonnée.
+SALLE;cave;Cave;Une cave humide.
+SALLE;jardin;Jardin;La sortie !
+DEPART;hall
+SORTIE;jardin
+PORTE;hall;EST;salon
+PORTE;hall;NORD;cuisine
+PORTE;cuisine;BAS;cave;cle_cave
+PORTE;salon;OUEST;jardin;cle_jardin
