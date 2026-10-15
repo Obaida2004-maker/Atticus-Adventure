@@ -37,7 +37,7 @@ public class Porte {
         verrouille = true;
     }
 
-    public boolean estVerouille() {
+    public boolean estVerouillee() {
         return verrouille; 
     }
 

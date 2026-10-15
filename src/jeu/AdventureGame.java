@@ -2,8 +2,16 @@ package jeu;
 
 import combat.ResultatCombat;
 import combat.StrategieCombat;
+import objet.Nourriture;
+import objet.Objet;
+import personnage.Joueur;
+import personnage.Monstre;
+import salle.Maison;
 import salle.Porte;
 import salle.Salle;
+import util.Configuration;
+import util.Direction;
+import util.EtatJeu;
 
 public class AdventureGame{
     private Maison maison;
@@ -47,7 +55,7 @@ public class AdventureGame{
                 return false;
             }
 
-            if (!joueur.ramasserObjet(o)) {
+            if (!(joueur.ramasserObjet(o))) {
                 return false;
             }
 
