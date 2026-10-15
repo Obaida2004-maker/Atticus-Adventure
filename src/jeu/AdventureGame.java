@@ -32,6 +32,7 @@ public class AdventureGame{
         }
        public void commencer(){
           this.etat = EtatJeu.EN_COURS;
+          //c'est à l'initialisation de joueur qu'il faut set sa salle de départ, les changements de salle suivant seront gérés dans la classe Joueur directement
           this.joueur.setSalleActuelle(maison.getSalleDepart());
        }
 
@@ -85,7 +86,7 @@ public class AdventureGame{
             if(this.etat!=EtatJeu.EN_COURS){
                 throw new IllegalStateException("JEU EST TERMINE!!");
             }
-
+            // cette vérification est faite dans la classe Sac déjà
             if(n==null || !joueur.getSac().contient(n)){
                 return;
             }

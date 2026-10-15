@@ -77,5 +77,9 @@ public class Joueur extends Personnage {
 
     public boolean possedeTresor() { return possedeTresor; }
 
+    public Salle getSalleActuelle() {
+        return salleActuelle;
+    }
+
 
 }

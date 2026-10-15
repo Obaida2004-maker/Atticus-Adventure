@@ -1,6 +1,9 @@
 package vue;
 
 import combat.ResultatCombat;
+import objet.Objet;
+import personnage.Joueur;
+import personnage.Monstre;
 import salle.Salle;
 
 import java.util.Scanner;
@@ -47,6 +50,7 @@ public class TextView implements Gameview{
     public void afficherJoueur(Joueur j){
         System.out.println("====== Joueur ======");
         System.out.println("NOM : "+ j.getNom());
+        //pour  les points de vies max, il vaut mieux les recups dans la class configuration
         System.out.println("PV : " + j.getPointsVie() + "/" + j.getPointsVieMax());
         if(j.getArmeEquipee()!=null){
             System.out.println("Arme : "+j.getArmeEquipee().getNom());

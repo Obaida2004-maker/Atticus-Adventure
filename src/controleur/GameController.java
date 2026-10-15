@@ -140,6 +140,7 @@ public class GameController{
     }
 
     private void traiterInventaire(String cmd) { 
+        //normalement ici il n'y a pas besoin de faire ça, tout est gérer dans la class sac
         Sac sac = model.getJoueur().getSac();
         if(sac.getObjets().isEmpty()){
             view.afficherMessage("votre sac est vide");

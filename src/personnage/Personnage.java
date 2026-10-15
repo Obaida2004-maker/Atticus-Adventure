@@ -44,4 +44,8 @@ public abstract class Personnage {
     }
 
     public int getPointsVie() { return pointsVie; }
+
+    public String getNom() { return nom; }
+
+    public Arme getArmeEquipee() { return armeEquipee; }
 }
