@@ -4,8 +4,7 @@ import combat.ResultatCombat;
 import objet.Objet;
 import personnage.Joueur;
 import personnage.Monstre;
-import salle.Salle;
-
+import salle.*;
 import java.util.Scanner;
 
 public class TextView implements Gameview{
@@ -18,7 +17,7 @@ public class TextView implements Gameview{
         System.out.println(message);
     }
     @Override
-    public void afficherSalle(Salle s) {
+    public void afficherSalle(Salle s,Joueur j) {
         System.out.println("===== SALLE =====");
 
         System.out.println("Nom : " + s.getNom());
@@ -26,11 +25,18 @@ public class TextView implements Gameview{
 
         System.out.println("--- Objets ---");
 
-        if (s.getObjets().isEmpty()) {
+        if (s.getObjetsAuSol().isEmpty()) {
             System.out.println("Aucun objet");
         } else {
-            for (Objet o : s.getObjets()) {
-                System.out.println("- " + o.getNom());
+            for (ObjetAuSol element : s.getObjetsAuSol()) {
+                Objet objet = element.getObjet();
+                Position position = element.getPosition();
+
+                System.out.println(
+                    "- " + objet.getNom()
+                    + " : (" + position.get_x()
+                    + ", " + position.get_y() + ")"
+                );
             }
         }
 
@@ -50,6 +56,12 @@ public class TextView implements Gameview{
     public void afficherJoueur(Joueur j){
         System.out.println("====== Joueur ======");
         System.out.println("NOM : "+ j.getNom());
+        Position p = j.getPosition();
+
+        System.out.println(
+            "Position : (" + p.get_x()
+            + ", " + p.get_y() + ")"
+        );
         //pour les points de vies max, il vaut mieux les recups dans la class static configuration
         System.out.println("PV : " + j.getPointsVie() + "/" + j.getPointsVieMax());
         if(j.getArmeEquipee()!=null){
@@ -78,5 +90,38 @@ public class TextView implements Gameview{
         System.out.print("> ");
         return scanner.nextLine().trim();
     }
+    
+    private void afficherCarte(Salle s, Joueur j) {
 
-}   
+        System.out.println("===== CARTE =====");
+
+        for (int y = 0; y < s.getHauteur(); y++) {
+
+            for (int x = 0; x < s.getLargeur(); x++) {
+
+                Position p = new Position(x, y);
+
+                if (j.getPosition().equals(p)) {
+                    System.out.print("J");
+                }
+                else if (s.getMonstre(p) != null) {
+                    System.out.print("M");
+                }
+                else if (s.getObjet(p) != null) {
+                    System.out.print("O");
+                }
+                else if (s.getTypeCase(x, y) == TypeCase.MUR) {
+                    System.out.print("#");
+                }
+                else {
+                    System.out.print(".");
+                }
+            }
+
+            System.out.println();
+        }
+
+        System.out.println("=================");
+    }
+
+    }   
