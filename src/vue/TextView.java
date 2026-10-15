@@ -50,7 +50,7 @@ public class TextView implements Gameview{
     public void afficherJoueur(Joueur j){
         System.out.println("====== Joueur ======");
         System.out.println("NOM : "+ j.getNom());
-        //pour  les points de vies max, il vaut mieux les recups dans la class configuration
+        //pour les points de vies max, il vaut mieux les recups dans la class static configuration
         System.out.println("PV : " + j.getPointsVie() + "/" + j.getPointsVieMax());
         if(j.getArmeEquipee()!=null){
             System.out.println("Arme : "+j.getArmeEquipee().getNom());
