@@ -9,10 +9,13 @@ import personnage.Monstre;
 import salle.Maison;
 import salle.Porte;
 import salle.Salle;
+import salle.Position;
 import util.Configuration;
 import util.Direction;
 import util.EtatJeu;
 
+//il faut ajouter getPosition() dans les class objet , personnage 
+ 
 public class AdventureGame{
     private Maison maison;
     private Joueur joueur;
@@ -56,11 +59,16 @@ public class AdventureGame{
                 return false;
             }
 
-            if (!(joueur.ramasserObjet(o))) {
+            Position p_j=joueur.getPosition();
+            Position p_o=o.getPosition();
+
+            if(p_j.distance(p_o)>1){
                 return false;
             }
 
-            salle.retirerObjet(o);
+            if (!(joueur.ramasserObjet(o))) {
+                return false;
+            }
             verifierVictoire();
 
             return true;
@@ -77,6 +85,14 @@ public class AdventureGame{
                 throw new IllegalArgumentException("Monstre invalide");
             }
 
+            Position p_j=this.joueur.getPosition();
+            Position p_m=m.getPosition();
+
+            if(p_j.distance(p_m)>1 || p_j.distance(p_m)==0 ){
+                throw new  IllegalStateException("attaque refusée");
+            }
+
+            //ajouter la fonction getPersonnagesSec() dans la classe personnagesecondaire 
             ResultatCombat res = strategieCombat.combattre(this.joueur,m,this.joueur.getSalleActuelle().getPersonnagesSec());
             verifierVictoire();
             return res;
@@ -104,6 +120,13 @@ public class AdventureGame{
                 return false;
             }
 
+            Position p_p=porte.getPosition();
+            Position p_j=this.joueur.getPosition();
+
+            if(p_p.distance(p_j)>1){
+                return false;
+            }
+
             if(!porte.estVerrouillee()){
                 return true;
             }
@@ -121,7 +144,8 @@ public class AdventureGame{
                 etat = EtatJeu.DEFAITE;
                 return false;
             }
-            if (joueur.possedeTresor() && maison.estSortie(joueur.getSalleActuelle())) {
+            // il faut que le joueur atteint la porte de sortie et sortir pour quil gagne 
+            if (joueur.possedeTresor() && maison.estSortie(joueur.getSalleActuelle()) && joueur.getPosition().equals(maison.getPositionSortie()))  {
                 etat = EtatJeu.VICTOIRE;
                 return true;
             }
