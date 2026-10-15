@@ -1,12 +1,12 @@
-# Classe `ResultatCombat`
+# Classe `combat.ResultatCombat`
 
-La classe `ResultatCombat` représente le résultat d'un combat.
+La classe `combat.ResultatCombat` représente le résultat d'un combat.
 
 ## Diagramme UML
 
 ```text..
 ┌────────────────────────────────┐
-│        ResultatCombat          │
+│        combat.ResultatCombat          │
 ├────────────────────────────────┤
 │ - victoire : boolean           │
 │ - joueurVivant : boolean       │

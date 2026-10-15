@@ -4,11 +4,11 @@
 │ MONDE / MAISON              │
 │                             │
 │ Maison                      │
-│ Salle                       │
-│ Porte                       │
+│ salle.Salle                       │
+│ salle.Porte                       │
 │ Direction                   │
-│ ChargeurMaison              │
-│ ChargeurMaisonTexte         │
+│ chargement.ChargeurMaison              │
+│ chargement.ChargeurMaisonTexte         │
 └──────────────┬──────────────┘
                │
                │
@@ -18,15 +18,15 @@
 │                                           │
 │       MOTEUR / COMBAT / MVC               │
 │                                           │
-│ AdventureGame                             │
-│ Configuration                             │
+│ jeu.AdventureGame                             │
+│ util.Configuration                             │
 │ EtatJeu                                   │
-│ StrategieCombat                           │
-│ CombatTourParTour                         │
-│ ResultatCombat                            │
-│ GameController                            │
+│ combat.StrategieCombat                           │
+│ combat.CombatTourParTour                         │
+│ combat.ResultatCombat                            │
+│ controleur.GameController                            │
 │ GameView                                  │
-│ TextView                                  │
+│ vue.TextView                                  │
 │ GraphicView                               │
 │ Main                                      │
 └─────────────────┬─────────────────────────┘

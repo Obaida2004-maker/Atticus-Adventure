@@ -23,10 +23,10 @@ Le jeu permet notamment de :
 
 Le projet repose sur une architecture orientée objet organisée autour de plusieurs éléments principaux :
 
-- `AdventureGame` : modèle principal du jeu ;
+- `jeu.AdventureGame` : modèle principal du jeu ;
 - `Maison` : contient l'ensemble des salles ;
-- `Salle` : contient les objets, monstres, personnages et portes ;
-- `Porte` : permet de relier différentes salles ;
+- `salle.Salle` : contient les objets, monstres, personnages et portes ;
+- `salle.Porte` : permet de relier différentes salles ;
 - `Personnage` : classe abstraite représentant les personnages du jeu ;
 - `Joueur` : personnage contrôlé par le joueur ;
 - `Monstre` : ennemi pouvant être combattu ;
@@ -34,13 +34,13 @@ Le projet repose sur une architecture orientée objet organisée autour de plusi
 - `Sac` : inventaire du joueur ;
 - `Objet` : classe abstraite représentant les objets du jeu ;
 - `Arme`, `Nourriture`, `Cle` et `Tresor` : différents types d'objets ;
-- `StrategieCombat` : interface permettant de définir la stratégie de combat ;
-- `CombatTourParTour` : implémentation de la stratégie de combat au tour par tour ;
-- `ResultatCombat` : représente le résultat d'un combat ;
-- `Configuration` : gestion de la configuration du jeu ;
+- `combat.StrategieCombat` : interface permettant de définir la stratégie de combat ;
+- `combat.CombatTourParTour` : implémentation de la stratégie de combat au tour par tour ;
+- `combat.ResultatCombat` : représente le résultat d'un combat ;
+- `util.Configuration` : gestion de la configuration du jeu ;
 - `EtatJeu` : représente l'état actuel du jeu ;
-- `GameController` : contrôleur du jeu selon l'architecture MVC ;
-- `Gameview` et `TextView` : gestion de l'affichage et de l'interface utilisateur.
+- `controleur.GameController` : contrôleur du jeu selon l'architecture MVC ;
+- `vue.Gameview` et `vue.TextView` : gestion de l'affichage et de l'interface utilisateur.
 
 ## Diagramme UML
 
@@ -72,8 +72,8 @@ POO_projetct/
 │   │   ├── Joueur.java
 │   │   ├── Monstre.java
 │   │   └── PersonnageSecondaire.java
-│   └── Salle
+│   └── salle.Salle
 │   │   └── Sac.java
-│   └── Configuration.java
+│   └── util.Configuration.java
 └── ...
 ```
