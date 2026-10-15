@@ -1,8 +1,13 @@
 package controleur;
 
 import combat.ResultatCombat;
+import inventaire.Sac;
 import jeu.AdventureGame;
+import objet.Objet;
+import personnage.Monstre;
 import salle.Salle;
+import util.Direction;
+import vue.Gameview;
 
 public class GameController{
     private AdventureGame model;
@@ -54,6 +59,7 @@ public class GameController{
     private void traiterDeplacement(String cmd) { 
         Direction d ;
         try{
+            // il faudrait traduire le toUpperCase() en valeur direction
             d = Direction.valueOf(cmd.toUpperCase());
         }catch(IllegalArgumentException e){
             view.afficherMessage("Direction invalide !");
@@ -80,7 +86,7 @@ public class GameController{
 
         commande=mots[1];
 
-        Salle s=model.getJoueur().getSalleActuelle();
+        Salle s = new model.getJoueur().getSalleActuelle();
         for (Objet elem : s.getObjets()) {
 
             if(commande.equalsIgnoreCase(elem.getNom())){

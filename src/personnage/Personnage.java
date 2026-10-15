@@ -2,7 +2,7 @@ package personnage;
 import objet.Arme;
 import objet.Arme.*;
 
-abstract class Personnage {
+public abstract class Personnage {
     private final String nom;
     private int pointsVie;
     private final int pointsVieMax;

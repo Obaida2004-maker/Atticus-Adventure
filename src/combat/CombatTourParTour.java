@@ -1,10 +1,14 @@
 package combat;
 
+import personnage.Joueur;
+import personnage.Monstre;
+import personnage.Personnage;
+import personnage.PersonnageSecondaire;
+
 import java.util.ArrayList;
 import java.util.List;
 
 public class CombatTourParTour implements StrategieCombat {
-
 
     private int compter_Enemies_vivant(Monstre m, List<PersonnageSecondaire> groupe){
         int nbr_total=0;
@@ -52,7 +56,7 @@ public class CombatTourParTour implements StrategieCombat {
         }
 
     @Override 
-    public  ResultatCombat combattre(Joueur j, Monstre m
+    public  ResultatCombat combattre(   Joueur j, Monstre m
         , List<PersonnageSecondaire> groupe){
 
             

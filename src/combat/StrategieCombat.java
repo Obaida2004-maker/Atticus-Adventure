@@ -1,5 +1,9 @@
 package combat;
 
+import personnage.Joueur;
+import personnage.Monstre;
+import personnage.PersonnageSecondaire;
+
 import java.util.List;
 
 public interface StrategieCombat {

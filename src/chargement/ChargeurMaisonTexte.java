@@ -1,5 +1,6 @@
 package chargement;
 
+import salle.Maison;
 import salle.Salle;
 
 import java.util.ArrayList;
