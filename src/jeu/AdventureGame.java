@@ -85,7 +85,7 @@ public class AdventureGame{
                 throw new IllegalArgumentException("Monstre invalide");
             }
 
-            Position p_j=this.joueur.getPosition();
+            Position p_j =this.joueur.getPosition();
             Position p_m=m.getPosition();
 
             if(p_j.distance(p_m)>1 || p_j.distance(p_m)==0 ){

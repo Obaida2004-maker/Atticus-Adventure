@@ -1,6 +1,7 @@
 package personnage;
 import objet.Arme;
 import objet.Arme.*;
+import salle.Position;
 
 public abstract class Personnage {
     private final String nom;
