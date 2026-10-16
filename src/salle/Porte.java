@@ -7,12 +7,20 @@ public class Porte {
     private String cleRequise;
     private Salle salleA;
     private Salle salleB;
+    private Position positionA; // position de la porte vue depuis la salle A
+    private Position positionB; // position de la porte vue depuis la salle B
 
-    public Porte(Salle salleA, Salle salleB, String cleRequise) {
+    public Porte(Salle salleA, Position positionA, Salle salleB, Position positionB, String cleRequise) {
         this.verrouille = (cleRequise != null);
         this.cleRequise = cleRequise;
         this.salleA = salleA;
-        this.salleB =salleB;
+        this.positionA = positionA;
+        this.salleB = salleB;
+        this.positionB = positionB;
+    }
+
+    public Porte(Salle salleA, Salle salleB, String cleRequise) {
+        this(salleA, null, salleB, null, cleRequise);
     }
 
     public Porte(Salle salleA, Salle salleB) { //par défaut
@@ -38,7 +46,7 @@ public class Porte {
     }
 
     public boolean estVerrouillee() {
-        return verrouille; 
+        return verrouille;
     }
 
     public Salle autreCote(Salle s) {
@@ -49,5 +57,25 @@ public class Porte {
             return salleA;
         }
         return null;
+    }
+
+    /** Position de la porte dans la grille de la salle s (null si s n'est pas reliée à cette porte). */
+    public Position getPosition(Salle s) {
+        if (s == salleA) {
+            return positionA;
+        }
+        if (s == salleB) {
+            return positionB;
+        }
+        return null;
+    }
+
+    /** Position vue depuis la salle A. Préférer getPosition(salle). */
+    public Position getPosition() {
+        return positionA;
+    }
+
+    public String getCleRequise() {
+        return cleRequise;
     }
 }
