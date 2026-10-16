@@ -5,8 +5,8 @@ import personnage.Joueur;
 public class Nourriture extends Objet {
     private int pointsSoin;
 
-    public Nourriture(String id, String nom, String description, int pointsSoin) {
-        super(id, nom, description);
+    public Nourriture(String id, String nom, String description, int pointsSoin, int x_pos, int y_pos) {
+        super(id, nom, description, x_pos, y_pos);
         this.pointsSoin = pointsSoin;
     }
 

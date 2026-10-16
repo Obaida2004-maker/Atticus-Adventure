@@ -14,8 +14,6 @@ import util.Configuration;
 import util.Direction;
 import util.EtatJeu;
 
-//il faut ajouter getPosition() dans les class objet , personnage 
- 
 public class AdventureGame{
     private Maison maison;
     private Joueur joueur;
