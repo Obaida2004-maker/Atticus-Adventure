@@ -1,16 +1,16 @@
 package combat;
 
 public class ResultatCombat {
-    private boolean victoire;
+    private EtatCombat etatCombat;
     private boolean joueurVivant;
     private int ennemisTues;
     private int alliesMorts;
     private int degatsSubis;
 
-    public ResultatCombat(boolean victoire,boolean joueurVivant,int ennemisTues,
+    public ResultatCombat(EtatCombat etatCombat,boolean joueurVivant,int ennemisTues,
         int alliesMorts,int degatsSubis
     ){
-        this.victoire=victoire;
+        this.etatCombat=etatCombat;
         this.joueurVivant=joueurVivant;
         this.ennemisTues=ennemisTues;
         this.alliesMorts=alliesMorts;
@@ -32,7 +32,11 @@ public class ResultatCombat {
     }
 
     public boolean estVictoire(){
-        return this.victoire;
+        return this.etatCombat==EtatCombat.VICTOIRE;
+    }
+
+    public EtatCombat getEtatCombat(){
+        return this.etatCombat;
     }
 
     public boolean  estJoueurVivant(){

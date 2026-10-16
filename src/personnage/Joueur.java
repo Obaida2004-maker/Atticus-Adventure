@@ -1,7 +1,8 @@
 package personnage;
 
-import util.Direction;
 import inventaire.Sac;
+import java.util.ArrayList;
+import java.util.List;
 import objet.Arme;
 import objet.Cle;
 import objet.Nourriture;
@@ -9,9 +10,7 @@ import objet.Objet;
 import salle.Porte;
 import salle.Salle;
 import util.Configuration;
-
-import java.util.ArrayList;
-import java.util.List;
+import util.Direction;
 
 public class Joueur extends Personnage {
     private Sac sac;
@@ -26,6 +25,10 @@ public class Joueur extends Personnage {
         this.salleActuelle = salleDepart;
         this.possedeTresor = false;
         this.groupe = new ArrayList<>();
+    }
+
+    public  List<PersonnageSecondaire> getGroupe(){
+        return this.groupe;
     }
 
     public boolean ramasserObjet(Objet o) {

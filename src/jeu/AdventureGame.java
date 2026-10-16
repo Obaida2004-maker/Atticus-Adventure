@@ -2,10 +2,12 @@ package jeu;
 
 import combat.ResultatCombat;
 import combat.StrategieCombat;
+import combat.EtatCombat;
 import objet.Nourriture;
 import objet.Objet;
 import personnage.Joueur;
 import personnage.Monstre;
+import personnage.PersonnageSecondaire;
 import salle.Maison;
 import salle.Porte;
 import salle.Salle;
@@ -20,6 +22,9 @@ public class AdventureGame{
     private Configuration configuration;
     private StrategieCombat strategieCombat;
     private EtatJeu etat;
+    private Monstre monstreEnCombat;
+
+    
     public AdventureGame(Maison maison , Joueur joueur,
                          Configuration configuration, StrategieCombat strategieCombat){
         this.maison=maison;
@@ -27,6 +32,7 @@ public class AdventureGame{
         this.configuration=configuration;
         this.strategieCombat=strategieCombat;
         this.etat=EtatJeu.EN_COURS;
+        this.monstreEnCombat=null;
        }
        public Joueur getJoueur() {
             return joueur;
@@ -35,10 +41,12 @@ public class AdventureGame{
           this.etat = EtatJeu.EN_COURS;
           //c'est à l'initialisation de joueur qu'il faut set sa salle de départ, les changements de salle suivant seront gérés dans la classe Joueur directement en fonction des déplacements
           this.joueur.setSalleActuelle(maison.getSalleDepart());
+          this.monstreEnCombat=null;
        }
 
        public boolean deplacer(Direction d){
         if(this.etat != EtatJeu.EN_COURS) return false;
+        if(this.monstreEnCombat!=null) return false;
         boolean success = this.joueur.seDeplacer(d);
         if (success) verifierVictoire();
     
@@ -47,7 +55,7 @@ public class AdventureGame{
 
        public boolean ramasser(Objet o) {
 
-            if (etat != EtatJeu.EN_COURS || o == null) {
+            if (etat != EtatJeu.EN_COURS || o == null || this.monstreEnCombat!=null) {
                 return false;
             }
 
@@ -72,35 +80,84 @@ public class AdventureGame{
             return true;
         }
        public ResultatCombat combattre(Monstre m){
+
+            
+
             if(etat!=EtatJeu.EN_COURS){
                 throw new IllegalStateException("JEU EST TERMINE!!");
 
             }
-            Salle salle = joueur.getSalleActuelle();
+             if (monstreEnCombat != null && monstreEnCombat != m) {
+                    throw new IllegalStateException("Vous êtes déjà en combat contre un autre monstre !");
+            }
 
-            if (m == null || !salle.getMonstres().contains(m)
+            boolean combatDejaCommence = (monstreEnCombat == m);
+            if(m==null){
+                 throw new IllegalArgumentException("Monstre invalide");
+            }
+
+            if(!combatDejaCommence){
+                Salle salle = joueur.getSalleActuelle();
+                if (!salle.getMonstres().contains(m)
                     || !m.estVivant()) {
                 throw new IllegalArgumentException("Monstre invalide");
+                }
+
+                Position p_j=this.joueur.getPosition();
+                Position p_m=m.getPosition();
+
+                if(p_j.distance(p_m)!=1 ){
+                    throw new  IllegalStateException("attaque refusée");
+                }
+
+            
+                monstreEnCombat = m;
+             
+
             }
 
-            Position p_j =this.joueur.getPosition();
-            Position p_m=m.getPosition();
+            
+            ResultatCombat res = strategieCombat.combattre(this.joueur,m,this.joueur.getGroupe());
+            EtatCombat etatCombat=res.getEtatCombat();
 
-            if(p_j.distance(p_m)>1 || p_j.distance(p_m)==0 ){
-                throw new  IllegalStateException("attaque refusée");
-            }
+            if(etatCombat==EtatCombat.VICTOIRE||etatCombat==EtatCombat.DEFAITE) this.monstreEnCombat=null;
 
-            //ajouter la fonction getPersonnagesSec() dans la classe personnagesecondaire 
-            ResultatCombat res = strategieCombat.combattre(this.joueur,m,this.joueur.getSalleActuelle().getPersonnagesSec());
             verifierVictoire();
             return res;
         
        }
+
+    public boolean recruter(PersonnageSecondaire p){
+        
+        if(this.etat!=EtatJeu.EN_COURS || p==null || !p.estVivant() || this.monstreEnCombat!=null) return false;
+        Salle salle=this.joueur.getSalleActuelle();
+        if(salle==null || !salle.getPersonnages().contains(p)
+        || this.joueur.getGroupe().contains(p)) return false;
+        
+        Position p_j=this.joueur.getPosition();
+        Position p_p=p.getPosition();
+        if(p_p==null || p_j==null || p_j.distance(p_p)!=1) return false;
+         
+
+        this.joueur.ajouterCompagnon(p);
+
+        if(!this.joueur.getGroupe().contains(p)){
+            return false;
+        }
+        
+        salle.retirerPersonnage(p);
+
+        return true;
+    }
+
        public void consommer(Nourriture n){
             if(this.etat!=EtatJeu.EN_COURS){
                 throw new IllegalStateException("JEU EST TERMINE!!");
             }
             // cette vérification est faite dans la classe Sac déjà
+            if( monstreEnCombat!=null){
+                throw new IllegalStateException("Le joueur est en attaque , il ne peut pas consommer");
+            }
             if(n==null || !joueur.getSac().contient(n)){
                 return;
             }
