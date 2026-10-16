@@ -24,7 +24,6 @@ public class Arme extends Objet {
         this.r = new Random();
     }
 
-
     public int calculerDegats() {
         return degats;
     }

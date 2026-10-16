@@ -5,6 +5,8 @@ import objet.Objet;
 import personnage.Joueur;
 import personnage.Monstre;
 import salle.*;
+import util.Configuration;
+
 import java.util.Scanner;
 
 public class TextView implements Gameview{
@@ -62,8 +64,8 @@ public class TextView implements Gameview{
             "Position : (" + p.get_x()
             + ", " + p.get_y() + ")"
         );
-        //pour les points de vies max, il vaut mieux les recups dans la class static configuration
-        System.out.println("PV : " + j.getPointsVie() + "/" + j.getPointsVieMax());
+
+        System.out.println("PV : " + j.getPointsVie() + "/" + Configuration.getPvJoueur());
         if(j.getArmeEquipee()!=null){
             System.out.println("Arme : "+j.getArmeEquipee().getNom());
         }else{
