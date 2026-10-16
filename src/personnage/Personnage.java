@@ -7,6 +7,7 @@ public abstract class Personnage {
     private int pointsVie;
     private final int pointsVieMax;
     private Arme armeEquipee;
+    private Position pos;
 
     public Personnage(String nom, int pointsVieMax, Arme armeEquipee) {
         this.nom = nom;
@@ -26,6 +27,10 @@ public abstract class Personnage {
         if (pointsVie < 0) {
             pointsVie = 0;
         }
+    }
+
+    public Position getPosition() {
+        return this.pos;
     }
 
     public void soigner(int points) {
