@@ -1,4 +1,3 @@
-
 package controleur;
 
 import combat.ResultatCombat;
@@ -7,6 +6,7 @@ import jeu.AdventureGame;
 import objet.Objet;
 import personnage.Joueur;
 import personnage.Monstre;
+import personnage.PersonnageSecondaire;
 import salle.ObjetAuSol;
 import salle.Salle;
 import util.Direction;
@@ -63,7 +63,7 @@ public class GameController {
 
             traiterRamassage(commande);
 
-        } else if (commande.startsWith("attaquer ")) {
+        } else if (commande.equals("attaquer") || commande.startsWith("attaquer ")) {
 
             traiterCombat(commande);
 
@@ -84,10 +84,63 @@ public class GameController {
 
             view.afficherJoueur(model.getJoueur());
 
-        } else {
+        }else if(commande.equals("recruter") || commande.startsWith("recruter ") ){
+
+            view.traiterRecrutement(commande);
+
+        } 
+        else {
 
             view.afficherMessage("Commande inconnue !");
         }
+    }
+
+    private void traiterRecrutement(String cmd){
+        String[] mots = cmd.trim().split("\\s+", 2);
+
+        if (mots.length < 2 || mots[1].isEmpty()) {
+            view.afficherMessage("Utilisation : recruter <nom>");
+            return;
+        }
+
+        String nomRecherche = mots[1];
+
+        Salle salle = model.getJoueur().getSalleActuelle();
+
+        
+        for (PersonnageSecondaire p : salle.getPersonnagesSec()) {
+
+            if (nomRecherche.equalsIgnoreCase(p.getNom())) {
+
+                boolean reussi = model.recruter(p);
+
+                if (reussi) {
+
+                    view.afficherMessage(
+                        p.getNom() + " a rejoint votre groupe !"
+                    );
+
+                   
+                    view.afficherSalle(
+                        salle,
+                        model.getJoueur()
+                    );
+
+                } else {
+
+                    view.afficherMessage(
+                        "Recrutement impossible ! "
+                        + "Vérifiez votre distance avec le personnage."
+                    );
+                }
+
+                return;
+            }
+    }
+
+    view.afficherMessage(
+        "Personnage introuvable dans cette salle !"
+    );
     }
 
     private void traiterDeplacement(String cmd) {
@@ -117,6 +170,35 @@ public class GameController {
         } else {
             view.afficherMessage("Déplacement impossible !");
         }
+    }
+
+    private void traiterFuite(String cmd){
+        Direction direction;
+
+        try {
+            direction = Direction.valueOf(cmd.toUpperCase());
+
+        } catch (IllegalArgumentException e) {
+            view.afficherMessage("Direction invalide !");
+            return;
+        }
+
+       boolean reussi= this.model.fuir(direction);
+
+       if (reussi) {
+            view.afficherMessage("Fuite réussie! Vous avez quitté le combat.");
+
+            view.afficherSalle(
+                    this.joueur.getSalleActuelle(),
+                    this.joueur
+                );
+            
+                view.afficherJoueur(this.joueur);
+        
+       }else{
+            view.afficherMessage("Fuite impossible ! Vérifiez qu'un combat est en cours et que le déplacement est possible.");
+       }
+
     }
 
     private void traiterRamassage(String cmd) {
@@ -167,26 +249,48 @@ public class GameController {
 
         String[] mots = cmd.trim().split("\\s+", 2);
 
-        if (mots.length < 2 || mots[1].isEmpty()) {
-            view.afficherMessage("Utilisation : attaquer <nom>");
-            return;
+        String nomRecherche="";
+
+        if (mots.length ==2) {
+            nomRecherche=mot[1].trim();
         }
 
-        String nomRecherche = mots[1];
+        Monstre monstre=model.getMonstreEnCombat();
+
+        if(monstre!=null){
+            if(!nomRecherche.isEmpty()&&!nomRecherche.equalsIgnoreCase(monstre.getNom())){
+                view.afficherMessage("Vous etes déja en combat contre "+ monstre.getNom());
+                return ;
+            }else{
+                if (nomRecherche.isEmpty()) {
+                    view.afficherMessage("Utilisation : attaquer <nom>");
+                    return ;
+                }
+            }
+        }
 
         Salle salle = model.getJoueur().getSalleActuelle();
 
-        for (Monstre monstre : salle.getMonstres()) {
+        for (Monstre m : salle.getMonstres()) {
 
             if (nomRecherche.equalsIgnoreCase(monstre.getNom())) {
 
-                if (!monstre.estVivant()) {
-                    view.afficherMessage(
-                        "Ce monstre est déjà mort !"
-                    );
-                    return;
-                }
+                monstre=m;
+                break;
 
+            }
+        }
+            if(monstre==null){
+                view.afficherMessage("Monstre introuvable dans cette salle!");
+                return ;
+            }
+
+            if (!monstre.estVivant()) {
+                view.afficherMessage("Ce monstre est deja mort !");
+                return ;
+            }
+
+            try{
                 ResultatCombat resultat = model.combattre(monstre);
 
                 view.afficherCombat(resultat);
@@ -197,15 +301,14 @@ public class GameController {
                 );
 
                 view.afficherJoueur(model.getJoueur());
-
-                return;
+            }catch(IllegalArgumentException | IllegalStateException e){
+                view.afficherMessage(e.getMessage());
             }
+                
+
+                
         }
 
-        view.afficherMessage(
-            "Monstre introuvable dans cette salle !"
-        );
-    }
 
     private void traiterInventaire() {
 

@@ -37,10 +37,14 @@ public class AdventureGame{
        public Joueur getJoueur() {
             return joueur;
         }
+        
+        public Monstre getMonstreEnCombat(){
+            return this.monstreEnCombat;
+        }
+
        public void commencer(){
           this.etat = EtatJeu.EN_COURS;
-          //c'est à l'initialisation de joueur qu'il faut set sa salle de départ, les changements de salle suivant seront gérés dans la classe Joueur directement en fonction des déplacements
-          this.joueur.setSalleActuelle(maison.getSalleDepart());
+          // salle de depart initialisé dans la classe joueur 
           this.monstreEnCombat=null;
        }
 
@@ -205,6 +209,40 @@ public class AdventureGame{
                 return true;
             }
             return false;
+        }
+    
+        public boolean fuir(Direction d){
+            if(this.etat!=EtatJeu.EN_COURS || this.monstreEnCombat==null){
+                return false;
+            }
+
+            if (d==null || (d!=Direction.NORD && d!=Direction.SUD && d!=Direction.EST && d!=Direction.OUEST)) {
+                return false;
+                
+            }
+
+            Position positionActuelle=this.joueur.getPosition();
+
+            Position nouvellePosition=positionActuelle.deplacer(d);
+
+            if(monstreEnCombat.estVivant()){
+
+                Position positionMonstre=monstreEnCombat.getPosition();
+
+                int ancienneDistance=positionActuelle.distance(positionMonstre);
+
+                if(nouvellePosition<=ancienneDistance){
+                    return false;
+                }
+            }
+
+                if(!joueur.seDeplacer(d)){
+                    return false;
+                }
+
+                monstreEnCombat=null;
+
+                return true;
         }
 
        public boolean estTermine(){
