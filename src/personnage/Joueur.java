@@ -84,5 +84,9 @@ public class Joueur extends Personnage {
         return salleActuelle;
     }
 
+    public Sac getSac(){
+        return this.sac;
+    }
+
 
 }
