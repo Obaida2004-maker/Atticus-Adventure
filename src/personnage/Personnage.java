@@ -32,6 +32,12 @@ public abstract class Personnage {
     public Position getPosition() {
         return this.pos;
     }
+    public void setPosition(Position p) {
+        if (p == null) {
+            throw new IllegalArgumentException("Position invalide");
+        }
+        this.pos = p;
+    }
 
     public void soigner(int points) {
         pointsVie += points;

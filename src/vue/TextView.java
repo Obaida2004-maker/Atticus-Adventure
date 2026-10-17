@@ -1,13 +1,12 @@
 package vue;
 
 import combat.ResultatCombat;
+import java.util.List;
+import java.util.Scanner;
 import objet.Objet;
-import personnage.Joueur;
-import personnage.Monstre;
+import personnage.*;
 import salle.*;
 import util.Configuration;
-
-import java.util.Scanner;
 
 public class TextView implements Gameview{
     private Scanner scanner;
@@ -66,6 +65,12 @@ public class TextView implements Gameview{
         );
 
         System.out.println("PV : " + j.getPointsVie() + "/" + Configuration.getPvJoueur());
+        List<PersonnageSecondaire> groupe = j.getGroupe();
+        System.out.println("Personnage secondaire : ");
+        for(PersonnageSecondaire g:groupe){
+            System.out.println("- "+g.getNom());
+        }
+
         if(j.getArmeEquipee()!=null){
             System.out.println("Arme : "+j.getArmeEquipee().getNom());
         }else{
