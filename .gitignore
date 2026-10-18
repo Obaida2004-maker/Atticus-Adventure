@@ -1,0 +1,6 @@
+# Ignorer tous les fichiers Java compilés
+*.class
+
+# Ignorer le dossier de compilation
+out/
+
