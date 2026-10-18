@@ -13,6 +13,7 @@ import util.Configuration;
 import util.Direction;
 import salle.Position;
 import salle.TypeCase;
+
 public class Joueur extends Personnage {
     private Sac sac;
     private Salle salleActuelle;
@@ -58,6 +59,16 @@ public class Joueur extends Personnage {
         this.sac.retirer(n);
     }
 
+    public boolean consommer(String nomNourriture) {
+        for (Objet obj : sac.getObjets()) {
+            if (nomNourriture.equals(obj.getNom())&& (obj instanceof Nourriture)) {
+                this.consommer((Nourriture) obj);
+                return true;
+            }
+        }
+        return false;
+    }
+
     public boolean utiliserCle(Porte p) {
         for (Objet o : sac.getObjets()) {
             if (o instanceof Cle && ((Cle) o).ouvre(p)) {
@@ -69,24 +80,17 @@ public class Joueur extends Personnage {
         }
         return false;
     }
-
     //je ne peux pas l'implémenter pour l'instant, il me faut l'information des positions des murs dans la salle
     // (pas implémenter dans salle) + il me faut un moyen d'enregistrer la position du joueur.
     public boolean seDeplacer(Direction d) {
         Position actuelle = getPosition();
-
         Position nouvelle = actuelle.deplacer(d);
-
         if (salleActuelle.getTypeCase(
                 nouvelle.get_x(),
                 nouvelle.get_y()) == TypeCase.MUR) {
-
             return false;
         }
-
-    
         setPosition(nouvelle);
-
         return true;
     }
 
@@ -102,6 +106,16 @@ public class Joueur extends Personnage {
 
     public Sac getSac(){
         return this.sac;
+    }
+
+    public boolean equiper(String nomArme) {
+        for (Arme arme : sac.getArmes()) {
+            if (nomArme.equals(arme.getNom())) {
+                super.setArmeEquipee(arme);
+                return true;
+            }
+        }
+        return false;
     }
 
 

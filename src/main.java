@@ -6,7 +6,10 @@ import jeu.AdventureGame;
 import org.w3c.dom.Text;
 import personnage.Joueur;
 import salle.Maison;
+import salle.Salle;
 import util.Configuration;
+import util.Direction;
+import util.EtatVue;
 import vue.Gameview;
 import vue.TextView;
 
@@ -61,14 +64,54 @@ class Main {
         AdventureGame adventureGame = new AdventureGame(maison, joueur, config, strategieCombat);
         adventureGame.commencer();
 
-        while (!adventureGame.estTermine()) {
 
-        }
+        EtatVue etatVue = EtatVue.SALLE;
+        while (!adventureGame.estTermine()) {
+            String requete = view.lireCommande();
+            String premierMembre = requete.split("")[0];
+            //s'assure qu'il y a bien qu'un seul espace dans chaque commande
+            String secondMembre = requete.split("")[1];
+
+            if (etatVue == EtatVue.SAC) {
+                view.afficherSac(adventureGame.getJoueur());
+                switch (premierMembre) {
+                    case "fermer":
+                        etatVue = EtatVue.SALLE;
+                    case "équiper":
+                        if (!adventureGame.getJoueur().equiper(secondMembre)) {
+                            view.afficherMessage("Arme non possédée");
+                    }
+                    case "consommer":
+                        if (!adventureGame.getJoueur().consommer(secondMembre)) {
+                            view.afficherMessage("Nourriture non possédée");
+                        };
+                }
+            } else if (etatVue == EtatVue.COMBAT) {
+
+            } else {
+                view.afficherSalle(adventureGame.getJoueur().getSalleActuelle(), adventureGame.getJoueur());
+                switch (requete) {
+                    case "q":
+                        adventureGame.deplacer(Direction.EST);
+                    case "z":
+                        adventureGame.deplacer(Direction.NORD);
+                    case "d":
+                        adventureGame.deplacer(Direction.OUEST);
+                    case "s":
+                        adventureGame.deplacer(Direction.SUD);
+                    case "sac":
+                        etatVue = EtatVue.SALLE;
+                    case "recruter":
+                    default:
+                        break;
+                }
+            }
         if (adventureGame.verifierVictoire()) {
             view.afficherMessage("Vous avez gagné !");
         } else {
             view.afficherMessage("Vous avez perdu !");
         }
+    }
 
 
 

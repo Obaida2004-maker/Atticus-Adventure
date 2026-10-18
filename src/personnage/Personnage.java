@@ -59,4 +59,8 @@ public abstract class Personnage {
     public String getNom() { return nom; }
 
     public Arme getArmeEquipee() { return armeEquipee; }
+
+    void setArmeEquipee(Arme armeEquipe) {
+        this.armeEquipee = armeEquipe;
+    }
 }

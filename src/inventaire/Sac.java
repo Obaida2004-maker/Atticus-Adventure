@@ -45,13 +45,13 @@ public class Sac {
         return objets;
     }
 
-    public List<Objet> getArmes() {
-        List<Objet> listObjets = this.getObjets();
-        for (Objet o : listObjets) {
-            if (!(o instanceof Arme)) {
-                listObjets.remove(o);
+    public List<Arme> getArmes() {
+        List<Arme> listArme = new ArrayList<>();
+        for (Objet o : this.getObjets()) {
+            if (o instanceof Arme) {
+                listArme.add((Arme) o);
             }
         }
-        return listObjets;
+        return listArme;
     }
 }
