@@ -1,13 +1,11 @@
 package controleur;
 
 import combat.ResultatCombat;
-import inventaire.Sac;
 import jeu.AdventureGame;
 import objet.Objet;
 import personnage.Joueur;
 import personnage.Monstre;
 import personnage.PersonnageSecondaire;
-import salle.ObjetAuSol;
 import salle.Salle;
 import util.Direction;
 import vue.Gameview;
@@ -166,6 +164,8 @@ public class GameController {
                 joueur.getSalleActuelle(),
                 joueur
             );
+            view.afficherJoueur(joueur);
+           
 
         } else {
             view.afficherMessage("Déplacement impossible !");
