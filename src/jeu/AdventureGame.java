@@ -3,6 +3,8 @@ package jeu;
 import combat.EtatCombat;
 import combat.ResultatCombat;
 import combat.StrategieCombat;
+import java.util.ArrayList;
+import java.util.List;
 import objet.Nourriture;
 import objet.Objet;
 import personnage.Joueur;
@@ -15,9 +17,6 @@ import salle.Salle;
 import util.Configuration;
 import util.Direction;
 import util.EtatJeu;
-
-import java.util.ArrayList;
-import java.util.List;
 
 /**
  * coordonne les pricipales actions d'une partie du jeu d'aventure
@@ -395,7 +394,7 @@ public class AdventureGame{
      */
     public List<Porte> getPorteAlentours() {
         List<Porte> porteAutour = new ArrayList<>();
-        for (Porte porte : this.getJoueur().getSalleActuelle().getPortes()) {
+        for (Porte porte : this.getJoueur().getSalleActuelle().getPortes().values()) {
             int distance_x = Math.abs(porte.getPosition().get_x() - this.joueur.getPosition().get_x());
             int distance_y = Math.abs(porte.getPosition().get_y() - this.joueur.getPosition().get_y());
             if ((distance_y + distance_x) <= 1) {

@@ -114,42 +114,42 @@ public class CombatTourParTour implements StrategieCombat {
      * @throws IllegalStateException si le joueur était déjà mort ou si
      *         aucun ennemi n'était vivant au début du tour
      */
-    @Override 
-    public  ResultatCombat combattre(   Joueur j, Monstre m
-        , List<PersonnageSecondaire> groupe){
+     
+    
+    @Override
+    public ResultatCombat combattre(Joueur j, Monstre m, List<PersonnageSecondaire> groupe) {
 
-            
-            
-            
-            int degatsSubis=0;
+        int degatsSubis = 0;
 
-            for (PersonnageSecondaire elem : groupe) {
-                if(elem.estVivant() && !elem.estRevele()){
-                    elem.revelerCamp();
-                }
+        for (PersonnageSecondaire elem : groupe) {
+            if (elem.estVivant() && !elem.estRevele()) {
+                elem.revelerCamp();
+            }
+        }
+
+        List<PersonnageSecondaire> alliesVivantsAvant = new ArrayList<>();
+
+        for (PersonnageSecondaire elem : groupe) {
+            if (elem.estAllie() && elem.estVivant()) {
+                alliesVivantsAvant.add(elem);
+            }
+        }
+
+        boolean monstreVivantAvant = m.estVivant();
+
+        int nbr_ennemies_avant = compter_Enemies_vivant(m, groupe);
+
+        if (j.estVivant() && nbr_ennemies_avant > 0) {
+
+            Personnage qui_attaquer = choisirEnemies(m, groupe);
+
+            // le joueur attque
+            if (qui_attaquer != null) {
+                j.attaquer(qui_attaquer);
             }
 
-            
-
-            int nbr_alliee_avant=compter_Alliees_vivant(groupe);
-            int nbr_ennemies_avant=compter_Enemies_vivant(m,groupe);
-
-           
-
-           
-            if(j.estVivant()&&nbr_ennemies_avant>0){
-                Personnage qui_attaquer=choisirEnemies(m,groupe);
-
-
-                // le joueur attque 
-                if(qui_attaquer != null){
-                     j.attaquer(qui_attaquer);
-
-                }
-               
-
-                // les allier attaque 
-                for (PersonnageSecondaire elem : groupe) {
+            // les allier attaque
+            for (PersonnageSecondaire elem : groupe) {
                 if (elem.estVivant() && elem.estAllie()) {
 
                     qui_attaquer = choisirEnemies(m, groupe);
@@ -163,8 +163,8 @@ public class CombatTourParTour implements StrategieCombat {
             // Les traîtres attaquent le joueur
             for (PersonnageSecondaire elem : groupe) {
                 if (elem.estVivant()
-                    && !elem.estAllie()
-                    && j.estVivant()) {
+                        && !elem.estAllie()
+                        && j.estVivant()) {
 
                     int pvAvant = j.getPointsVie();
 
@@ -176,20 +176,19 @@ public class CombatTourParTour implements StrategieCombat {
                 }
             }
 
-            if(m.estVivant() &&j.estVivant()){
-                List<Personnage> alliees_vivant=new ArrayList<>();
+            if (m.estVivant() && j.estVivant()) {
+
+                List<Personnage> alliees_vivant = new ArrayList<>();
 
                 alliees_vivant.add(j);
 
-                for(PersonnageSecondaire elem : groupe){
-                    if(elem.estAllie() && elem.estVivant()){
+                for (PersonnageSecondaire elem : groupe) {
+                    if (elem.estAllie() && elem.estVivant()) {
                         alliees_vivant.add(elem);
                     }
                 }
 
-                Personnage p=m.choisirCible(alliees_vivant);
-
-                
+                Personnage p = m.choisirCible(alliees_vivant);
 
                 if (p != null) {
                     int pvAvant = j.getPointsVie();
@@ -202,39 +201,43 @@ public class CombatTourParTour implements StrategieCombat {
                         );
                     }
                 }
-
             }
 
-            }else{
-                throw new IllegalStateException("Combat impossible : joueur mort ou aucun ennemi vivant.");
-            }
-            
+        } else {
+            throw new IllegalStateException(
+                "Combat impossible : joueur mort ou aucun ennemi vivant."
+            );
+        }
 
-                
+        boolean joueurVivant = j.estVivant();
 
-        
-
-        boolean joueurVivant=j.estVivant();
-        
-        if(!joueurVivant){
-            this.etatCombat=EtatCombat.DEFAITE;
-        }else{
-            if(compter_Enemies_vivant(m, groupe)==0){
-                this.etatCombat=EtatCombat.VICTOIRE;
-            }else{
-                this.etatCombat=EtatCombat.EN_COURS;
+        if (!joueurVivant) {
+            this.etatCombat = EtatCombat.DEFAITE;
+        } else {
+            if (compter_Enemies_vivant(m, groupe) == 0) {
+                this.etatCombat = EtatCombat.VICTOIRE;
+            } else {
+                this.etatCombat = EtatCombat.EN_COURS;
             }
         }
 
-        int ennemisTues= nbr_ennemies_avant - compter_Enemies_vivant(m, groupe);
+        boolean ennemiTue = monstreVivantAvant && !m.estVivant();
 
-        int alliesMorts=nbr_alliee_avant-compter_Alliees_vivant(groupe);
+        List<PersonnageSecondaire> alliesMorts = new ArrayList<>();
 
-
-
-
-        return new ResultatCombat(this.etatCombat, joueurVivant, ennemisTues, alliesMorts, degatsSubis);
-
-
+        for (PersonnageSecondaire elem : alliesVivantsAvant) {
+            if (!elem.estVivant()) {
+                alliesMorts.add(elem);
+            }
         }
+
+        return new ResultatCombat(
+            this.etatCombat,
+            joueurVivant,
+            ennemiTue,
+            alliesMorts,
+            degatsSubis
+        );
+    }
+
 }
