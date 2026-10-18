@@ -7,9 +7,32 @@ import personnage.Monstre;
 import personnage.Personnage;
 import personnage.PersonnageSecondaire;
 
+/**
+ * CombatTourParTour
+ * 
+ * Stratégie qui developpe un conflit par des coups alternés 
+ * 
+ * <p>Chaque appel à {@link #combattre(Joueur, Monstre, List)} exécute
+ * un tour : le joueur attaque,ensuite les alliées , puis les 
+ * traitres et enfin le monstre s'il est encore vivant.
+ * Les personnages seondaires révèlent leur camp au premier tour ou 
+ * ils sont encore vivants et non révélés.<p>
+ * 
+ * <p>La methode retourne un bilan du tour. Plusieurs appels peuvent 
+ * être nécessaire pour atteindre une victoir ou une défaite.<p>
+ */
+
 public class CombatTourParTour implements StrategieCombat {
 
     private EtatCombat etatCombat;
+
+    /**
+     * Compte les ennemies vivants (le monstre et les traitres)
+     * 
+     * @param m monstre du combat 
+     * @param groupe personnage secondaires du joueur 
+     * @return nbr d'ennemies vivants 
+     */
 
     private int compter_Enemies_vivant(Monstre m, List<PersonnageSecondaire> groupe){
         int nbr_total=0;
@@ -27,6 +50,13 @@ public class CombatTourParTour implements StrategieCombat {
 
     }
 
+    /**
+     * Compte les personnages secondaires alliés encore vivants.
+     * Le joueur principal n'est pas compté
+     * 
+     * @param groupe personnages secondaires
+     * @return nombre de compagnons alliés vivants 
+     */
     private int compter_Alliees_vivant(List<PersonnageSecondaire> groupe){
         int nbr_total=0;
         for(PersonnageSecondaire elem : groupe){
@@ -40,6 +70,14 @@ public class CombatTourParTour implements StrategieCombat {
     }
 
 
+    /**
+     * Sélectionne un adversaire vivant à attaquer .
+     * Le monstre est prioritaire, puis le premier traitre vivant du grp.
+     * 
+     * @param m monstre principal
+     * @param groupe personnages secondaires
+     * @return adversaire sélectionné, ou {@code null} s'il n'en reste aucun 
+     */
     private Personnage choisirEnemies(Monstre m
         , List<PersonnageSecondaire> groupe){
             if(m.estVivant()){
@@ -56,6 +94,26 @@ public class CombatTourParTour implements StrategieCombat {
 
         }
 
+    @Override 
+    /**
+     * Exécute un seul tour d'affrontement et en calcule le bilan.
+     *
+     * <p>Le joueur et ses alliés vivants attaquent des ennemis vivants.
+     * Les traîtres vivants attaquent le joueur. Si le monstre survit, il
+     * choisit une cible parmi le joueur et les alliés encore vivants.
+     * À la fin du tour, le combat est en victoire si aucun ennemi ne reste,
+     * en défaite si le joueur est mort, sinon il reste en cours.</p>
+     *
+     * <p>Les compteurs du résultat représentent uniquement les évolutions
+     * observées pendant ce tour, et non le cumul de tout le combat.</p>
+     *
+     * @param j joueur principal participant au combat
+     * @param m monstre principal affronté
+     * @param groupe personnages secondaires, alliés ou traîtres
+     * @return bilan du tour effectué
+     * @throws IllegalStateException si le joueur était déjà mort ou si
+     *         aucun ennemi n'était vivant au début du tour
+     */
     @Override 
     public  ResultatCombat combattre(   Joueur j, Monstre m
         , List<PersonnageSecondaire> groupe){
