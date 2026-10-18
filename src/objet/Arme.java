@@ -2,6 +2,7 @@ package objet;
 
 import java.util.Random;
 import objet.*;
+import salle.Position;
 import util.Configuration;
 
 
@@ -10,15 +11,15 @@ public class Arme extends Objet {
     private double precision;
     private Random r;
 
-    public Arme(String nom, String description, int degats, double precision, int x_pos, int y_pos) {
-        super(nom, description, x_pos, y_pos);
+    public Arme(String nom, String description, Position pos, int degats, double precision) {
+        super(nom, description, pos);
         this.degats = degats;
         this.precision = precision;
         this.r = new Random();
     }
 
     public Arme() {
-        super("Poings", "A mains nu", 0, 0);
+        super("Poings", "A mains nu", new Position(0,0));
         this.degats = Configuration.getDegatsSansArme();
         this.precision = Configuration.getProbabiliteTouche();
         this.r = new Random();

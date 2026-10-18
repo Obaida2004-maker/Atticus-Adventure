@@ -248,25 +248,25 @@ public class ChargeurMaisonTexte implements ChargeurMaison {
         Position p = positionLocale(salle, r, c);
         switch (etage.type(r, c)) {
             case "FOOD":
-                salle.ajouterObjet(new Nourriture(identifiant("food", e, r, c), "Nourriture",
-                        "De quoi reprendre des forces.", SOIN_NOURRITURE), p);
+                salle.ajouterObjet(new Nourriture( "Nourriture",
+                        "De quoi reprendre des forces.", SOIN_NOURRITURE, p), p);
                 break;
             case "CLE":
                 String idCle = identifiant("cle", e, r, c);
-                salle.ajouterObjet(new Cle(idCle, "Clé", "Une clé qui ouvre une porte."), p);
+                salle.ajouterObjet(new Cle("Clé", "Une clé qui ouvre une porte.", p), p);
                 clesParSalle.computeIfAbsent(salle, s -> new ArrayList<>()).add(idCle);
                 break;
             case "ARME":
-                salle.ajouterObjet(new Arme(identifiant("arme", e, r, c), "Arme", "Une arme.",
+                salle.ajouterObjet(new Arme( "Arme", "Une arme.", p,
                         DEGATS_ARME, Configuration.getProbabiliteTouche()), p);
                 break;
             case "TRESOR":
-                salle.ajouterObjet(new Tresor(identifiant("tresor", e, r, c), "Trésor",
-                        "Le trésor de la maison.", VALEUR_TRESOR), p);
+                salle.ajouterObjet(new Tresor( "Trésor",
+                        "Le trésor de la maison.", p, VALEUR_TRESOR), p);
                 break;
             case "MONSTRE":
                 salle.ajouterMonstre(new Monstre("Monstre", Configuration.getPvMonstre(),
-                        new Arme(identifiant("poings", e, r, c)), AGRESSIVITE_MONSTRE), p);
+                        new Arme(), AGRESSIVITE_MONSTRE), p);
                 break;
             case "REVEIL":
                 if (maison.getSalleDepart() != null) {

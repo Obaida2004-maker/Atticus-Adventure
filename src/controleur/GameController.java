@@ -108,7 +108,7 @@ public class GameController {
         Salle salle = model.getJoueur().getSalleActuelle();
 
         
-        for (PersonnageSecondaire p : salle.getPersonnagesSec()) {
+        for (PersonnageSecondaire p : salle.getPersonnages()) {
 
             if (nomRecherche.equalsIgnoreCase(p.getNom())) {
 
@@ -309,22 +309,7 @@ public class GameController {
                 
         }
 
-
     private void traiterInventaire() {
-
-        Sac sac = model.getJoueur().getSac();
-
-        if (sac.getObjets().isEmpty()) {
-            view.afficherMessage("Votre sac est vide !");
-            return;
-        }
-
-        view.afficherMessage("====== INVENTAIRE ======");
-
-        for (Objet objet : sac.getObjets()) {
-            view.afficherMessage("- " + objet.getNom());
-        }
-
-        view.afficherMessage("========================");
+        view.afficherSac(this.model.getJoueur());
     }
 }

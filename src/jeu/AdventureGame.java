@@ -16,6 +16,9 @@ import util.Configuration;
 import util.Direction;
 import util.EtatJeu;
 
+import java.util.ArrayList;
+import java.util.List;
+
 /**
  * coordonne les pricipales actions d'une partie du jeu d'aventure
  * 
@@ -52,29 +55,28 @@ public class AdventureGame{
         this.strategieCombat=strategieCombat;
         this.etat=EtatJeu.EN_COURS;
         this.monstreEnCombat=null;
-       }
+    }
 
-       /**@return le personnage principal de la partie */
-       public Joueur getJoueur() {
+    /**@return le personnage principal de la partie */
+    public Joueur getJoueur() {
             return joueur;
-        }
+    }
 
-        /** @return le monstre que le joueur combat actuellement, ou {@code null} hors combat */
-        public Monstre getMonstreEnCombat(){
+    /** @return le monstre que le joueur combat actuellement, ou {@code null} hors combat */
+    public Monstre getMonstreEnCombat(){
             return this.monstreEnCombat;
-        }
+    }
 
-        /**
-        * Remet l'état de la partie à {EtatJeu#EN_COURS} et annule
-        * le combat actif. Cette méthode ne recrée ni le joueur ni la maison.
-        */
-       public void commencer(){
+    /**
+     * Remet l'état de la partie à {EtatJeu#EN_COURS} et annule
+     * le combat actif. Cette méthode ne recrée ni le joueur ni la maison.
+     */
+    public void commencer(){
           this.etat = EtatJeu.EN_COURS;
           // salle de depart initialisé dans la classe joueur 
           this.monstreEnCombat=null;
-       }
-
-      /**
+    }
+    /**
         * Tente de déplacer le joueur dans la direction donnée.
         *
         * <p>Le déplacement est interdit si la partie n'est plus en cours
@@ -84,17 +86,16 @@ public class AdventureGame{
         * @param d direction demandée
         * @return {@code true} si le déplacement a réussi, {@code false} sinon
         */
-       public boolean deplacer(Direction d){
+    public boolean deplacer(Direction d){
         if(this.etat != EtatJeu.EN_COURS) return false;
         if(this.monstreEnCombat!=null) return false;
         boolean success = this.joueur.seDeplacer(d);
         if (success) verifierVictoire();
     
         return success;
-       }
+    }
 
-
-        /**
+    /**
         * Tente de ramasser un objet présent dans la salle actuelle.
         *
         * <p>L'objet doit être non nul, appartenir à la salle et être à
@@ -105,33 +106,31 @@ public class AdventureGame{
         * @param o objet à ramasser
         * @return {@code true} si l'objet a été ramassé, {@code false} sinon
         */
-       public boolean ramasser(Objet o) {
-
-            if (etat != EtatJeu.EN_COURS || o == null || this.monstreEnCombat!=null) {
-                return false;
-            }
-
-            Salle salle = joueur.getSalleActuelle();
-
-            if (!salle.getObjets().contains(o)) {
-                return false;
-            }
-
-            Position p_j=joueur.getPosition();
-            Position p_o=o.getPosition();
-
-            if(p_j.distance(p_o)>1){
-                return false;
-            }
-
-            if (!(joueur.ramasserObjet(o))) {
-                return false;
-            }
-            verifierVictoire();
-
-            return true;
+    public boolean ramasser(Objet o) {
+        if (etat != EtatJeu.EN_COURS || o == null || this.monstreEnCombat!=null) {
+            return false;
         }
-        /**
+
+        Salle salle = joueur.getSalleActuelle();
+
+        if (!salle.getObjets().contains(o)) {
+            return false;
+        }
+
+        Position p_j=joueur.getPosition();
+        Position p_o=o.getPosition();
+
+        if(p_j.distance(p_o)>1){
+            return false;
+        }
+        if (!(joueur.ramasserObjet(o))) {
+            return false;
+        }
+        verifierVictoire();
+        return true;
+    }
+
+    /**
         * Exécute une étape de combat contre un monstre de la salle.
         *
         * <p>Au premier appel, le monstre doit être vivant et situé à
@@ -146,7 +145,7 @@ public class AdventureGame{
         * @throws IllegalStateException si la partie est terminée, si un autre
         *         combat est actif ou si le monstre est trop éloigné au départ
         */
-       public ResultatCombat combattre(Monstre m){
+    public ResultatCombat combattre(Monstre m){
             if(etat!=EtatJeu.EN_COURS){
                 throw new IllegalStateException("JEU EST TERMINE!!");
 
@@ -180,17 +179,27 @@ public class AdventureGame{
 
             }
 
-            
+
+            //récupérer le résultat de la phase de combat
             ResultatCombat res = strategieCombat.combattre(this.joueur,m,this.joueur.getGroupe());
-            EtatCombat etatCombat=res.getEtatCombat();
+            EtatCombat etatCombat = res.getEtatCombat();
 
-            if(etatCombat==EtatCombat.VICTOIRE||etatCombat==EtatCombat.DEFAITE) this.monstreEnCombat=null;
+            //appliquer le résultat de la phase de combat au groupe du Joueur et au joueur
+            for (PersonnageSecondaire allieTue : res.getAlliesMorts()) this.getJoueur().getGroupe().remove(allieTue);
+            this.getJoueur().recevoirDegats(res.getDegatsSubis());
 
+            //mettre à jour les informations de la salle dûe au combat
+            if(etatCombat==EtatCombat.VICTOIRE) {
+                this.getJoueur().getSalleActuelle().getMonstres().remove(m);
+                this.monstreEnCombat=null;
+
+            } else if (etatCombat==EtatCombat.DEFAITE) {
+                this.monstreEnCombat=null;
+            }
             verifierVictoire();
             return res;
         
-       }
-
+    }
 
     public boolean recruter(PersonnageSecondaire p){
         
@@ -215,7 +224,7 @@ public class AdventureGame{
         return true;
     }
 
-       public void consommer(Nourriture n){
+    public void consommer(Nourriture n){
             if(this.etat!=EtatJeu.EN_COURS){
                 throw new IllegalStateException("JEU EST TERMINE!!");
             }
@@ -228,8 +237,8 @@ public class AdventureGame{
             }
 
             joueur.consommer(n);
-       }
-       public boolean ouvrirPorte(Direction d){
+    }
+    public boolean ouvrirPorte(Direction d){
          if(etat!=EtatJeu.EN_COURS){
                 return false;
             }
@@ -253,9 +262,9 @@ public class AdventureGame{
 
             return joueur.utiliserCle(porte);
 
-       }
+    }
 
-     /**
+    /**
         * Vérifie et met à jour l'état de la partie.
         *
         * <p>La mort du joueur entraîne une défaite. Pour gagner, le joueur
@@ -264,7 +273,7 @@ public class AdventureGame{
         *
         * @return {@code true} uniquement si la partie est en victoire
         */
-       public boolean verifierVictoire() {
+    public boolean verifierVictoire() {
             if (etat == EtatJeu.VICTOIRE) return true;
 
             if (etat == EtatJeu.DEFAITE) return false;
@@ -279,10 +288,9 @@ public class AdventureGame{
                 return true;
             }
             return false;
-        }
-    
+    }
 
-        /**
+    /**
          * Tente de quitter un combat en se déplaçant.
          *
          * <p>La fuite demande un combat actif, une partie en cours et une
@@ -291,7 +299,7 @@ public class AdventureGame{
          * @param d direction de fuite demandée
          * @return {@code true} si la fuite est effectuée ; {@code false} sinon
          */
-        public boolean fuir(Direction d){
+    public boolean fuir(Direction d){
             if(this.etat!=EtatJeu.EN_COURS || this.monstreEnCombat==null){
                 return false;
             }
@@ -323,16 +331,81 @@ public class AdventureGame{
                 monstreEnCombat=null;
 
                 return true;
-        }
+    }
 
     /**
      * Indique si la partie a atteint un état final
      * @return {@code true} si la partie est gagnée ou perdu
      */
-       public boolean estTermine(){
+    public boolean estTermine(){
             return etat == EtatJeu.VICTOIRE || etat == EtatJeu.DEFAITE;
+    }
+
+    /**
+     * Retourne la liste des objets directement autour du joueur
+     * @return {@code List<Objet>}
+     */
+    public List<Objet> getObjetAlentours() {
+        List<Objet> objetsAutour =new ArrayList<>();
+        for (Objet obj : this.getJoueur().getSalleActuelle().getObjets()) {
+            int distance_x = Math.abs(obj.getPosition().get_x() - this.joueur.getPosition().get_x());
+            int distance_y = Math.abs(obj.getPosition().get_y() - this.joueur.getPosition().get_y());
+            if ((distance_y + distance_x) <= 1) {
+                objetsAutour.add(obj);
+            }
         }
-        
+        return objetsAutour;
+    }
+
+    /**
+     * Retourne la liste des Monstres directement autour du joueur
+     * @return {@code List<Monstre>}
+     */
+    public List<Monstre> getMonstresAlentours() {
+        List<Monstre> monstresAutour = new ArrayList<>();
+        for (Monstre monstre : this.getJoueur().getSalleActuelle().getMonstres()) {
+            int distance_x = Math.abs(monstre.getPosition().get_x() - this.joueur.getPosition().get_x());
+            int distance_y = Math.abs(monstre.getPosition().get_y() - this.joueur.getPosition().get_y());
+            if ((distance_y + distance_x) <= 1) {
+                monstresAutour.add(monstre);
+            }
+        }
+        return monstresAutour;
+    }
+
+    /**
+     * Retourne la liste des Personnages secondaires directement autour du joueur
+     * @return {@code List<PersonnageSecondaire>}
+     */
+    public List<PersonnageSecondaire> getPersonnagesSecondairesAlentours() {
+        List<PersonnageSecondaire> personnageSecondairesAutour = new ArrayList<>();
+        for (PersonnageSecondaire perso : this.getJoueur().getSalleActuelle().getPersonnages()) {
+            int distance_x = Math.abs(perso.getPosition().get_x() - this.joueur.getPosition().get_x());
+            int distance_y = Math.abs(perso.getPosition().get_y() - this.joueur.getPosition().get_y());
+            if ((distance_y + distance_x) <= 1) {
+                personnageSecondairesAutour.add(perso);
+            }
+        }
+        return personnageSecondairesAutour;
+    }
+
+    /**
+     * Retourne la liste des portes directement autour du joueur
+     * @return {@code List<Portes>}
+     */
+    public List<Porte> getPorteAlentours() {
+        List<Porte> porteAutour = new ArrayList<>();
+        for (Porte porte : this.getJoueur().getSalleActuelle().getPortes()) {
+            int distance_x = Math.abs(porte.getPosition().get_x() - this.joueur.getPosition().get_x());
+            int distance_y = Math.abs(porte.getPosition().get_y() - this.joueur.getPosition().get_y());
+            if ((distance_y + distance_x) <= 1) {
+                porteAutour.add(porte);
+            }
+        }
+        return porteAutour;
+    }
+
+
 
 
 

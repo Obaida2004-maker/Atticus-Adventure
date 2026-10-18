@@ -1,7 +1,10 @@
 import chargement.CarteInvalideException;
 import chargement.ChargeurMaisonTexte;
 import combat.CombatTourParTour;
+import combat.EtatCombat;
+import combat.ResultatCombat;
 import combat.StrategieCombat;
+import controleur.GameController;
 import jeu.AdventureGame;
 import org.w3c.dom.Text;
 import personnage.Joueur;
@@ -14,7 +17,9 @@ import vue.Gameview;
 import vue.TextView;
 
 import java.io.File;
+import java.lang.reflect.Array;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 import java.util.Scanner;
 
@@ -42,7 +47,7 @@ class Main {
         System.out.println();
         String nomMaison = "";
 
-        //Demander à l'utilisateur de sélectionner une maison & chargement dès la séléction
+        //Demander à l'utilisateur de sélectionner une maison & chargement de la séléction
         Maison maison = null;
         while (nomMaison.isEmpty() || maison == null) {
             System.out.println("Entrer le nom de la maison choisie :");
@@ -57,65 +62,80 @@ class Main {
             }
         }
 
-        //création des différents Object java pour la méthode de commencer de AdventureGame
-        //initialisation du perso
+        //création des différents Object java pour la méthode démarrer du controller
         Joueur joueur = new Joueur(maison.getSalleDepart());
         CombatTourParTour strategieCombat = new CombatTourParTour();
         AdventureGame adventureGame = new AdventureGame(maison, joueur, config, strategieCombat);
-        adventureGame.commencer();
 
+        GameController controller = new GameController(adventureGame, view);
+        controller.demarrer();
 
-        EtatVue etatVue = EtatVue.SALLE;
+        //boucle de jeu
         while (!adventureGame.estTermine()) {
-            String requete = view.lireCommande();
-            String premierMembre = requete.split("")[0];
-            //s'assure qu'il y a bien qu'un seul espace dans chaque commande
-            String secondMembre = requete.split("")[1];
+            String cmd = view.lireCommande();
+            controller.traiterCommande(cmd);
+        }
 
-            if (etatVue == EtatVue.SAC) {
-                view.afficherSac(adventureGame.getJoueur());
-                switch (premierMembre) {
-                    case "fermer":
-                        etatVue = EtatVue.SALLE;
-                    case "équiper":
-                        if (!adventureGame.getJoueur().equiper(secondMembre)) {
-                            view.afficherMessage("Arme non possédée");
-                    }
-                    case "consommer":
-                        if (!adventureGame.getJoueur().consommer(secondMembre)) {
-                            view.afficherMessage("Nourriture non possédée");
-                        };
-                }
-            } else if (etatVue == EtatVue.COMBAT) {
-
-            } else {
-                view.afficherSalle(adventureGame.getJoueur().getSalleActuelle(), adventureGame.getJoueur());
-                switch (requete) {
-                    case "q":
-                        adventureGame.deplacer(Direction.EST);
-                    case "z":
-                        adventureGame.deplacer(Direction.NORD);
-                    case "d":
-                        adventureGame.deplacer(Direction.OUEST);
-                    case "s":
-                        adventureGame.deplacer(Direction.SUD);
-                    case "sac":
-                        etatVue = EtatVue.SALLE;
-                    case "recruter":
-                    default:
-                        break;
-                }
-            }
+//        EtatVue etatVue = EtatVue.SALLE;
+//        while (!adventureGame.estTermine()) {
+//            String requete = view.lireCommande();
+//            String[] requeteDecoupe = requete.split("");
+//            String premierMembre = requeteDecoupe[0];
+//            StringBuilder secondMembre = new StringBuilder();
+//            for (int i = 1; i<requeteDecoupe.length; i++ ) {
+//                secondMembre.append(" ").append(requeteDecoupe[i]);
+//            }
+//
+//            if (etatVue == EtatVue.SAC) {
+//                view.afficherSac(adventureGame.getJoueur());
+//                switch (premierMembre) {
+//                    case "fermer":
+//                        if (adventureGame.getMonstreEnCombat() == null) {
+//                            etatVue = EtatVue.SALLE;
+//                        } else {
+//                            etatVue = EtatVue.COMBAT;
+//                        }
+//                    case "équiper":
+//                        if (!adventureGame.getJoueur().equiper(secondMembre.toString())) {
+//                            view.afficherMessage("Arme non possédée");
+//                    }
+//                    case "consommer":
+//                        if (!adventureGame.getJoueur().consommer(secondMembre.toString())) {
+//                            view.afficherMessage("Nourriture non possédée");
+//                        };
+//                }
+//            } else if (etatVue == EtatVue.COMBAT) {
+//                switch (premierMembre) {
+//                    case "sac": etatVue = EtatVue.SAC;
+//                    case "attaquer" :
+//                        ResultatCombat res = adventureGame.combattre(adventureGame.getMonstreEnCombat());
+//                        if (res.getEtatCombat() == EtatCombat.VICTOIRE) {
+//                            etatVue = EtatVue.SALLE;
+//                        }
+//
+//
+//                }
+//            } else {
+//                view.afficherSalle(adventureGame.getJoueur().getSalleActuelle(), adventureGame.getJoueur());
+//                switch (premierMembre) {
+//                    case "q": adventureGame.deplacer(Direction.EST);
+//                    case "z": adventureGame.deplacer(Direction.NORD);
+//                    case "d": adventureGame.deplacer(Direction.OUEST);
+//                    case "s": adventureGame.deplacer(Direction.SUD);
+//                    case "sac": etatVue = EtatVue.SAC;
+//                    case "attaquer" :
+//                        if (!adventureGame.getJoueur().consommer(secondMembre.toString())) {
+//                            view.afficherMessage("Nourriture non possédée");
+//                        };
+//                    case "recruter":
+//                    default: break;
+//                }
+//            }
+        //message de fin de jeu
         if (adventureGame.verifierVictoire()) {
             view.afficherMessage("Vous avez gagné !");
         } else {
             view.afficherMessage("Vous avez perdu !");
         }
-    }
-
-
-
-
-
     }
 }

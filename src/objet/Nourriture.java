@@ -1,12 +1,13 @@
 package objet;
 
 import personnage.Joueur;
+import salle.Position;
 
 public class Nourriture extends Objet {
     private int pointsSoin;
 
-    public Nourriture(String id, String nom, String description, int pointsSoin, int x_pos, int y_pos) {
-        super(id, nom, description, x_pos, y_pos);
+    public Nourriture(String nom, String description, int pointsSoin, Position pos) {
+        super(nom, description, pos);
         this.pointsSoin = pointsSoin;
     }
 

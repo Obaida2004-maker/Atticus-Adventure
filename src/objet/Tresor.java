@@ -1,10 +1,12 @@
 package objet;
 
+import salle.Position;
+
 public class Tresor extends Objet {
     private int valeur;
 
-    public Tresor(String id, String nom, String description, int valeur, int x_pos, int y_pos) {
-        super(id, nom, description, x_pos, y_pos);
+    public Tresor(String nom, String description, Position pos, int valeur) {
+        super(nom, description, pos);
         this.valeur = valeur;
     }
 

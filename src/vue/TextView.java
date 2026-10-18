@@ -122,7 +122,7 @@ public class TextView implements Gameview{
         }
 
         System.out.println(
-            "Ennemis tués : " + r.getEnnemisTues()
+            "Ennemis tués : " + r.getEnnemiTue()
         );
     }
     @Override
@@ -179,4 +179,19 @@ public class TextView implements Gameview{
         System.out.println("=================");
     }
 
-    }   
+    @Override
+    public void afficherSac(Joueur j) {
+        if (j.getSac().getObjets().isEmpty()) {
+            this.afficherMessage("Votre sac est vide !");
+            return;
+        }
+
+        this.afficherMessage("====== INVENTAIRE ======");
+
+        for (Objet objet : j.getSac().getObjets()) {
+            this.afficherMessage("- " + objet.getNom());
+        }
+
+        this.afficherMessage("========================");
+    }
+}
