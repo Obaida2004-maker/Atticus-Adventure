@@ -20,6 +20,7 @@ public class AdventureGame{
     private Configuration configuration;
     private StrategieCombat strategieCombat;
     private EtatJeu etat;
+
     public AdventureGame(Maison maison , Joueur joueur,
                          Configuration configuration, StrategieCombat strategieCombat){
         this.maison=maison;
@@ -31,10 +32,9 @@ public class AdventureGame{
        public Joueur getJoueur() {
             return joueur;
         }
+
        public void commencer(){
           this.etat = EtatJeu.EN_COURS;
-          //c'est à l'initialisation de joueur qu'il faut set sa salle de départ, les changements de salle suivant seront gérés dans la classe Joueur directement en fonction des déplacements
-          this.joueur.setSalleActuelle(maison.getSalleDepart());
        }
 
        public boolean deplacer(Direction d){
@@ -142,7 +142,7 @@ public class AdventureGame{
                 etat = EtatJeu.DEFAITE;
                 return false;
             }
-            // il faut que le joueur atteint la porte de sortie et sortir pour quil gagne 
+            // il faut que le joueur atteint la porte de sortie et sortir pour qu'il gagne
             if (joueur.possedeTresor() && maison.estSortie(joueur.getSalleActuelle()) && joueur.getPosition().equals(maison.getPositionSortie()))  {
                 etat = EtatJeu.VICTOIRE;
                 return true;

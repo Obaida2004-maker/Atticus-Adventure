@@ -7,9 +7,11 @@ public abstract class Objet {
     private final String nom;
     private final String description;
     private Position pos;
+    private static int N;
 
-    public Objet(String id, String nom, String description, int x_pos, int y_pos) {
-        this.id = id;
+    public Objet(String nom, String description, int x_pos, int y_pos) {
+        this.id = String.valueOf(N);
+        Objet.N+=1;
         this.nom = nom;
         this.description = description;
         this.pos =  new Position(x_pos,y_pos);

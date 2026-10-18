@@ -19,9 +19,9 @@ public class Joueur extends Personnage {
     private boolean possedeTresor;
     private List<PersonnageSecondaire> groupe;
 
-    public Joueur(String idHands, Salle salleDepart) {
-        super("Joueur", Configuration.getPvJoueur(), new Arme(idHands));
-        Arme hands = new Arme(idHands);
+    public Joueur(Salle salleDepart) {
+        super("Joueur", Configuration.getPvJoueur(), new Arme());
+        Arme hands = new Arme();
         this.sac = new Sac(hands);
         this.salleActuelle = salleDepart;
         this.possedeTresor = false;
