@@ -1,14 +1,15 @@
 package combat;
 
+import java.util.ArrayList;
+import java.util.List;
 import personnage.Joueur;
 import personnage.Monstre;
 import personnage.Personnage;
 import personnage.PersonnageSecondaire;
 
-import java.util.ArrayList;
-import java.util.List;
-
 public class CombatTourParTour implements StrategieCombat {
+
+    private EtatCombat etatCombat;
 
     private int compter_Enemies_vivant(Monstre m, List<PersonnageSecondaire> groupe){
         int nbr_total=0;
@@ -71,15 +72,15 @@ public class CombatTourParTour implements StrategieCombat {
                 }
             }
 
+            
+
             int nbr_alliee_avant=compter_Alliees_vivant(groupe);
             int nbr_ennemies_avant=compter_Enemies_vivant(m,groupe);
 
            
 
            
-
-            while(j.estVivant() && compter_Enemies_vivant(m,groupe) > 0 ){
-
+            if(j.estVivant()&&nbr_ennemies_avant>0){
                 Personnage qui_attaquer=choisirEnemies(m,groupe);
 
 
@@ -147,10 +148,26 @@ public class CombatTourParTour implements StrategieCombat {
 
             }
 
-        }
+            }else{
+                throw new IllegalStateException("Combat impossible : joueur mort ou aucun ennemi vivant.");
+            }
+            
+
+                
+
+        
 
         boolean joueurVivant=j.estVivant();
-        boolean victoire=joueurVivant && compter_Enemies_vivant(m, groupe)==0;
+        
+        if(!joueurVivant){
+            this.etatCombat=EtatCombat.DEFAITE;
+        }else{
+            if(compter_Enemies_vivant(m, groupe)==0){
+                this.etatCombat=EtatCombat.VICTOIRE;
+            }else{
+                this.etatCombat=EtatCombat.EN_COURS;
+            }
+        }
 
         ennemisTues= nbr_ennemies_avant - compter_Enemies_vivant(m, groupe);
 
@@ -159,7 +176,7 @@ public class CombatTourParTour implements StrategieCombat {
 
 
 
-        return new ResultatCombat(victoire, joueurVivant, ennemisTues, alliesMorts, degatsSubis);
+        return new ResultatCombat(this.etatCombat, joueurVivant, ennemisTues, alliesMorts, degatsSubis);
 
 
         }

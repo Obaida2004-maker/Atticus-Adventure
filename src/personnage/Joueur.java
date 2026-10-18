@@ -1,7 +1,8 @@
 package personnage;
 
-import util.Direction;
 import inventaire.Sac;
+import java.util.ArrayList;
+import java.util.List;
 import objet.Arme;
 import objet.Cle;
 import objet.Nourriture;
@@ -9,10 +10,9 @@ import objet.Objet;
 import salle.Porte;
 import salle.Salle;
 import util.Configuration;
-
-import java.util.ArrayList;
-import java.util.List;
-
+import util.Direction;
+import salle.Position;
+import salle.TypeCase;
 public class Joueur extends Personnage {
     private Sac sac;
     private Salle salleActuelle;
@@ -26,6 +26,11 @@ public class Joueur extends Personnage {
         this.salleActuelle = salleDepart;
         this.possedeTresor = false;
         this.groupe = new ArrayList<>();
+        setPosition(new Position(0, 0));
+    }
+
+    public  List<PersonnageSecondaire> getGroupe(){
+        return this.groupe;
     }
 
     public boolean ramasserObjet(Objet o) {
@@ -68,7 +73,21 @@ public class Joueur extends Personnage {
     //je ne peux pas l'implémenter pour l'instant, il me faut l'information des positions des murs dans la salle
     // (pas implémenter dans salle) + il me faut un moyen d'enregistrer la position du joueur.
     public boolean seDeplacer(Direction d) {
-        return false;
+        Position actuelle = getPosition();
+
+        Position nouvelle = actuelle.deplacer(d);
+
+        if (salleActuelle.getTypeCase(
+                nouvelle.get_x(),
+                nouvelle.get_y()) == TypeCase.MUR) {
+
+            return false;
+        }
+
+    
+        setPosition(nouvelle);
+
+        return true;
     }
 
     public void ajouterCompagnon(PersonnageSecondaire p) {
@@ -79,6 +98,10 @@ public class Joueur extends Personnage {
 
     public Salle getSalleActuelle() {
         return salleActuelle;
+    }
+
+    public Sac getSac(){
+        return this.sac;
     }
 
 
