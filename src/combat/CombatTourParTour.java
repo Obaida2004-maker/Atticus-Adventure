@@ -94,7 +94,7 @@ public class CombatTourParTour implements StrategieCombat {
 
         }
 
-    @Override 
+    
     /**
      * Exécute un seul tour d'affrontement et en calcule le bilan.
      *
