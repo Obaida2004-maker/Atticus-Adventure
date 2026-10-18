@@ -55,7 +55,7 @@ public class Configuration {
                 "Les PV du joueur doivent être positifs"
             );
         }
-        pvJoueur = pvJoueur;
+        Configuration.pvJoueur = pvJoueur;
     }
 
     static public void setPvMonstre(int pvMonstre) {
@@ -64,7 +64,7 @@ public class Configuration {
                 "Les PV du monstre doivent être positifs"
             );
         }
-        pvMonstre = pvMonstre;
+        Configuration.pvMonstre = pvMonstre;
     }
 
     static public void setCapaciteSac(int capaciteSac) {
@@ -73,7 +73,7 @@ public class Configuration {
                 "La capacité du sac doit être positive"
             );
         }
-        capaciteSac = capaciteSac;
+        Configuration.capaciteSac = capaciteSac;
     }
 
     static public void setNbPersonnageSecondaires(int nbPersonnageSecondaires) {
@@ -82,7 +82,7 @@ public class Configuration {
                 "Le nombre de personnages secondaires ne peut pas être négatif"
             );
         }
-        nbPersonnageSecondaires = nbPersonnageSecondaires;
+        Configuration.nbPersonnageSecondaires = nbPersonnageSecondaires;
     }
 
     static public void setDegatsSansArme(int degatsSansArme) {
@@ -91,7 +91,7 @@ public class Configuration {
                 "Les dégâts ne peuvent pas être négatifs"
             );
         }
-        degatsSansArme = degatsSansArme;
+        Configuration.degatsSansArme = degatsSansArme;
     }
 
     static public void setProbabiliteTouche(double probabiliteTouche) {
@@ -102,6 +102,6 @@ public class Configuration {
                 "La probabilité doit être entre 0 et 1"
             );
         }
-        probabiliteTouche = probabiliteTouche;
+        Configuration.probabiliteTouche = probabiliteTouche;
     }
 }

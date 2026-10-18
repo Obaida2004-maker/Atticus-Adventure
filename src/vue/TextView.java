@@ -38,6 +38,7 @@ public class TextView implements Gameview{
      */
     public void afficherSalle(Salle s,Joueur j) {
         System.out.println("===== SALLE =====");
+        afficherCarte(s,j);
 
         System.out.println("Nom : " + s.getNom());
         System.out.println("Description : " + s.getDescription());
@@ -95,6 +96,10 @@ public class TextView implements Gameview{
         for(PersonnageSecondaire g:groupe){
             System.out.println("- "+g.getNom());
         }
+        System.out.println("Sac : ");
+        for (Objet elem : j.getSac().getObjets()) {
+            System.out.println("-"+elem.getNom());
+        }
 
         if(j.getArmeEquipee()!=null){
             System.out.println("Arme : "+j.getArmeEquipee().getNom());
@@ -102,6 +107,7 @@ public class TextView implements Gameview{
             System.out.println("Arme : aucune");
         }
         System.out.println("Trésor : " + (j.possedeTresor() ? "Oui" : "Non"));
+        
 
         System.out.println("==================");
     }
