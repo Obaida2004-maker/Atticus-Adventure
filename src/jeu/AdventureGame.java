@@ -1,8 +1,8 @@
 package jeu;
 
+import combat.EtatCombat;
 import combat.ResultatCombat;
 import combat.StrategieCombat;
-import combat.EtatCombat;
 import objet.Nourriture;
 import objet.Objet;
 import personnage.Joueur;
@@ -10,11 +10,23 @@ import personnage.Monstre;
 import personnage.PersonnageSecondaire;
 import salle.Maison;
 import salle.Porte;
-import salle.Salle;
 import salle.Position;
+import salle.Salle;
 import util.Configuration;
 import util.Direction;
 import util.EtatJeu;
+
+/**
+ * coordonne les pricipales actions d'une partie du jeu d'aventure
+ * 
+ * <p>cette class contient la maison,joueur,la strategie de joueur
+ * et l'etat de la partie. Elle verifie les conditions necessaires avant 
+ * les deplacements , combats,recrutements et interactions avec les objets.</p>
+ * 
+ * <p> Un combat reste associé au meme monstre tant qu'il n'est pas
+ * terminé ou que le joueur n'a pas fui.</p> 
+ */
+
 
 public class AdventureGame{
     private Maison maison;
@@ -24,7 +36,14 @@ public class AdventureGame{
     private EtatJeu etat;
     private Monstre monstreEnCombat;
 
-    
+    /**
+     * Initialise une partie en cours, sans combat actif.
+     *
+     * @param maison maison dans laquelle se déroule l'aventure
+     * @param joueur personnage principal déjà créé
+     * @param configuration paramètres de configuration de la partie
+     * @param strategieCombat stratégie utilisée lors des affrontements
+     */
     public AdventureGame(Maison maison , Joueur joueur,
                          Configuration configuration, StrategieCombat strategieCombat){
         this.maison=maison;
@@ -34,20 +53,37 @@ public class AdventureGame{
         this.etat=EtatJeu.EN_COURS;
         this.monstreEnCombat=null;
        }
+
+       /**@return le personnage principal de la partie */
        public Joueur getJoueur() {
             return joueur;
         }
-        
+
+        /** @return le monstre que le joueur combat actuellement, ou {@code null} hors combat */
         public Monstre getMonstreEnCombat(){
             return this.monstreEnCombat;
         }
 
+        /**
+        * Remet l'état de la partie à {EtatJeu#EN_COURS} et annule
+        * le combat actif. Cette méthode ne recrée ni le joueur ni la maison.
+        */
        public void commencer(){
           this.etat = EtatJeu.EN_COURS;
           // salle de depart initialisé dans la classe joueur 
           this.monstreEnCombat=null;
        }
 
+      /**
+        * Tente de déplacer le joueur dans la direction donnée.
+        *
+        * <p>Le déplacement est interdit si la partie n'est plus en cours
+        * ou si un combat est actif. Après un déplacement réussi, les
+        * conditions de victoire sont vérifiées.</p>
+        *
+        * @param d direction demandée
+        * @return {@code true} si le déplacement a réussi, {@code false} sinon
+        */
        public boolean deplacer(Direction d){
         if(this.etat != EtatJeu.EN_COURS) return false;
         if(this.monstreEnCombat!=null) return false;
@@ -57,6 +93,18 @@ public class AdventureGame{
         return success;
        }
 
+
+        /**
+        * Tente de ramasser un objet présent dans la salle actuelle.
+        *
+        * <p>L'objet doit être non nul, appartenir à la salle et être à
+        * une distance maximale de une case du joueur. Le jeu doit être
+        * en cours et aucun combat ne doit être actif. Le sac et le joueur
+        * décident ensuite si le ramassage est possible.</p>
+        *
+        * @param o objet à ramasser
+        * @return {@code true} si l'objet a été ramassé, {@code false} sinon
+        */
        public boolean ramasser(Objet o) {
 
             if (etat != EtatJeu.EN_COURS || o == null || this.monstreEnCombat!=null) {
@@ -83,10 +131,22 @@ public class AdventureGame{
 
             return true;
         }
+        /**
+        * Exécute une étape de combat contre un monstre de la salle.
+        *
+        * <p>Au premier appel, le monstre doit être vivant et situé à
+        * exactement une case du joueur. Les appels suivants peuvent
+        * poursuivre le même combat. Le monstre actif est libéré en cas
+        * de victoire ou de défaite du combat, puis l'état du jeu est vérifié.</p>
+        *
+        * @param m monstre à attaquer ou combat à poursuivre
+        * @return résultat de cette étape de combat (victoire, défaite ou en cours)
+        * @throws IllegalArgumentException si le monstre est nul, absent de la
+        *         salle ou déjà mort au début de l'affrontement
+        * @throws IllegalStateException si la partie est terminée, si un autre
+        *         combat est actif ou si le monstre est trop éloigné au départ
+        */
        public ResultatCombat combattre(Monstre m){
-
-            
-
             if(etat!=EtatJeu.EN_COURS){
                 throw new IllegalStateException("JEU EST TERMINE!!");
 
@@ -130,6 +190,7 @@ public class AdventureGame{
             return res;
         
        }
+
 
     public boolean recruter(PersonnageSecondaire p){
         
@@ -194,6 +255,15 @@ public class AdventureGame{
 
        }
 
+     /**
+        * Vérifie et met à jour l'état de la partie.
+        *
+        * <p>La mort du joueur entraîne une défaite. Pour gagner, le joueur
+        * doit être vivant, posséder le trésor et atteindre la position de
+        * sortie de la maison. Un état final déjà établi est conservé.</p>
+        *
+        * @return {@code true} uniquement si la partie est en victoire
+        */
        public boolean verifierVictoire() {
             if (etat == EtatJeu.VICTOIRE) return true;
 
@@ -211,6 +281,16 @@ public class AdventureGame{
             return false;
         }
     
+
+        /**
+         * Tente de quitter un combat en se déplaçant.
+         *
+         * <p>La fuite demande un combat actif, une partie en cours et une
+         * direction cardinale. L'intention du code est d'éloigner le joueur
+         * du monstre avant d'annuler le combat. 
+         * @param d direction de fuite demandée
+         * @return {@code true} si la fuite est effectuée ; {@code false} sinon
+         */
         public boolean fuir(Direction d){
             if(this.etat!=EtatJeu.EN_COURS || this.monstreEnCombat==null){
                 return false;
@@ -230,8 +310,8 @@ public class AdventureGame{
                 Position positionMonstre=monstreEnCombat.getPosition();
 
                 int ancienneDistance=positionActuelle.distance(positionMonstre);
-
-                if(nouvellePosition<=ancienneDistance){
+                int nouvelleDistance=nouvellePosition.distance(positionMonstre);
+                if(nouvelleDistance==ancienneDistance){
                     return false;
                 }
             }
@@ -245,6 +325,10 @@ public class AdventureGame{
                 return true;
         }
 
+    /**
+     * Indique si la partie a atteint un état final
+     * @return {@code true} si la partie est gagnée ou perdu
+     */
        public boolean estTermine(){
             return etat == EtatJeu.VICTOIRE || etat == EtatJeu.DEFAITE;
         }
