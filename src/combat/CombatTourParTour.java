@@ -120,8 +120,7 @@ public class CombatTourParTour implements StrategieCombat {
 
             
             
-            int ennemisTues=0;
-            int alliesMorts=0;
+            
             int degatsSubis=0;
 
             for (PersonnageSecondaire elem : groupe) {
@@ -227,9 +226,9 @@ public class CombatTourParTour implements StrategieCombat {
             }
         }
 
-        ennemisTues= nbr_ennemies_avant - compter_Enemies_vivant(m, groupe);
+        int ennemisTues= nbr_ennemies_avant - compter_Enemies_vivant(m, groupe);
 
-        alliesMorts=nbr_alliee_avant-compter_Alliees_vivant(groupe);
+        int alliesMorts=nbr_alliee_avant-compter_Alliees_vivant(groupe);
 
 
 
