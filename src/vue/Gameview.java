@@ -10,4 +10,5 @@ public interface Gameview{
     public void afficherJoueur(Joueur j);
     public void afficherCombat(ResultatCombat r);
     public String lireCommande();
+    public void traiterRecrutement(String s);
 }

@@ -86,7 +86,7 @@ public class GameController {
 
         }else if(commande.equals("recruter") || commande.startsWith("recruter ") ){
 
-            view.traiterRecrutement(commande);
+            traiterRecrutement(commande);
 
         } 
         else {
@@ -189,11 +189,11 @@ public class GameController {
             view.afficherMessage("Fuite réussie! Vous avez quitté le combat.");
 
             view.afficherSalle(
-                    this.joueur.getSalleActuelle(),
-                    this.joueur
+                    model.getJoueur().getSalleActuelle(),
+                    model.getJoueur()
                 );
             
-                view.afficherJoueur(this.joueur);
+                view.afficherJoueur(model.getJoueur());
         
        }else{
             view.afficherMessage("Fuite impossible ! Vérifiez qu'un combat est en cours et que le déplacement est possible.");
@@ -214,17 +214,17 @@ public class GameController {
 
         Salle salle = model.getJoueur().getSalleActuelle();
 
-        for (ObjetAuSol element : salle.getObjetsAuSol()) {
+        for (Objet element : salle.getObjets()) {
 
-            Objet objet = element.getObjet();
+            
 
-            if (nomRecherche.equalsIgnoreCase(objet.getNom())) {
+            if (nomRecherche.equalsIgnoreCase(element.getNom())) {
 
                 boolean reussi = model.ramasser(element);
 
                 if (reussi) {
                     view.afficherMessage(
-                        "Objet ramassé : " + objet.getNom()
+                        "Objet ramassé : " + element.getNom()
                     );
 
                     view.afficherSalle(
@@ -234,7 +234,7 @@ public class GameController {
 
                 } else {
                     view.afficherMessage(
-                        "Impossible de ramasser : " + objet.getNom()
+                        "Impossible de ramasser : " + element.getNom()
                     );
                 }
 
@@ -252,7 +252,7 @@ public class GameController {
         String nomRecherche="";
 
         if (mots.length ==2) {
-            nomRecherche=mot[1].trim();
+            nomRecherche=mots[1].trim();
         }
 
         Monstre monstre=model.getMonstreEnCombat();
