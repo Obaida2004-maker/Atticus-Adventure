@@ -16,11 +16,18 @@ import util.Direction;
  * et récupère les commandes saisies sur l'entrée standard. Elle ne décide
  * pas si les actions demandées sont autorisées.</p>
  */
-public class TextView implements Gameview{
+public class TextView implements Gameview {
     private Scanner scanner;
-     public TextView() {
+    private Maison maison;
+    
+
+    public TextView() {
         this.scanner = new Scanner(System.in);
     }
+    public void setMaison(Maison maison) {
+        this.maison = maison;
+    }
+    
     @Override
      /**
      * Affiche un message sur la console.
@@ -190,6 +197,7 @@ public class TextView implements Gameview{
 
             if (position.equals(porte.getPosition(salle))) {
 
+
                 return porte.estVerrouillee() ? "🔒" : "🚪";
             }
         }
@@ -261,7 +269,12 @@ public class TextView implements Gameview{
                     System.out.print("🧱");
                 }else if (personnagePresent(s, p)) {
                     System.out.print("🧙");
+                }else if (maison != null
+                        && s == maison.getSalleSortie()
+                        && p.equals(maison.getPositionSortie())) {
+                    System.out.print("🏁");
                 }
+
                 else {
                     System.out.print("⬜");
                 }

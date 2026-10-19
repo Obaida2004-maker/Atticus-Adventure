@@ -11,6 +11,7 @@ public class Maison {
     private Position positionDepart;
     private Salle salleSortie;
     private Position positionSortie;
+    private Porte porteSortie;
 
     public Maison(String nom) {
         this.nom = nom;
@@ -43,6 +44,7 @@ public class Maison {
     public void definirSortie(Salle s, Position p) {
         this.salleSortie = s;
         this.positionSortie = p;
+        this.porteSortie = (s == null) ? null : new Porte(s, p, null, null, null);
     }
 
     public Salle getSalleDepart() {
@@ -59,6 +61,10 @@ public class Maison {
 
     public Position getPositionSortie() {
         return positionSortie;
+    }
+
+    public Porte getPorteSortie() {
+        return porteSortie;
     }
 
     public boolean estSortie(Salle s) {

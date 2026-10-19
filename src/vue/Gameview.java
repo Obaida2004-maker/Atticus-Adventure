@@ -2,7 +2,7 @@ package vue;
 
 import combat.ResultatCombat;
 import personnage.Joueur;
-import salle.Salle;
+import salle.*;
 
 public interface Gameview{
     public void afficherMessage(String message);
@@ -11,5 +11,5 @@ public interface Gameview{
     public void afficherJoueur(Joueur j);
     public void afficherCombat(ResultatCombat r);
     public String lireCommande();
-
+    public void setMaison(Maison maison);
 }

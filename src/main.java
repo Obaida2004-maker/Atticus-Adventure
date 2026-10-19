@@ -19,6 +19,7 @@ class Main {
 
         //initialisation des objets principaux nécessaires
         Gameview view = new TextView();
+        
         Configuration config = new Configuration(20, 10, 10, 5, 2, 0.8);
 
         //parcourir le dossier contenant les maisons pour réaliser un dictionnaire des chemins des maisons.
@@ -85,9 +86,8 @@ class Main {
                 System.out.println("Erreur lors du chargement : " + e.getMessage());
             }
         }
-
+        view.setMaison(maison);
         //création des différents Object java pour la méthode démarrer du controller
-        System.out.println("hauteur "+maison.getSalleDepart().getHauteur() +"lar "+maison.getSalleDepart().getLargeur());
         Joueur joueur = new Joueur(maison.getSalleDepart());
         CombatTourParTour strategieCombat = new CombatTourParTour();
 
