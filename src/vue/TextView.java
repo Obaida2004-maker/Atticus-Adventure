@@ -238,21 +238,32 @@ public class TextView implements Gameview{
                 Position p = new Position(x, y);
 
                 if (j.getPosition().equals(p)) {
-                    System.out.print("J");
+                    System.out.print("🧍");
                 }
                 else if (s.getMonstre(p) != null) {
-                    System.out.print("M");
+                    System.out.print("👹");
                 }
                 else if (s.getObjet(p) != null) {
-                    System.out.print("O");
+                    Objet obj = s.getObjet(p);
+                    if(obj.getNom().equals("Nourriture")){
+                        System.out.print("🍖");
+                    }else if(obj.getNom().equals("Clé")){
+                        System.out.print("🗝️");
+                    }else if(obj.getNom().equals("Trésor")){
+                        System.out.print("💎");
+                    }else if(obj.getNom().equals("Arme")){
+                        System.out.print("⚔️");
+                    }else{
+                        System.err.println(".");
+                    }
                 }
                 else if (s.getTypeCase(x, y) == TypeCase.MUR) {
-                    System.out.print("#");
+                    System.out.print("🧱");
                 }else if (personnagePresent(s, p)) {
-                    System.out.print("C");
+                    System.out.print("🧙");
                 }
                 else {
-                    System.out.print(".");
+                    System.out.print("⬜");
                 }
             }
             System.out.print(
