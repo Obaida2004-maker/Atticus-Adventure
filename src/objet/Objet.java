@@ -16,7 +16,9 @@ public abstract class Objet {
         this.description = description;
         this.pos =  pos;
     }
-
+    public void setPosition(Position p) {
+        this.pos = p;
+    }
     public String getId() {
         return this.id;
     }

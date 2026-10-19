@@ -7,6 +7,7 @@ import objet.Objet;
 import personnage.*;
 import salle.*;
 import util.Configuration;
+import util.Direction;
 
 
 /**
@@ -45,11 +46,11 @@ public class TextView implements Gameview{
 
         System.out.println("--- Objets ---");
 
-        if (s.getObjetsAuSol().isEmpty()) {
+        if (s.getObjets().isEmpty()) {
             System.out.println("Aucun objet");
         } else {
-            for (ObjetAuSol element : s.getObjetsAuSol()) {
-                Objet objet = element.getObjet();
+            for (Objet element : s.getObjets()) {
+                Objet objet = element;
                 Position position = element.getPosition();
 
                 System.out.println(
@@ -69,6 +70,48 @@ public class TextView implements Gameview{
                 System.out.println("- " + m.getNom());
             }
         }
+        System.out.println("--- Personnages secondaires ---");
+
+        if (s.getPersonnages().isEmpty()) {
+            System.out.println("Aucun personnage secondaire");
+        }else{
+            for (PersonnageSecondaire p : s.getPersonnages()) {
+                System.out.println("- "+p.getNom()+": ("+p.getPosition().get_x()+","+p.getPosition().get_y()+")");
+
+            }
+        }
+
+        System.out.println("--- Portes ---");
+
+        boolean portePresente = false;
+
+        for (Direction direction : Direction.values()) {
+            for (Porte porte : s.getPortes(direction)) {
+
+                Position position = porte.getPosition(s);
+
+                if (position == null) {
+                    continue;
+                }
+
+                portePresente = true;
+
+                String statut = porte.estVerrouillee()
+                        ? "Verrouillée"
+                        : "Déverrouillée";
+
+                System.out.println(
+                    "- " + direction
+                    + " : (" + position.get_x()
+                    + ", " + position.get_y()
+                    + ") - " + statut
+                );
+            }
+        }
+
+    if (!portePresente) {
+        System.out.println("Aucune porte");
+    }
 
         System.out.println("=================");
     }
@@ -141,6 +184,31 @@ public class TextView implements Gameview{
         System.out.print("> ");
         return scanner.nextLine().trim();
     }
+    private char symbolePorte(Salle salle, Direction direction, Position position) {
+
+        for (Porte porte : salle.getPortes(direction)) {
+
+            if (position.equals(porte.getPosition(salle))) {
+
+                return porte.estVerrouillee() ? 'V' : 'P';
+            }
+        }
+
+        return ' ';
+    }
+    private boolean personnagePresent(Salle salle, Position position) {
+
+    for (PersonnageSecondaire perso : salle.getPersonnages()) {
+
+        Position pos = perso.getPosition();
+
+        if (pos != null && pos.equals(position)) {
+            return true;
+        }
+    }
+
+        return false;
+    }
      /**
      * Affiche une représentation de la salle case par case.
      *
@@ -156,7 +224,14 @@ public class TextView implements Gameview{
 
         System.out.println("===== CARTE =====");
 
+        for(int x =0;x<s.getLargeur();x++){
+            System.err.println(symbolePorte(s,Direction.NORD,new Position(x,-1)));
+        }
+        System.out.println(" ");
+
         for (int y = 0; y < s.getHauteur(); y++) {
+            System.out.print(
+            symbolePorte(s, Direction.OUEST, new Position(-1, y)));
 
             for (int x = 0; x < s.getLargeur(); x++) {
 
@@ -173,15 +248,27 @@ public class TextView implements Gameview{
                 }
                 else if (s.getTypeCase(x, y) == TypeCase.MUR) {
                     System.out.print("#");
+                }else if (personnagePresent(s, p)) {
+                    System.out.print("C");
                 }
                 else {
                     System.out.print(".");
                 }
             }
+            System.out.print(
+            symbolePorte(s, Direction.EST, new Position(s.getLargeur(), y)));
 
             System.out.println();
         }
+        System.out.print(" ");
 
+        for (int x = 0; x < s.getLargeur(); x++) {
+            System.out.print(
+                symbolePorte(s, Direction.SUD, new Position(x, s.getHauteur()))
+            );
+        }
+
+        System.out.println(" ");
         System.out.println("=================");
     }
 

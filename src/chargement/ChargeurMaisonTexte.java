@@ -1,18 +1,5 @@
 package chargement;
 
-import objet.Arme;
-import objet.Cle;
-import objet.Nourriture;
-import objet.Tresor;
-import personnage.Monstre;
-import salle.Maison;
-import salle.Porte;
-import salle.Position;
-import salle.Salle;
-import salle.TypeCase;
-import util.Configuration;
-import util.Direction;
-
 import java.io.IOException;
 import java.nio.charset.MalformedInputException;
 import java.nio.charset.StandardCharsets;
@@ -28,6 +15,18 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
+import objet.Arme;
+import objet.Cle;
+import objet.Nourriture;
+import objet.Tresor;
+import personnage.Monstre;
+import salle.Maison;
+import salle.Porte;
+import salle.Position;
+import salle.Salle;
+import salle.TypeCase;
+import util.Configuration;
+import util.Direction;
 
 public class ChargeurMaisonTexte implements ChargeurMaison {
     private static final boolean VERROUILLER_PORTES_AVEC_CLES = true;
@@ -252,9 +251,9 @@ public class ChargeurMaisonTexte implements ChargeurMaison {
                         "De quoi reprendre des forces.", SOIN_NOURRITURE, p), p);
                 break;
             case "CLE":
-                String idCle = identifiant("cle", e, r, c);
-                salle.ajouterObjet(new Cle("Clé", "Une clé qui ouvre une porte.", p), p);
-                clesParSalle.computeIfAbsent(salle, s -> new ArrayList<>()).add(idCle);
+                Cle cle=new Cle("Clé", "Une clé qui ouvre une porte.", p);
+                salle.ajouterObjet(cle, p);
+                clesParSalle.computeIfAbsent(salle, s -> new ArrayList<>()).add(cle.getId());
                 break;
             case "ARME":
                 salle.ajouterObjet(new Arme( "Arme", "Une arme.", p,

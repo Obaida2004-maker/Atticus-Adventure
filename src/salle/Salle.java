@@ -18,7 +18,7 @@ public class Salle {
     private int largeur;
     private int hauteur;
     private TypeCase[][] grille; // grille[y][x]
-    private List<ObjetAuSol> objetsAuSol = new ArrayList<>();
+    private List<Objet> objets  = new ArrayList<>();
     private Map<Monstre, Position> monstres = new LinkedHashMap<>();
     private List<PersonnageSecondaire> personnages = new ArrayList<>();
     private Map<Direction, List<Porte>> portes = new EnumMap<>(Direction.class);
@@ -81,38 +81,45 @@ public class Salle {
 
     public void ajouterObjet(Objet o, Position p) {
         if (o != null && p != null && !contientObjet(o)) {
-            objetsAuSol.add(new ObjetAuSol(o, p));
+            o.setPosition(p);
+            objets.add(o);
         }
     }
 
     public boolean retirerObjet(Objet o) {
-        return objetsAuSol.removeIf(element -> element.getObjet() == o);
+        boolean retire = objets.removeIf(element -> element == o);
+
+        if (retire) {
+            o.setPosition(null);
+        }
+
+        return retire;
     }
 
     public List<Objet> getObjets() {
         List<Objet> liste = new ArrayList<>();
-        for (ObjetAuSol element : objetsAuSol) {
-            liste.add(element.getObjet());
+        for (Objet element : objets) {
+            liste.add(element);
         }
         return Collections.unmodifiableList(liste);
     }
 
-    public List<ObjetAuSol> getObjetsAuSol() {
-        return Collections.unmodifiableList(objetsAuSol);
+    public List<Objet> getObjet() {
+        return Collections.unmodifiableList(objets);
     }
 
     public Objet getObjet(Position p) {
-        for (ObjetAuSol element : objetsAuSol) {
-            if (element.getPosition().equals(p)) {
-                return element.getObjet();
+        for (Objet element : objets) {
+            if (p != null && p.equals(element.getPosition())) {
+                return element;
             }
         }
         return null;
     }
 
     private boolean contientObjet(Objet o) {
-        for (ObjetAuSol element : objetsAuSol) {
-            if (element.getObjet() == o) {
+        for (Objet element : objets) {
+            if (element == o) {
                 return true;
             }
         }
@@ -125,6 +132,7 @@ public class Salle {
 
     public void ajouterMonstre(Monstre m, Position p) {
         if (m != null && p != null && !monstres.containsKey(m)) {
+            m.setPosition(p);
             monstres.put(m, p);
         }
     }

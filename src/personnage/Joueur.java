@@ -3,16 +3,13 @@ package personnage;
 import inventaire.Sac;
 import java.util.ArrayList;
 import java.util.List;
-import objet.Arme;
-import objet.Cle;
-import objet.Nourriture;
-import objet.Objet;
+import objet.*;
 import salle.Porte;
+import salle.Position;
 import salle.Salle;
+import salle.TypeCase;
 import util.Configuration;
 import util.Direction;
-import salle.Position;
-import salle.TypeCase;
 
 public class Joueur extends Personnage {
     private Sac sac;
@@ -36,8 +33,18 @@ public class Joueur extends Personnage {
 
     public boolean ramasserObjet(Objet o) {
         if (salleActuelle.getObjets().contains(o) && !sac.estPlein()) {
-            sac.ajouter(o);
-            salleActuelle.retirerObjet(o);
+            if (o == null || salleActuelle == null) {
+                return false;
+            }
+            if(!sac.ajouter(o))return false;
+            
+            if(!salleActuelle.retirerObjet(o)){
+                sac.retirer(o);
+                return false;
+            }
+            if(o instanceof Tresor){
+                this.possedeTresor=true;
+            }
             return true;
         } else {
             return false;
@@ -45,8 +52,12 @@ public class Joueur extends Personnage {
     }
 
     public boolean deposerObjet(Objet o) {
+        if(o==null || getPosition()==null || salleActuelle==null)return false;
         if (sac.retirer(o)) {
-            salleActuelle.ajouterObjet(o);
+            salleActuelle.ajouterObjet(o,getPosition());
+            if(o instanceof Tresor){
+                this.possedeTresor=false;
+            }
             return true;
         } else {
             return false;
@@ -85,7 +96,39 @@ public class Joueur extends Personnage {
     public boolean seDeplacer(Direction d) {
         Position actuelle = getPosition();
         Position nouvelle = actuelle.deplacer(d);
-        if (salleActuelle.getTypeCase(
+        Porte porteTrouvee=null;
+
+        for(Porte porte : salleActuelle.getPortes(d)){
+            if(nouvelle.equals(porte.getPosition(salleActuelle))){
+                porteTrouvee=porte;
+                break;
+            }
+        }
+
+        if(porteTrouvee!=null){
+            if(porteTrouvee.estVerrouillee()){
+                return false;
+            }else{
+                Salle destination=porteTrouvee.autreCote(salleActuelle);
+                if(destination==null){
+                    return false;
+                }
+
+                Position arrivee=porteTrouvee.getPosition(destination).deplacer(d);
+                if (destination.getTypeCase(
+                    arrivee.get_x(),
+                    arrivee.get_y()) == TypeCase.MUR) {
+                    return false;
+                }
+
+                salleActuelle=destination;
+                setPosition(arrivee);
+                return true;
+            }
+            
+        }
+       
+           if (salleActuelle.getTypeCase(
                 nouvelle.get_x(),
                 nouvelle.get_y()) == TypeCase.MUR) {
             return false;
@@ -95,6 +138,7 @@ public class Joueur extends Personnage {
     }
 
     public void ajouterCompagnon(PersonnageSecondaire p) {
+        if(p==null||!p.estVivant()||groupe.contains(p))return;
         groupe.add(p);
     }
 

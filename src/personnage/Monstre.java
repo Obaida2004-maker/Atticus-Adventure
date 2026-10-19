@@ -1,8 +1,8 @@
 package personnage;
 
-import objet.Arme;
-
 import java.util.List;
+import java.util.concurrent.ThreadLocalRandom;
+import objet.Arme;
 
 public class Monstre extends Personnage {
     private int agressivite;
@@ -14,7 +14,8 @@ public class Monstre extends Personnage {
 
     //Comment je choisis la cible ?? En utilisant l'agressivité ??
     public Personnage choisirCible(List<Personnage> cibles) {
-        return cibles.get(0);
+        int indice = ThreadLocalRandom.current().nextInt(cibles.size());
+        return cibles.get(indice);
     }
 
 }

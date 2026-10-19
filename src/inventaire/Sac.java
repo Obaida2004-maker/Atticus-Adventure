@@ -25,12 +25,7 @@ public class Sac {
     }
 
     public boolean retirer(Objet o) {
-        try {
-            this.objets.remove(o);
-            return true;
-        } catch (Exception e) {
-            return false;
-        }
+       return objets.remove(o);
     }
 
     public boolean estPlein() {

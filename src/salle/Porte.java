@@ -10,6 +10,7 @@ public class Porte {
     private Position positionA; // position de la porte vue depuis la salle A
     private Position positionB; // position de la porte vue depuis la salle B
 
+
     public Porte(Salle salleA, Position positionA, Salle salleB, Position positionB, String cleRequise) {
         this.verrouille = (cleRequise != null);
         this.cleRequise = cleRequise;

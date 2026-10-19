@@ -72,8 +72,9 @@ public class AdventureGame{
      */
     public void commencer(){
           this.etat = EtatJeu.EN_COURS;
-          // salle de depart initialisé dans la classe joueur 
           this.monstreEnCombat=null;
+          this.joueur.setPosition(maison.getPositionDepart());
+
     }
     /**
         * Tente de déplacer le joueur dans la direction donnée.
@@ -112,14 +113,14 @@ public class AdventureGame{
 
         Salle salle = joueur.getSalleActuelle();
 
-        if (!salle.getObjets().contains(o)) {
+        if (salle==null || !salle.getObjets().contains(o)) {
             return false;
         }
 
         Position p_j=joueur.getPosition();
         Position p_o=o.getPosition();
 
-        if(p_j.distance(p_o)>1){
+        if(p_j==null||p_o==null||p_j.distance(p_o)>1){
             return false;
         }
         if (!(joueur.ramasserObjet(o))) {
@@ -182,19 +183,19 @@ public class AdventureGame{
             //récupérer le résultat de la phase de combat
             ResultatCombat res = strategieCombat.combattre(this.joueur,m,this.joueur.getGroupe());
             EtatCombat etatCombat = res.getEtatCombat();
+            if(!m.estVivant()){
+                joueur.getSalleActuelle().retirerMonstre(m);
+            }
 
             //appliquer le résultat de la phase de combat au groupe du Joueur et au joueur
-            for (PersonnageSecondaire allieTue : res.getAlliesMorts()) this.getJoueur().getGroupe().remove(allieTue);
-            this.getJoueur().recevoirDegats(res.getDegatsSubis());
+             this.getJoueur().getGroupe().removeIf(p->!p.estVivant());
+            
 
             //mettre à jour les informations de la salle dûe au combat
-            if(etatCombat==EtatCombat.VICTOIRE) {
-                this.getJoueur().getSalleActuelle().getMonstres().remove(m);
+            if(etatCombat==EtatCombat.VICTOIRE || etatCombat==EtatCombat.DEFAITE) {
                 this.monstreEnCombat=null;
 
-            } else if (etatCombat==EtatCombat.DEFAITE) {
-                this.monstreEnCombat=null;
-            }
+            } 
             verifierVictoire();
             return res;
         
@@ -212,13 +213,14 @@ public class AdventureGame{
         if(p_p==null || p_j==null || p_j.distance(p_p)!=1) return false;
          
 
+        if(!salle.retirerPersonnage(p))return false;
         this.joueur.ajouterCompagnon(p);
 
         if(!this.joueur.getGroupe().contains(p)){
             return false;
         }
         
-        salle.retirerPersonnage(p);
+        
 
         return true;
     }
@@ -238,17 +240,17 @@ public class AdventureGame{
             joueur.consommer(n);
     }
     public boolean ouvrirPorte(Direction d){
-         if(etat!=EtatJeu.EN_COURS){
+         if(etat!=EtatJeu.EN_COURS || monstreEnCombat!=null){
                 return false;
             }
 
-            Porte porte=joueur.getSalleActuelle().getPorte(d);
+            Porte porte=joueur.getSalleActuelle().getPorte(d,joueur.getPosition());
 
             if(porte==null){
                 return false;
             }
 
-            Position p_p=porte.getPosition();
+            Position p_p=porte.getPosition(joueur.getSalleActuelle());
             Position p_j=this.joueur.getPosition();
 
             if(p_p.distance(p_j)>1){

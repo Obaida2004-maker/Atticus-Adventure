@@ -86,8 +86,12 @@ public class GameController {
 
             traiterRecrutement(commande);
 
-        } 
-        else {
+        } else if (commande.equals("ouvrir")
+        || commande.startsWith("ouvrir ")) {
+
+            traiterOuverture(commande);
+
+        }   else {
 
             view.afficherMessage("Commande inconnue !");
         }
@@ -147,7 +151,7 @@ public class GameController {
 
         try {
             direction = Direction.valueOf(cmd.toUpperCase());
-
+            
         } catch (IllegalArgumentException e) {
             view.afficherMessage("Direction invalide !");
             return;
@@ -311,5 +315,44 @@ public class GameController {
 
     private void traiterInventaire() {
         view.afficherSac(this.model.getJoueur());
+    }
+
+    private void traiterOuverture(String cmd) {
+        Direction direction;
+
+        try {
+            
+            String[] mots = cmd.trim().split("\\s+", 2);
+
+            if (mots.length < 2 || mots[1].trim().isEmpty()) {
+                view.afficherMessage("Utilisation : ouvrir <direction>");
+                return;
+            }
+
+            direction = Direction.valueOf(mots[1].trim().toUpperCase());
+
+
+        } catch (IllegalArgumentException e) {
+            view.afficherMessage("Direction invalide !");
+            return;
+        }
+
+        boolean reussi = model.ouvrirPorte(direction);
+
+        if (reussi) {
+            view.afficherMessage("Porte ouverte ou déverrouillée avec succès !");
+
+            Joueur joueur = model.getJoueur();
+
+            view.afficherSalle(
+                joueur.getSalleActuelle(),
+                joueur
+            );
+            view.afficherJoueur(joueur);
+           
+
+        } else {
+            view.afficherMessage("Impossible d'ouvrir cette porte !");
+        }
     }
 }
