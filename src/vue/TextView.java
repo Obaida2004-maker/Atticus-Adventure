@@ -184,17 +184,17 @@ public class TextView implements Gameview{
         System.out.print("> ");
         return scanner.nextLine().trim();
     }
-    private char symbolePorte(Salle salle, Direction direction, Position position) {
+    private String symbolePorte(Salle salle, Direction direction, Position position) {
 
         for (Porte porte : salle.getPortes(direction)) {
 
             if (position.equals(porte.getPosition(salle))) {
 
-                return porte.estVerrouillee() ? 'V' : 'P';
+                return porte.estVerrouillee() ? "🔒" : "🚪";
             }
         }
 
-        return ' ';
+        return " ";
     }
     private boolean personnagePresent(Salle salle, Position position) {
 
