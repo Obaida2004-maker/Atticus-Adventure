@@ -4,7 +4,7 @@ import util.Camp;
 import static util.Camp.ALLIE;
 
 public class PersonnageSecondaire extends Personnage {
-    private Camp campReel;
+    final private Camp campReel;
     private boolean campRevele;
 
     public PersonnageSecondaire(String nom, int pointsVieMax, Arme armeEquipee, Camp campReel) {

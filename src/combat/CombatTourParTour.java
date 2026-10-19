@@ -9,7 +9,7 @@ import personnage.PersonnageSecondaire;
 
 /**
  * CombatTourParTour
- * 
+ * <p>
  * Stratégie qui developpe un conflit par des coups alternés 
  * 
  * <p>Chaque appel à {@link #combattre(Joueur, Monstre, List)} exécute

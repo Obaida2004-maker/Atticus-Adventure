@@ -214,16 +214,10 @@ public class AdventureGame{
         if(p_p==null || p_j==null || p_j.distance(p_p)!=1) return false;
          
 
-        if(!salle.retirerPersonnage(p))return false;
+        if(!salle.retirerPersonnage(p)) return false;
         this.joueur.ajouterCompagnon(p);
 
-        if(!this.joueur.getGroupe().contains(p)){
-            return false;
-        }
-        
-        
-
-        return true;
+        return this.joueur.getGroupe().contains(p);
     }
 
     public void consommer(Nourriture n){
@@ -306,7 +300,7 @@ public class AdventureGame{
                 return false;
             }
 
-            if (d==null || (d!=Direction.NORD && d!=Direction.SUD && d!=Direction.EST && d!=Direction.OUEST)) {
+            if ((d != Direction.NORD && d != Direction.SUD && d != Direction.EST && d != Direction.OUEST)) {
                 return false;
                 
             }

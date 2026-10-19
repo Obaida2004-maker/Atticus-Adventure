@@ -12,10 +12,10 @@ import util.Configuration;
 import util.Direction;
 
 public class Joueur extends Personnage {
-    private Sac sac;
+    final private Sac sac;
     private Salle salleActuelle;
     private boolean possedeTresor;
-    private List<PersonnageSecondaire> groupe;
+    final private List<PersonnageSecondaire> groupe;
 
     public Joueur(Salle salleDepart) {
         super("Joueur", Configuration.getPvJoueur(), new Arme());

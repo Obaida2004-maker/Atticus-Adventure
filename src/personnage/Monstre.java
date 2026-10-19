@@ -5,7 +5,7 @@ import java.util.concurrent.ThreadLocalRandom;
 import objet.Arme;
 
 public class Monstre extends Personnage {
-    private int agressivite;
+    final private int agressivite;
 
     public Monstre(String nom, int pointsVieMax, Arme armeEquipee, int agressivite) {
         super(nom, pointsVieMax, armeEquipee);

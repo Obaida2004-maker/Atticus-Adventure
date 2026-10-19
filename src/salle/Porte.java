@@ -35,7 +35,7 @@ public class Porte {
     }
 
     public boolean deverouiller(Cle c) {
-        if (cleRequise != null && cleRequise.equals(c.getId()) && verrouille == true ) {
+        if (cleRequise != null && cleRequise.equals(c.getId()) && verrouille) {
             verrouille = false;
             return true;
         }

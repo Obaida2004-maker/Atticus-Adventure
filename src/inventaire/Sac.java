@@ -7,7 +7,7 @@ import java.util.List;
 
 public class Sac {
     private final int capacite;
-    private List<Objet> objets;
+    private final List<Objet> objets;
 
     public Sac(Arme hands) {
         this.capacite = Configuration.getCapaciteSac();

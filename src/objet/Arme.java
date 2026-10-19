@@ -7,9 +7,9 @@ import util.Configuration;
 
 
 public class Arme extends Objet {
-    private int degats;
-    private double precision;
-    private Random r;
+    final private int degats;
+    final private double precision;
+    final private Random r;
 
     public Arme(String nom, String description, Position pos, int degats, double precision) {
         super(nom, description, pos);
