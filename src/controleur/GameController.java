@@ -2,7 +2,7 @@ package controleur;
 
 import combat.ResultatCombat;
 import jeu.AdventureGame;
-import objet.Objet;
+import objet.*;
 import personnage.Joueur;
 import personnage.Monstre;
 import personnage.PersonnageSecondaire;
@@ -95,12 +95,50 @@ public class GameController {
 
             traiterFuite(commande);
 
-        }  else {
+        }  else if (commande.equals("consommer")) {
+
+            traiterConsommer(commande);
+        }else if (commande.startsWith("deposer ")) {
+
+            traiterdeposer(commande);
+        }  else if (commande.equals("equiper ")) {
+
+            traiterequiper(commande);
+        }else {
 
             view.afficherMessage("Commande inconnue !");
         }
     }
 
+   private void traiterequiper(String cmd) {
+
+        String[] mots = cmd.trim().split("\\s+", 2);
+
+        if (mots.length < 2 || mots[1].trim().isEmpty()) {
+            view.afficherMessage("Utilisation : equiper <nom_arme>");
+            return;
+        }
+
+        String nomArme = mots[1].trim();
+
+        for (Objet o : model.getJoueur().getSac().getObjets()) {
+
+            if (o.getNom().equalsIgnoreCase(nomArme)) {
+
+                if (!(o instanceof Arme)) {
+                    view.afficherMessage("Cet objet n'est pas une arme !");
+                    return;
+                }
+
+                model.getJoueur().equiper(o.getNom());
+
+                view.afficherMessage("Arme equipee : " + o.getNom());
+                return;
+            }
+        }
+
+        view.afficherMessage("Impossible, arme introuvable !");
+    }
     private void traiterRecrutement(String cmd){
         String[] mots = cmd.trim().split("\\s+", 2);
 
@@ -147,6 +185,47 @@ public class GameController {
     view.afficherMessage(
         "Personnage introuvable dans cette salle !"
     );
+
+    }
+
+     private void traiterdeposer(String cmd){
+         String[] mots = cmd.trim().split("\\s+", 2);
+
+        if (mots.length < 2 || mots[1].isEmpty()) {
+            view.afficherMessage("Utilisation : deposer <objet>");
+            return;
+        }
+        for(Objet o:model.getJoueur().getSac().getObjets()){
+            if(o.getNom().equalsIgnoreCase(mots[1].trim())){
+                model.getJoueur().deposerObjet(o);
+                view.afficherMessage("Objet deposer");
+                return;
+            }
+        }
+        view.afficherMessage("Impossible, Objet introuvable !!");
+
+
+     }
+    private void traiterConsommer(String cmd) {
+
+        Nourriture nourriture = null;
+
+        for (Objet o : model.getJoueur().getSac().getObjets()) {
+
+            if (o instanceof Nourriture) {
+                nourriture = (Nourriture) o;
+                break;
+            }
+        }
+
+        if (nourriture == null) {
+            view.afficherMessage("Impossible, pas de nourriture !");
+            return;
+        }
+
+        model.getJoueur().consommer(nourriture);
+
+        view.afficherMessage("Nourriture consommee !");
     }
 
     private void traiterDeplacement(String cmd) {
