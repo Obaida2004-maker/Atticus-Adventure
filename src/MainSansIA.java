@@ -12,6 +12,7 @@ import vue.TextView;
 import java.io.File;
 import java.util.HashMap;
 import java.util.Map;
+import java.util.Objects;
 import java.util.Scanner;
 
 class MainSansIA {
@@ -26,7 +27,7 @@ class MainSansIA {
         File dir = new File("src/maisons");
 
         Map<String, String> cheminsMaisons = new HashMap<>();
-        for (File file : dir.listFiles()) {
+        for (File file : Objects.requireNonNull(dir.listFiles())) {
             cheminsMaisons.put(file.getName().split("\\.")[0], file.getPath());
         }
 
@@ -36,7 +37,7 @@ class MainSansIA {
         //Lister les maisons disponibles à l'utilisateur
         System.out.println("Liste des maisons disponibles :");
         Scanner saisieUtilisateur = new Scanner(System.in);
-        System.out.println("");
+        System.out.println();
         for (String nom : cheminsMaisons.keySet()) {
             System.out.println("- " + nom);
         }

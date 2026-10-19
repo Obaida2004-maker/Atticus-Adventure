@@ -11,6 +11,11 @@ public class Cle extends Objet {
         super(nom, description, pos);
     }
 
+    /**
+     * Tente d'ouvrir la porte p et renvoi un booléen si cela a fonctionné
+     * @param p {@code Porte}
+     * @return {@code boolean}
+     */
     public boolean ouvre(Porte p) {
         return p.deverouiller(this);
     }

@@ -12,10 +12,10 @@ import util.Configuration;
 import util.Direction;
 
 public class Joueur extends Personnage {
-    private Sac sac;
+    final private Sac sac;
     private Salle salleActuelle;
     private boolean possedeTresor;
-    private List<PersonnageSecondaire> groupe;
+    final private List<PersonnageSecondaire> groupe;
 
     public Joueur(Salle salleDepart) {
         super("Joueur", Configuration.getPvJoueur(), new Arme());
@@ -27,10 +27,19 @@ public class Joueur extends Personnage {
         setPosition(new Position(0, 0));
     }
 
-    public  List<PersonnageSecondaire> getGroupe(){
+    /**
+     * Renvoie la liste des PersonnagesSecondaires avec le joueur
+     * @return {@code List<PersonnageSecondaire>}
+     */
+    public List<PersonnageSecondaire> getGroupe(){
         return this.groupe;
     }
 
+    /**
+     * récupère un objet et l'ajoute au sac du joueur, renvoie un bool indiquant si l'action à pu être réalisée
+     * @param o {@code Objet}
+     * @return boolean
+     */
     public boolean ramasserObjet(Objet o) {
         if (salleActuelle.getObjets().contains(o) && !sac.estPlein()) {
             if (o == null || salleActuelle == null) {
@@ -51,25 +60,19 @@ public class Joueur extends Personnage {
         }
     }
 
-    public boolean deposerObjet(Objet o) {
-        if(o==null || getPosition()==null || salleActuelle==null)return false;
-        if (sac.retirer(o)) {
-            salleActuelle.ajouterObjet(o,getPosition());
-            if(o instanceof Tresor){
-                this.possedeTresor=false;
-            }
-            return true;
-        } else {
-            return false;
-        }
-    }
-
-    // ça serait mieux si c'était un booléen aussi nn ?
+    /**
+     * Consomme la nourriture fournie
+     * @param n {@code Nourriture}
+     */
     public void consommer(Nourriture n) {
         n.consommer(this);
         this.sac.retirer(n);
     }
 
+    /**
+     * Consomme la nourriture fournie à partir de son nom
+     * @param nomNourriture {@code String}
+     */
     public boolean consommer(String nomNourriture) {
         for (Objet obj : sac.getObjets()) {
             if (nomNourriture.equals(obj.getNom())&& (obj instanceof Nourriture)) {
@@ -80,20 +83,28 @@ public class Joueur extends Personnage {
         return false;
     }
 
+    /**
+     * Vérifie si le joueur possède la clé pour la porte p et l'utilise dans ce cas, sinon renvoie faux
+     * @param p {@code Porte}
+     * @return {@code boolean}
+     */
     public boolean utiliserCle(Porte p) {
         for (Objet o : sac.getObjets()) {
             if (o instanceof Cle && ((Cle) o).ouvre(p)) {
                 sac.retirer(o);
                 p.ouvrir();
-                //ajouter le changement de salleActuelle
                 return true;
             }
         }
         return false;
     }
 
-    //je ne peux pas l'implémenter pour l'instant, il me faut l'information des positions des murs dans la salle
-    // (pas implémenter dans salle) + il me faut un moyen d'enregistrer la position du joueur.
+    /**
+     * Vérifie si le joueur peut bien se déplacer dans la direction d, il le fait se déplacer et renvoie true dans ce cas.
+     * Renvoie false sinon
+     * @param d {@code Direction}
+     * @return {@code boolean}
+     */
     public boolean seDeplacer(Direction d) {
         Position actuelle = getPosition();
         Position nouvelle = actuelle.deplacer(d);
@@ -154,21 +165,42 @@ public class Joueur extends Personnage {
         return true;
     }
 
+    /**
+     * Ajoute un personnage secondaire au groupe
+     * @param p {@code PersonnageSecondaire}
+     */
     public void ajouterCompagnon(PersonnageSecondaire p) {
-        if(p==null||!p.estVivant()||groupe.contains(p))return;
+        if(p==null||!p.estVivant()||groupe.contains(p)) return;
         groupe.add(p);
     }
 
+    /**
+     * Vérifie si le joueur possède le trésor
+     * @return {@code boolean}
+     */
     public boolean possedeTresor() { return possedeTresor; }
 
+    /**
+     * Renvoie la salle actuelle dans laquelle se situe le joueur
+     * @return {@code Salle}
+     */
     public Salle getSalleActuelle() {
         return salleActuelle;
     }
 
+    /**
+     * Renvoie le sac du joueur
+     * @return {@code Sac}
+     */
     public Sac getSac(){
         return this.sac;
     }
 
+    /**
+     * Fais équiper une arme de son sac à dos au joueur, vérifie qu'il possède bien cette arme
+     * @param nomArme {@code String}
+     * @return {@code boolean}
+     */
     public boolean equiper(String nomArme) {
         for (Arme arme : sac.getArmes()) {
             if (nomArme.equals(arme.getNom())) {

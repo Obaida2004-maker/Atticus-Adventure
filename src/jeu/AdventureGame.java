@@ -214,16 +214,10 @@ public class AdventureGame{
         if(p_p==null || p_j==null || p_j.distance(p_p)!=1) return false;
          
 
-        if(!salle.retirerPersonnage(p))return false;
+        if(!salle.retirerPersonnage(p)) return false;
         this.joueur.ajouterCompagnon(p);
 
-        if(!this.joueur.getGroupe().contains(p)){
-            return false;
-        }
-        
-        
-
-        return true;
+        return this.joueur.getGroupe().contains(p);
     }
 
     public void consommer(Nourriture n){
@@ -306,7 +300,7 @@ public class AdventureGame{
                 return false;
             }
 
-            if (d==null || (d!=Direction.NORD && d!=Direction.SUD && d!=Direction.EST && d!=Direction.OUEST)) {
+            if ((d != Direction.NORD && d != Direction.SUD && d != Direction.EST && d != Direction.OUEST)) {
                 return false;
                 
             }
@@ -366,9 +360,7 @@ public class AdventureGame{
     public List<Monstre> getMonstresAlentours() {
         List<Monstre> monstresAutour = new ArrayList<>();
         for (Monstre monstre : this.getJoueur().getSalleActuelle().getMonstres()) {
-            int distance_x = Math.abs(monstre.getPosition().get_x() - this.joueur.getPosition().get_x());
-            int distance_y = Math.abs(monstre.getPosition().get_y() - this.joueur.getPosition().get_y());
-            if ((distance_y + distance_x) <= 1) {
+            if (monstre.getPosition().distance(getJoueur().getPosition()) <= 1) {
                 monstresAutour.add(monstre);
             }
         }
@@ -382,9 +374,7 @@ public class AdventureGame{
     public List<PersonnageSecondaire> getPersonnagesSecondairesAlentours() {
         List<PersonnageSecondaire> personnageSecondairesAutour = new ArrayList<>();
         for (PersonnageSecondaire perso : this.getJoueur().getSalleActuelle().getPersonnages()) {
-            int distance_x = Math.abs(perso.getPosition().get_x() - this.joueur.getPosition().get_x());
-            int distance_y = Math.abs(perso.getPosition().get_y() - this.joueur.getPosition().get_y());
-            if ((distance_y + distance_x) <= 1) {
+            if (perso.getPosition().distance(getJoueur().getPosition()) <= 1) {
                 personnageSecondairesAutour.add(perso);
             }
         }
@@ -398,9 +388,7 @@ public class AdventureGame{
     public List<Porte> getPorteAlentours() {
         List<Porte> porteAutour = new ArrayList<>();
         for (Porte porte : this.getJoueur().getSalleActuelle().getPortes().values()) {
-            int distance_x = Math.abs(porte.getPosition().get_x() - this.joueur.getPosition().get_x());
-            int distance_y = Math.abs(porte.getPosition().get_y() - this.joueur.getPosition().get_y());
-            if ((distance_y + distance_x) <= 1) {
+            if (porte.getPosition().distance(getJoueur().getPosition()) <= 1) {
                 porteAutour.add(porte);
             }
         }

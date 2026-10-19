@@ -56,7 +56,7 @@ class Main {
         }
         System.out.println();
 
-        String nomMaison = "";
+        String nomMaison;
 
         //Demander à l'utilisateur de sélectionner une maison & chargement de la sélection
         Maison maison = null;

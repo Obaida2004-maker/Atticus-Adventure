@@ -5,11 +5,11 @@ import personnage.Joueur;
 import salle.*;
 
 public interface Gameview{
-    public void afficherMessage(String message);
-    public void afficherSalle(Salle s, Joueur j);
-    public void afficherSac(Joueur j);
-    public void afficherJoueur(Joueur j);
-    public void afficherCombat(ResultatCombat r);
-    public String lireCommande();
-    public void setMaison(Maison maison);
+    void afficherMessage(String message);
+    void afficherSalle(Salle s, Joueur j);
+    void afficherSac(Joueur j);
+    void afficherJoueur(Joueur j);
+    void afficherCombat(ResultatCombat r);
+    String lireCommande();
+    void setMaison(Maison maison);
 }
