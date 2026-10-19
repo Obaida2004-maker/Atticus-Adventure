@@ -14,7 +14,7 @@ import java.util.HashMap;
 import java.util.Map;
 import java.util.Scanner;
 
-class Main {
+class MainSansIA {
     public static void main(String[] args) {
 
         //initialisation des objets principaux nécessaires
