@@ -1,25 +1,16 @@
 import chargement.CarteInvalideException;
 import chargement.ChargeurMaisonTexte;
 import combat.CombatTourParTour;
-import combat.EtatCombat;
-import combat.ResultatCombat;
-import combat.StrategieCombat;
 import controleur.GameController;
 import jeu.AdventureGame;
-import org.w3c.dom.Text;
 import personnage.Joueur;
 import salle.Maison;
-import salle.Salle;
 import util.Configuration;
-import util.Direction;
-import util.EtatVue;
 import vue.Gameview;
 import vue.TextView;
 
 import java.io.File;
-import java.lang.reflect.Array;
 import java.util.HashMap;
-import java.util.List;
 import java.util.Map;
 import java.util.Scanner;
 
@@ -32,18 +23,24 @@ class Main {
 
 
         //parcourir le dossier contenant les maisons pour réaliser un dictionnaire des chemins des maisons.
-        File dir = new File("maisons.dir");
+        File dir = new File("src/maisons");
+
         Map<String, String> cheminsMaisons = new HashMap<>();
         for (File file : dir.listFiles()) {
-            cheminsMaisons.put(file.getName().split("\\.")[0], file.getAbsolutePath());
+            cheminsMaisons.put(file.getName().split("\\.")[0], file.getPath());
         }
 
+        System.out.println(cheminsMaisons);
+
+
         //Lister les maisons disponibles à l'utilisateur
+        System.out.println("Liste des maisons disponibles :");
         Scanner saisieUtilisateur = new Scanner(System.in);
         System.out.println("");
         for (String nom : cheminsMaisons.keySet()) {
-            System.out.println(nom);
+            System.out.println("- " + nom);
         }
+
         System.out.println();
         String nomMaison = "";
 
@@ -52,7 +49,7 @@ class Main {
         while (nomMaison.isEmpty() || maison == null) {
             System.out.println("Entrer le nom de la maison choisie :");
             try {
-                nomMaison = saisieUtilisateur.next();
+                nomMaison = saisieUtilisateur.nextLine();
                 ChargeurMaisonTexte chargeurMaison = new ChargeurMaisonTexte(cheminsMaisons.get(nomMaison));
                 maison = chargeurMaison.charger(cheminsMaisons.get(nomMaison));
             } catch (CarteInvalideException e) {
