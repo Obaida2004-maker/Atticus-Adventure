@@ -50,10 +50,10 @@ public class GameController {
 
         String commande = cmd.trim().toLowerCase();
 
-        if (commande.equals("nord")
-                || commande.equals("sud")
-                || commande.equals("est")
-                || commande.equals("ouest")) {
+        if (commande.equals("z")
+                || commande.equals("s")
+                || commande.equals("q")
+                || commande.equals("d")) {
 
             traiterDeplacement(commande);
 
@@ -149,13 +149,23 @@ public class GameController {
 
         Direction direction;
 
-        try {
-            direction = Direction.valueOf(cmd.toUpperCase());
-            
-        } catch (IllegalArgumentException e) {
-            view.afficherMessage("Direction invalide !");
-            return;
-        }
+            switch (cmd) {
+                case "z":
+                    direction = Direction.NORD;
+                    break;
+                case "q":
+                    direction = Direction.OUEST;
+                    break;
+                case "s":
+                    direction = Direction.SUD;
+                    break;
+                case "d":
+                    direction = Direction.EST;
+                    break;
+                default:
+                    view.afficherMessage("Direction invalide !");
+                    return;
+            }
 
         boolean reussi = model.deplacer(direction);
 
@@ -218,7 +228,7 @@ public class GameController {
 
         Salle salle = model.getJoueur().getSalleActuelle();
 
-        for (Objet element : salle.getObjets()) {
+        for (Objet element : model.getObjetAlentours()) {
 
             
 
@@ -246,7 +256,7 @@ public class GameController {
             }
         }
 
-        view.afficherMessage("Objet introuvable dans la salle !");
+        view.afficherMessage("Cet objet n'est pas à côté de vous !");
     }
 
     private void traiterCombat(String cmd) {
