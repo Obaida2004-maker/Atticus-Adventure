@@ -91,7 +91,11 @@ public class GameController {
 
             traiterOuverture(commande);
 
-        }   else {
+        } else if(commande.equals("fuir") || commande.startsWith("fuir ") ){
+
+            traiterFuite(commande);
+
+        }  else {
 
             view.afficherMessage("Commande inconnue !");
         }
@@ -187,10 +191,16 @@ public class GameController {
     }
 
     private void traiterFuite(String cmd){
+        String[] mots = cmd.trim().split("\\s+", 2);
+
+        if (mots.length < 2 || mots[1].isEmpty()) {
+            view.afficherMessage("Utilisation : fuir <direction>");
+            return;
+        }
         Direction direction;
 
         try {
-            direction = Direction.valueOf(cmd.toUpperCase());
+            direction = Direction.valueOf(mots[1].toUpperCase());
 
         } catch (IllegalArgumentException e) {
             view.afficherMessage("Direction invalide !");
@@ -259,69 +269,77 @@ public class GameController {
         view.afficherMessage("Cet objet n'est pas à côté de vous !");
     }
 
+
     private void traiterCombat(String cmd) {
 
         String[] mots = cmd.trim().split("\\s+", 2);
 
-        String nomRecherche="";
+        String nomRecherche = "";
 
-        if (mots.length ==2) {
-            nomRecherche=mots[1].trim();
+        if (mots.length == 2) {
+            nomRecherche = mots[1].trim();
         }
 
-        Monstre monstre=model.getMonstreEnCombat();
+        Monstre monstre = model.getMonstreEnCombat();
 
-        if(monstre!=null){
-            if(!nomRecherche.isEmpty()&&!nomRecherche.equalsIgnoreCase(monstre.getNom())){
-                view.afficherMessage("Vous etes déja en combat contre "+ monstre.getNom());
-                return ;
-            }else{
-                if (nomRecherche.isEmpty()) {
-                    view.afficherMessage("Utilisation : attaquer <nom>");
-                    return ;
+        if (monstre != null) {
+
+            // Combat déjà en cours
+            if (!nomRecherche.isEmpty()
+                    && !nomRecherche.equalsIgnoreCase(monstre.getNom())) {
+
+                view.afficherMessage(
+                    "Vous etes deja en combat contre " + monstre.getNom()
+                );
+                return;
+            }
+
+        } else {
+
+            // Nouveau combat
+            if (nomRecherche.isEmpty()) {
+                view.afficherMessage("Utilisation : attaquer <nom>");
+                return;
+            }
+
+            Salle salle = model.getJoueur().getSalleActuelle();
+
+            for (Monstre m : salle.getMonstres()) {
+
+                if (nomRecherche.equalsIgnoreCase(m.getNom())) {
+                    monstre = m;
+                    break;
                 }
             }
-        }
 
-        Salle salle = model.getJoueur().getSalleActuelle();
-
-        for (Monstre m : salle.getMonstres()) {
-
-            if (nomRecherche.equalsIgnoreCase(m.getNom())) {
-
-                monstre=m;
-                break;
-
-            }
-        }
-            if(monstre==null){
-                view.afficherMessage("Monstre introuvable dans cette salle!");
-                return ;
+            if (monstre == null) {
+                view.afficherMessage("Monstre introuvable dans cette salle !");
+                return;
             }
 
+            // Vérification uniquement pour un nouveau combat
             if (!monstre.estVivant()) {
                 view.afficherMessage("Ce monstre est deja mort !");
-                return ;
+                return;
             }
-
-            try{
-                ResultatCombat resultat = model.combattre(monstre);
-
-                view.afficherCombat(resultat);
-
-                view.afficherSalle(
-                    model.getJoueur().getSalleActuelle(),
-                    model.getJoueur()
-                );
-
-                view.afficherJoueur(model.getJoueur());
-            }catch(IllegalArgumentException | IllegalStateException e){
-                view.afficherMessage(e.getMessage());
-            }
-                
-
-                
         }
+
+        try {
+            ResultatCombat resultat = model.combattre(monstre);
+
+            view.afficherCombat(resultat);
+
+            view.afficherSalle(
+                model.getJoueur().getSalleActuelle(),
+                model.getJoueur()
+            );
+
+            view.afficherJoueur(model.getJoueur());
+
+        } catch (IllegalArgumentException | IllegalStateException e) {
+            view.afficherMessage(e.getMessage());
+        }
+    }
 
     private void traiterInventaire() {
         view.afficherSac(this.model.getJoueur());
