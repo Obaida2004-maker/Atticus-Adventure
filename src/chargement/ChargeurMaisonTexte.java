@@ -14,17 +14,20 @@ import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
+import java.util.Random;
 import java.util.Set;
 import objet.Arme;
 import objet.Cle;
 import objet.Nourriture;
 import objet.Tresor;
 import personnage.Monstre;
+import personnage.PersonnageSecondaire;
 import salle.Maison;
 import salle.Porte;
 import salle.Position;
 import salle.Salle;
 import salle.TypeCase;
+import util.Camp;
 import util.Configuration;
 import util.Direction;
 
@@ -81,7 +84,86 @@ public class ChargeurMaisonTexte implements ChargeurMaison {
         maison = new Maison(nomDepuisChemin());
         creerSalles();
         creerPortes();
+        placerPersonnagesSecondaires();
         return maison;
+    }
+    private void placerPersonnagesSecondaires() throws CarteInvalideException {
+        int nbr =Configuration.getNbPersonnageSecondaires();
+
+        List<Salle> sallesLibres=new ArrayList<>();
+        List<Position> positionsLibres=new ArrayList<>();
+
+        for (Salle salle : maison.getSalles()) {
+            for(int y=0;y<salle.getHauteur();y++){
+                for (int x=0;x<salle.getLargeur();x++)  {
+                    if(salle.getTypeCase(x, y)!=TypeCase.SOL){
+                        continue;
+                    }
+                    Position p=new Position(x, y);
+
+                    if(salle.getObjet(p)!=null || salle.getMonstre(p)!=null){
+                        continue;
+                    }
+
+                    if(salle==maison.getSalleSortie() && p.equals(maison.getPositionSortie())){
+                        continue;
+                    }
+
+                    boolean occupe=false;
+
+                    for(PersonnageSecondaire autre : salle.getPersonnages()){
+                        if(p.equals(autre.getPosition())){
+                            occupe=true;
+                            break;
+                        }
+                    }
+
+                    if(occupe){
+                        continue;
+                    }
+
+                    sallesLibres.add(salle);
+                    positionsLibres.add(p);
+
+
+                }
+            }
+        }
+
+        if (nbr > positionsLibres.size()) {
+        throw new CarteInvalideException(
+            "Pas assez de cases libres pour "
+            + nbr + " personnages secondaires."
+        );
+    }
+
+    Random hasard = new Random(42);
+
+    // Créer les personnages
+    for (int i = 0; i < nbr; i++) {
+
+        int indice = hasard.nextInt(positionsLibres.size());
+
+        Salle salle = sallesLibres.remove(indice);
+        Position p = positionsLibres.remove(indice);
+
+        Camp camp = (i % 2 == 0)
+                ? Camp.ALLIE
+                : Camp.ENNEMI;
+
+        PersonnageSecondaire personnage =
+                new PersonnageSecondaire(
+                    "Compagnon " + (i + 1),
+                    Configuration.getPvJoueur(),
+                    new Arme(),
+                    camp
+                );
+
+        personnage.setPosition(p);
+        salle.ajouterPersonnage(personnage);
+    }
+
+
     }
 
     private void reinitialiser() {
