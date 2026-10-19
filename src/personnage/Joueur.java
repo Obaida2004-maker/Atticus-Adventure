@@ -91,6 +91,7 @@ public class Joueur extends Personnage {
         }
         return false;
     }
+
     //je ne peux pas l'implémenter pour l'instant, il me faut l'information des positions des murs dans la salle
     // (pas implémenter dans salle) + il me faut un moyen d'enregistrer la position du joueur.
     public boolean seDeplacer(Direction d) {
@@ -127,12 +128,28 @@ public class Joueur extends Personnage {
             }
             
         }
-       
+            //gérer les collisions avec les murs
            if (salleActuelle.getTypeCase(
                 nouvelle.get_x(),
-                nouvelle.get_y()) == TypeCase.MUR) {
-            return false;
+                nouvelle.get_y()) == TypeCase.MUR) {return false;}
+
+           //gérer les collisions avec les PersonnagesSecondaires
+           for (Personnage perso : this.getSalleActuelle().getPersonnages()) {
+               Position pos = perso.getPosition();
+               if (pos.get_x() == nouvelle.get_x() && pos.get_y()==nouvelle.get_y()) {
+                   return false;
+               }
+           }
+
+        //gérer les collisions avec les Monstres
+        for (Monstre monstre : this.getSalleActuelle().getMonstres()) {
+            Position pos = monstre.getPosition();
+            if (pos.get_x() == nouvelle.get_x() && pos.get_y()==nouvelle.get_y()) {
+                return false;
+            }
         }
+
+
         setPosition(nouvelle);
         return true;
     }
