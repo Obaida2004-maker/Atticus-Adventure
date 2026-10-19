@@ -277,7 +277,7 @@ public class GameController {
 
         for (Monstre m : salle.getMonstres()) {
 
-            if (nomRecherche.equalsIgnoreCase(monstre.getNom())) {
+            if (nomRecherche.equalsIgnoreCase(m.getNom())) {
 
                 monstre=m;
                 break;

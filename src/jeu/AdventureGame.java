@@ -63,6 +63,7 @@ public class AdventureGame{
 
     /** @return le monstre que le joueur combat actuellement, ou {@code null} hors combat */
     public Monstre getMonstreEnCombat(){
+            
             return this.monstreEnCombat;
     }
 
