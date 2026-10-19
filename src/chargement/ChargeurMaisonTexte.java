@@ -105,6 +105,11 @@ public class ChargeurMaisonTexte implements ChargeurMaison {
                         continue;
                     }
 
+                    if (salle == maison.getSalleDepart()&& p.equals(maison.getPositionDepart())) {
+                        continue;   
+                       
+                    }
+
                     if(salle==maison.getSalleSortie() && p.equals(maison.getPositionSortie())){
                         continue;
                     }

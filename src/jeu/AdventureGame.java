@@ -321,7 +321,7 @@ public class AdventureGame{
 
                 int ancienneDistance=positionActuelle.distance(positionMonstre);
                 int nouvelleDistance=nouvellePosition.distance(positionMonstre);
-                if(nouvelleDistance==ancienneDistance){
+                if(nouvelleDistance<=ancienneDistance){
                     return false;
                 }
             }
@@ -331,7 +331,7 @@ public class AdventureGame{
                 }
 
                 monstreEnCombat=null;
-
+                verifierVictoire();
                 return true;
     }
 

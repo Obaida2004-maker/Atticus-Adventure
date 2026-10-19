@@ -1,5 +1,6 @@
 package vue;
 
+import combat.EtatCombat;
 import combat.ResultatCombat;
 import java.util.List;
 import java.util.Scanner;
@@ -8,6 +9,7 @@ import personnage.*;
 import salle.*;
 import util.Configuration;
 import util.Direction;
+
 
 
 /**
@@ -171,15 +173,28 @@ public class TextView implements Gameview {
      * @param r résultat de l'étape de combat
      */
     public void afficherCombat(ResultatCombat r){
-         if (r.estVictoire()) {
-            System.out.println("Combat gagné !");
-        } else {
-            System.out.println("Combat perdu !");
+        if (r.getEtatCombat()==EtatCombat.EN_COURS) {
+            System.out.println("Combat en cours ! Vous pouvez attaquer à nouveau ou fuir");
+        }else if (r.getEtatCombat()==EtatCombat.VICTOIRE) {
+            System.out.println("Combat gagné ! Tous les ennemies ont été éliminés");
+        }else if(r.getEtatCombat()==EtatCombat.DEFAITE){
+            System.out.println("Combat perdu ! Le joueur est mort");
+        } 
+        
+        System.out.println(
+            "Dégâts subis : " + r.getDegatsSubis()
+        );
+        System.out.println(
+            "Nombre d'alliés morts : " + r.getAlliesMorts().size()
+        );
+
+        for (Personnage elem : r.getAlliesMorts()) {
+            System.out.println("- "+elem.getNom());
         }
 
-        System.out.println(
-            "Ennemis tués : " + r.getEnnemiTue()
-        );
+        if(r.getEnnemiTue()){
+            System.out.println("Monstre éliminé ce tour !");
+        }
     }
     @Override
     /**
@@ -202,7 +217,7 @@ public class TextView implements Gameview {
             }
         }
 
-        return " ";
+        return "  ";
     }
     private boolean personnagePresent(Salle salle, Position position) {
 
@@ -232,14 +247,15 @@ public class TextView implements Gameview {
 
         System.out.println("===== CARTE =====");
 
+        System.out.print("  ");
         for(int x =0;x<s.getLargeur();x++){
-            System.err.println(symbolePorte(s,Direction.NORD,new Position(x,-1)));
+            System.err.print(symboleBordure(s,Direction.NORD,new Position(x,-1)));
         }
-        System.out.println(" ");
+        System.out.println();
 
         for (int y = 0; y < s.getHauteur(); y++) {
             System.out.print(
-            symbolePorte(s, Direction.OUEST, new Position(-1, y)));
+            symboleBordure(s, Direction.OUEST, new Position(-1, y)));
 
             for (int x = 0; x < s.getLargeur(); x++) {
 
@@ -262,7 +278,7 @@ public class TextView implements Gameview {
                     }else if(obj.getNom().equals("Arme")){
                         System.out.print("⚔️");
                     }else{
-                        System.err.println(".");
+                        System.err.print("⬜");
                     }
                 }
                 else if (s.getTypeCase(x, y) == TypeCase.MUR) {
@@ -279,22 +295,37 @@ public class TextView implements Gameview {
                     System.out.print("⬜");
                 }
             }
+            System.out.print("  ");
             System.out.print(
-            symbolePorte(s, Direction.EST, new Position(s.getLargeur(), y)));
+            symboleBordure(s, Direction.EST, new Position(s.getLargeur(), y)));
 
             System.out.println();
         }
-        System.out.print(" ");
+        
+        System.out.print("  ");
 
         for (int x = 0; x < s.getLargeur(); x++) {
             System.out.print(
-                symbolePorte(s, Direction.SUD, new Position(x, s.getHauteur()))
+                symboleBordure(s, Direction.SUD, new Position(x, s.getHauteur()))
             );
         }
 
-        System.out.println(" ");
+        System.out.println();
         System.out.println("=================");
     }
+    private String symboleBordure(
+        Salle salle,
+        Direction direction,
+        Position position) {
+
+    String symbole = symbolePorte(salle, direction, position);
+
+    if (symbole.isBlank()) {
+        return "🧱";
+    }
+
+    return symbole;
+}
 
     @Override
     public void afficherSac(Joueur j) {
