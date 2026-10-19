@@ -13,14 +13,25 @@ public class PersonnageSecondaire extends Personnage {
         this.campRevele = false;
     }
 
+    /**
+     * Permet de révéler le camp de ce personnage Secondaire
+     */
     public void revelerCamp() {
         this.campRevele = true;
     }
 
+    /**
+     * Vérifie si ce personnage est un allié
+     * @return {@code boolean}
+     */
     public boolean estAllie() {
         return this.campReel == ALLIE;
     }
 
+    /**
+     * Vérifie si ce personnage est révélé
+     * @return {@code boolean}
+     */
     public boolean estRevele() { return campRevele; }
 
 }

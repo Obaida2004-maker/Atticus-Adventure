@@ -12,6 +12,11 @@ public class Monstre extends Personnage {
         this.agressivite = agressivite;
     }
 
+    /**
+     * Sélectionne la cible que va attaquer le monstre parmi une liste de personnage
+     * @param cibles {@code List<Personnage>}
+     * @return {@code Personnage}
+     */
     //Comment je choisis la cible ?? En utilisant l'agressivité ??
     public Personnage choisirCible(List<Personnage> cibles) {
         int indice = ThreadLocalRandom.current().nextInt(cibles.size());
