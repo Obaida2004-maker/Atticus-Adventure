@@ -210,6 +210,31 @@ public class Joueur extends Personnage {
         }
         return false;
     }
+    /**
+     * Dépose un objet du sac dans la salle actuelle.
+     * @param o Objet à déposer
+     * @return true si l'objet a été déposé, false sinon
+     */
+    public boolean deposerObjet(Objet o) {
+        if (o == null || salleActuelle == null) {
+            return false;
+        }
 
+        if (!sac.getObjets().contains(o)) {
+            return false;
+        }
+
+        if (!sac.retirer(o)) {
+            return false;
+        }
+
+        salleActuelle.ajouterObjet(o);
+
+        if (o instanceof Tresor) {
+            this.possedeTresor = false;
+        }
+
+        return true;
+    }
 
 }
