@@ -189,7 +189,11 @@ public class AdventureGame{
             }
 
             //appliquer le résultat de la phase de combat au groupe du Joueur et au joueur
-             this.getJoueur().getGroupe().removeIf(p->!p.estVivant());
+            for (PersonnageSecondaire p : this.getJoueur().getGroupe()) {
+                if (!p.estVivant()) {
+                    this.getJoueur().enleverGroupe(p);
+                }
+            }
             
 
             //mettre à jour les informations de la salle dûe au combat

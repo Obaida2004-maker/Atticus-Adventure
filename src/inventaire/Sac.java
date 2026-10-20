@@ -60,7 +60,8 @@ public class Sac {
      * @return {@code List<Objet>}
      */
     public List<Objet> getObjets() {
-        return objets;
+        List<Objet> temp = new ArrayList<>(objets);
+        return temp;
     }
 
     /**
