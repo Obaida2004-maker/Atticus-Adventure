@@ -101,7 +101,7 @@ public class GameController {
         }else if (commande.startsWith("deposer ")) {
 
             traiterdeposer(commande);
-        }  else if (commande.equals("equiper ")) {
+        }  else if (commande.startsWith("equiper ")) {
 
             traiterequiper(commande);
         }else {
