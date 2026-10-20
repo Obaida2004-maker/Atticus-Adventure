@@ -30,9 +30,7 @@ public class Joueur extends Personnage {
      * Renvoie la liste des PersonnagesSecondaires avec le joueur
      * @return {@code List<PersonnageSecondaire>}
      */
-    public List<PersonnageSecondaire> getGroupe(){
-        return this.groupe;
-    }
+    public List<PersonnageSecondaire> getGroupe(){ return new ArrayList<>(groupe);}
 
     /**
      * récupère un objet et l'ajoute au sac du joueur, renvoie un bool indiquant si l'action à pu être réalisée
@@ -63,6 +61,10 @@ public class Joueur extends Personnage {
         }
 
         return true;
+    }
+
+    public void enleverGroupe(PersonnageSecondaire p) {
+        this.groupe.remove(p);
     }
 
     /**
