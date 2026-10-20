@@ -2,6 +2,11 @@ import chargement.CarteInvalideException;
 import chargement.ChargeurMaisonTexte;
 import combat.CombatTourParTour;
 import controleur.GameController;
+import java.io.File;
+import java.util.HashMap;
+import java.util.Map;
+import java.util.Objects;
+import java.util.Scanner;
 import jeu.AdventureGame;
 import personnage.Joueur;
 import salle.Maison;
@@ -9,17 +14,12 @@ import util.Configuration;
 import vue.Gameview;
 import vue.TextView;
 
-import java.io.File;
-import java.util.HashMap;
-import java.util.Map;
-import java.util.Objects;
-import java.util.Scanner;
-
 class MainSansIA {
     public static void main(String[] args) {
 
         //initialisation des objets principaux nécessaires
-        Gameview view = new TextView();
+        Scanner saisieUtilisateur=new Scanner(System.in);
+        Gameview view=new TextView(saisieUtilisateur);
         Configuration config = new Configuration(20, 10, 10, 5, 2, 0.8);
 
 
@@ -36,7 +36,7 @@ class MainSansIA {
 
         //Lister les maisons disponibles à l'utilisateur
         System.out.println("Liste des maisons disponibles :");
-        Scanner saisieUtilisateur = new Scanner(System.in);
+        
         System.out.println();
         for (String nom : cheminsMaisons.keySet()) {
             System.out.println("- " + nom);

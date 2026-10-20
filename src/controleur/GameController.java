@@ -10,8 +10,6 @@ import salle.Salle;
 import util.Direction;
 import vue.Gameview;
 
-import java.util.concurrent.TimeUnit;
-
 public class GameController {
 
     private AdventureGame model;
@@ -441,7 +439,12 @@ public class GameController {
             ResultatCombat resultat = model.combattre(monstre);
 
             view.afficherCombat(resultat);
-            System.out.println("Points de vies du monstre : " + model.getMonstreEnCombat().getPointsVie());
+            if(monstre.estVivant()){
+                view.afficherMessage("Points de vies du monstre : " + model.getMonstreEnCombat().getPointsVie());
+            }else{
+                view.afficherMessage("Le monstre est mort !");
+            }
+            
             view.afficherJoueur(model.getJoueur());
             view.afficherCarte(
                 model.getJoueur().getSalleActuelle(),

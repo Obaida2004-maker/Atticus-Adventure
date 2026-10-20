@@ -1,18 +1,17 @@
 package inventaire;
-import objet.*;
-import util.Configuration;
-
 import java.util.ArrayList;
 import java.util.List;
+import objet.*;
+import util.Configuration;
 
 public class Sac {
     private final int capacite;
     private final List<Objet> objets;
 
-    public Sac(Arme hands) {
-        this.capacite = Configuration.getCapaciteSac() + 1; //on ne compte par l'arme de départ Poing, comme un objet prenant de la place dans le sac
+    public Sac() {
+        this.capacite = Configuration.getCapaciteSac() ; //on ne compte par l'arme de départ Poing, comme un objet prenant de la place dans le sac
         this.objets = new ArrayList<Objet>();
-        objets.add(hands);
+        
     }
 
     /**

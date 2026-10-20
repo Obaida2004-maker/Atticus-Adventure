@@ -19,7 +19,7 @@ public class Joueur extends Personnage {
 
     public Joueur(Salle salleDepart) {
         super("Joueur", Configuration.getPvJoueur(), new Arme());
-        this.sac = new Sac(this.getArmeEquipee());
+        this.sac = new Sac();
         this.salleActuelle = salleDepart;
         this.possedeTresor = false;
         this.groupe = new ArrayList<>();
