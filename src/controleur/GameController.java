@@ -10,6 +10,8 @@ import salle.Salle;
 import util.Direction;
 import vue.Gameview;
 
+import java.util.concurrent.TimeUnit;
+
 public class GameController {
 
     private AdventureGame model;
@@ -37,8 +39,7 @@ public class GameController {
     private void afficherSituation() {
         Joueur joueur = model.getJoueur();
 
-        view.afficherSalle(joueur.getSalleActuelle(), joueur);
-        view.afficherJoueur(joueur);
+        view.afficherCarte(joueur.getSalleActuelle(), joueur);
     }
 
     public void traiterCommande(String cmd) {
@@ -133,11 +134,10 @@ public class GameController {
                 }
 
                 model.getJoueur().equiper(o.getNom());
-                view.afficherSalle(
+                view.afficherCarte(
                 model.getJoueur().getSalleActuelle(),
                 model.getJoueur()
                  );
-                view.afficherJoueur(model.getJoueur());
 
                 view.afficherMessage("Arme equipee : " + o.getNom());
                 return;
@@ -260,8 +260,6 @@ public class GameController {
             model.consommer(nourriture);
 
             view.afficherMessage("Nourriture consommée !");
-            view.afficherJoueur(model.getJoueur());
-
         } catch (IllegalStateException e) {
             view.afficherMessage(e.getMessage());
         }
@@ -296,12 +294,10 @@ public class GameController {
             view.afficherMessage("Déplacement réussi !");
 
             
-            view.afficherSalle(
+            view.afficherCarte(
                 model.getJoueur().getSalleActuelle(),
                 model.getJoueur()
             );
-        view.afficherJoueur(model.getJoueur());
-            
            
 
         } else {
@@ -331,13 +327,11 @@ public class GameController {
        if (reussi) {
             view.afficherMessage("Fuite réussie! Vous avez quitté le combat.");
 
-            view.afficherSalle(
+            view.afficherCarte(
                     model.getJoueur().getSalleActuelle(),
                     model.getJoueur()
                 );
-            
-                view.afficherJoueur(model.getJoueur());
-        
+
        }else{
             view.afficherMessage("Fuite impossible ! Vérifiez qu'un combat est en cours et que le déplacement est possible.");
        }
@@ -370,12 +364,10 @@ public class GameController {
                         "Objet ramassé : " + element.getNom()
                     );
 
-                    view.afficherSalle(
+                    view.afficherCarte(
                         salle,
                         model.getJoueur()
                     );
-
-                view.afficherJoueur(model.getJoueur());
 
                 } else {
                     view.afficherMessage(
@@ -450,12 +442,10 @@ public class GameController {
 
             view.afficherCombat(resultat);
 
-            view.afficherSalle(
+            view.afficherCarte(
                 model.getJoueur().getSalleActuelle(),
                 model.getJoueur()
             );
-
-            view.afficherJoueur(model.getJoueur());
 
         } catch (IllegalArgumentException | IllegalStateException e) {
             view.afficherMessage(e.getMessage());
@@ -493,12 +483,10 @@ public class GameController {
 
             Joueur joueur = model.getJoueur();
 
-            view.afficherSalle(
+            view.afficherCarte(
                 joueur.getSalleActuelle(),
                 joueur
             );
-            view.afficherJoueur(joueur);
-           
 
         } else {
             view.afficherMessage("Impossible d'ouvrir cette porte !");

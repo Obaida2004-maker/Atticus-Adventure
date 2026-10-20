@@ -4,6 +4,8 @@ import combat.EtatCombat;
 import combat.ResultatCombat;
 import java.util.List;
 import java.util.Scanner;
+import java.util.concurrent.TimeUnit;
+
 import objet.Objet;
 import personnage.*;
 import salle.*;
@@ -47,12 +49,12 @@ public class TextView implements Gameview {
      * @param j joueur courant (non utilisé par cet affichage)
      */
     public void afficherSalle(Salle s,Joueur j) {
-        System.out.println("===== SALLE =====");
+        System.out.println("===== SALLE ========");
 
         System.out.println("Nom : " + s.getNom());
         System.out.println("Description : " + s.getDescription());
 
-        System.out.println("--- Objets ---");
+        System.out.println("----- Objets");
 
         if (s.getObjets().isEmpty()) {
             System.out.println("Aucun objet");
@@ -69,7 +71,7 @@ public class TextView implements Gameview {
             }
         }
 
-        System.out.println("--- Monstres ---");
+        System.out.println("----- Monstres");
 
         if (s.getMonstres().isEmpty()) {
             System.out.println("Aucun monstre");
@@ -79,7 +81,7 @@ public class TextView implements Gameview {
                 System.out.println("PV: " + m.getPointsVie());
             }
         }
-        System.out.println("--- Personnages secondaires ---");
+        System.out.println("----- Personnages secondaires");
 
         if (s.getPersonnages().isEmpty()) {
             System.out.println("Aucun personnage secondaire");
@@ -90,7 +92,7 @@ public class TextView implements Gameview {
             }
         }
 
-        System.out.println("--- Portes ---");
+        System.out.println("----- Portes");
 
         boolean portePresente = false;
 
@@ -121,10 +123,9 @@ public class TextView implements Gameview {
     if (!portePresente) {
         System.out.println("Aucune porte");
     }
-
         afficherCarte(s,j);
-        System.out.println("=================");
     }
+
     @Override
     /**
      * Affiche l'état du joueur : nom, position, points de vie, compagnons,
@@ -132,9 +133,8 @@ public class TextView implements Gameview {
      *
      * @param j joueur dont l'état doit être affiché
      */
-
     public void afficherJoueur(Joueur j){
-        System.out.println("====== Joueur ======");
+        System.out.println("===== JOUEUR =====");
         System.out.println("NOM : "+ j.getNom());
         Position p = j.getPosition();
 
@@ -145,22 +145,32 @@ public class TextView implements Gameview {
 
         System.out.println("PV : " + j.getPointsVie() + "/" + Configuration.getPvJoueur());
         List<PersonnageSecondaire> groupe = j.getGroupe();
-        System.out.println("Personnage secondaire : ");
-        for(PersonnageSecondaire g:groupe){
-            System.out.println("- "+g.getNom());
-        }
-        System.out.println("Sac : ");
-        for (Objet elem : j.getSac().getObjets()) {
-            System.out.println("-"+elem.getNom());
-        }
 
         if(j.getArmeEquipee()!=null){
-            System.out.println("Arme : "+j.getArmeEquipee().getNom());
+            System.out.println("Arme équipée : "+j.getArmeEquipee().getNom());
         }else{
             System.out.println("Arme : aucune");
         }
         System.out.println("Trésor : " + (j.possedeTresor() ? "Oui" : "Non"));
-        
+
+        System.out.println("----- Groupe ");
+        if (j.getGroupe().isEmpty()) {
+            System.out.println("Groupe vide !");
+        } else {
+            for (PersonnageSecondaire g : groupe) {
+                System.out.println("- " + g.getNom());
+            }
+        }
+
+
+        System.out.println("----- Sac");
+        if (j.getSac().getObjets().isEmpty()) {
+            System.out.println("Sac vide !");
+        } else {
+            for (Objet elem : j.getSac().getObjets()) {
+                System.out.println("-"+elem.getNom());
+            }
+        }
 
         System.out.println("==================");
     }
@@ -213,12 +223,11 @@ public class TextView implements Gameview {
 
             if (position.equals(porte.getPosition(salle))) {
 
-
-                return porte.estVerrouillee() ? "🔒" : "🚪";
+                return porte.estVerrouillee() ? "⛩" : "🚪";
             }
         }
 
-        return "  ";
+        return "";
     }
     private boolean personnagePresent(Salle salle, Position position) {
 
@@ -244,13 +253,12 @@ public class TextView implements Gameview {
      * @param s salle dont la carte doit être affichée
      * @param j joueur dont la position doit apparaître sur la carte
      */
-    private void afficherCarte(Salle s, Joueur j) {
+    public void afficherCarte(Salle s, Joueur j) {
 
-        System.out.println("===== CARTE =====");
+        System.out.println("======= CARTE ======");
 
-        System.out.print("  ");
-        for(int x =0;x<s.getLargeur();x++){
-            System.err.print(symboleBordure(s,Direction.NORD,new Position(x,-1)));
+        for(int x =-1;x<s.getLargeur()+1;x++){
+            System.out.print(symboleBordure(s,Direction.NORD,new Position(x,-1)));
         }
         System.out.println();
 
@@ -279,7 +287,7 @@ public class TextView implements Gameview {
                     }else if(obj.getNom().equals("Arme")){
                         System.out.print("⚔️");
                     }else{
-                        System.err.print("⬜");
+                        System.err.print("\uD83D\uDD32");
                     }
                 }
                 else if (s.getTypeCase(x, y) == TypeCase.MUR) {
@@ -293,27 +301,26 @@ public class TextView implements Gameview {
                 }
 
                 else {
-                    System.out.print("⬜");
+                    System.out.print("\uD83D\uDD32");
                 }
             }
-            System.out.print("  ");
+            //System.out.print("  ");
             System.out.print(
             symboleBordure(s, Direction.EST, new Position(s.getLargeur(), y)));
 
             System.out.println();
         }
-        
-        System.out.print("  ");
 
-        for (int x = 0; x < s.getLargeur(); x++) {
+
+        for (int x = -1; x < s.getLargeur()+1; x++) {
             System.out.print(
                 symboleBordure(s, Direction.SUD, new Position(x, s.getHauteur()))
             );
         }
 
         System.out.println();
-        System.out.println("=================");
     }
+
     private String symboleBordure(
         Salle salle,
         Direction direction,

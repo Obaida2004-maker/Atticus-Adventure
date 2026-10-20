@@ -12,4 +12,5 @@ public interface Gameview{
     void afficherCombat(ResultatCombat r);
     String lireCommande();
     void setMaison(Maison maison);
+    void afficherCarte(Salle s, Joueur j);
 }
