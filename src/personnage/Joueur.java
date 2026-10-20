@@ -138,6 +138,10 @@ public class Joueur extends Personnage {
                     return false;
                 }
 
+                if(destination.getMonstre(arrivee)!=null){
+                    return false;
+                }
+
                 salleActuelle=destination;
                 setPosition(arrivee);
                 return true;

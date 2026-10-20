@@ -4,8 +4,6 @@ import combat.EtatCombat;
 import combat.ResultatCombat;
 import java.util.List;
 import java.util.Scanner;
-import java.util.concurrent.TimeUnit;
-
 import objet.Objet;
 import personnage.*;
 import salle.*;
@@ -25,8 +23,8 @@ public class TextView implements Gameview {
     private Maison maison;
     
 
-    public TextView() {
-        this.scanner = new Scanner(System.in);
+    public TextView(Scanner scanner) {
+        this.scanner = scanner;
     }
     public void setMaison(Maison maison) {
         this.maison = maison;
@@ -215,6 +213,9 @@ public class TextView implements Gameview {
      */
     public String lireCommande(){
         System.out.print("> ");
+        if(!scanner.hasNextLine()){
+            return null;
+        }
         return scanner.nextLine().trim();
     }
     private String symbolePorte(Salle salle, Direction direction, Position position) {
