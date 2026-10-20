@@ -48,7 +48,6 @@ public class TextView implements Gameview {
      */
     public void afficherSalle(Salle s,Joueur j) {
         System.out.println("===== SALLE =====");
-        afficherCarte(s,j);
 
         System.out.println("Nom : " + s.getNom());
         System.out.println("Description : " + s.getDescription());
@@ -76,7 +75,8 @@ public class TextView implements Gameview {
             System.out.println("Aucun monstre");
         } else {
             for (Monstre m : s.getMonstres()) {
-                System.out.println("- " + m.getNom());
+                System.out.print("- " + m.getNom()+" ");
+                System.out.println("PV: " + m.getPointsVie());
             }
         }
         System.out.println("--- Personnages secondaires ---");
@@ -122,6 +122,7 @@ public class TextView implements Gameview {
         System.out.println("Aucune porte");
     }
 
+        afficherCarte(s,j);
         System.out.println("=================");
     }
     @Override

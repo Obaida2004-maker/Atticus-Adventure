@@ -108,6 +108,7 @@ public class GameController {
 
             view.afficherMessage("Commande inconnue !");
         }
+        
     }
 
    private void traiterequiper(String cmd) {
@@ -131,6 +132,11 @@ public class GameController {
                 }
 
                 model.getJoueur().equiper(o.getNom());
+                view.afficherSalle(
+                model.getJoueur().getSalleActuelle(),
+                model.getJoueur()
+                 );
+                view.afficherJoueur(model.getJoueur());
 
                 view.afficherMessage("Arme equipee : " + o.getNom());
                 return;
@@ -202,6 +208,11 @@ public class GameController {
                 return;
             }
         }
+        view.afficherSalle(
+                model.getJoueur().getSalleActuelle(),
+                model.getJoueur()
+            );
+        view.afficherJoueur(model.getJoueur());
         view.afficherMessage("Impossible, Objet introuvable !!");
 
 
@@ -224,6 +235,11 @@ public class GameController {
         }
 
         model.getJoueur().consommer(nourriture);
+        view.afficherSalle(
+                model.getJoueur().getSalleActuelle(),
+                model.getJoueur()
+            );
+        view.afficherJoueur(model.getJoueur());
 
         view.afficherMessage("Nourriture consommee !");
     }
@@ -255,13 +271,13 @@ public class GameController {
         if (reussi) {
             view.afficherMessage("Déplacement réussi !");
 
-            Joueur joueur = model.getJoueur();
-
+            
             view.afficherSalle(
-                joueur.getSalleActuelle(),
-                joueur
+                model.getJoueur().getSalleActuelle(),
+                model.getJoueur()
             );
-            view.afficherJoueur(joueur);
+        view.afficherJoueur(model.getJoueur());
+            
            
 
         } else {
@@ -334,6 +350,8 @@ public class GameController {
                         salle,
                         model.getJoueur()
                     );
+
+                view.afficherJoueur(model.getJoueur());
 
                 } else {
                     view.afficherMessage(
