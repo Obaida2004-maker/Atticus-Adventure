@@ -96,7 +96,7 @@ public class GameController {
 
             traiterFuite(commande);
 
-        }  else if (commande.equals("consommer")) {
+        }  else if (commande.startsWith("consommer ")) {
 
             traiterConsommer(commande);
         }else if (commande.equals("deposer")

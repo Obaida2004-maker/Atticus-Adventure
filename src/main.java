@@ -58,7 +58,7 @@ class Main {
 
         String nomMaison;
 
-        //Demander à l'utilisateur de sélectionner une maison & chargement de la sélection
+        //Demander à l'utilisateur de sélectionner une maison et chargement de la sélection
         Maison maison = null;
 
         while (maison == null) {
@@ -87,7 +87,7 @@ class Main {
             }
         }
         view.setMaison(maison);
-        //création des différents Object java pour la méthode démarrer du controller
+        //création des différents Object java pour la méthode .démarrer() du controller
         Joueur joueur = new Joueur(maison.getSalleDepart());
         CombatTourParTour strategieCombat = new CombatTourParTour();
 
