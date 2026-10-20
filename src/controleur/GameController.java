@@ -98,9 +98,10 @@ public class GameController {
         }  else if (commande.equals("consommer")) {
 
             traiterConsommer(commande);
-        }else if (commande.startsWith("deposer ")) {
+        }else if (commande.equals("deposer")
+         || commande.startsWith("deposer ")) {
 
-            traiterdeposer(commande);
+            traiterDeposer(commande);
         }  else if (commande.startsWith("equiper ")) {
 
             traiterequiper(commande);
@@ -194,35 +195,56 @@ public class GameController {
 
     }
 
-     private void traiterdeposer(String cmd){
-         String[] mots = cmd.trim().split("\\s+", 2);
+     
+    private void traiterDeposer(String cmd) {
 
-        if (mots.length < 2 || mots[1].isEmpty()) {
-            view.afficherMessage("Utilisation : deposer <objet>");
+        String[] mots = cmd.trim().split("\\s+", 2);
+
+        if (mots.length < 2 || mots[1].trim().isEmpty()) {
+            view.afficherMessage("Utilisation : deposer <nom_objet>");
             return;
         }
-        for(Objet o:model.getJoueur().getSac().getObjets()){
-            if(o.getNom().equalsIgnoreCase(mots[1].trim())){
-                model.getJoueur().deposerObjet(o);
-                view.afficherMessage("Objet deposer");
-                return;
+
+        String nomRecherche = mots[1].trim();
+        Objet objetTrouve = null;
+
+        // Rechercher l'objet dans le sac
+        for (Objet o : model.getJoueur().getSac().getObjets()) {
+            if (o.getNom().equalsIgnoreCase(nomRecherche)) {
+                objetTrouve = o;
+                break;
             }
         }
+
+        if (objetTrouve == null) {
+            view.afficherMessage("Objet introuvable dans le sac !");
+            return;
+        }
+
+        // Le modèle vérifie si le dépôt est autorisé
+        boolean reussi = model.deposer(objetTrouve);
+
+        if (!reussi) {
+            view.afficherMessage("Dépôt impossible !");
+            return;
+        }
+
+        view.afficherMessage("Objet déposé : " + objetTrouve.getNom());
+
         view.afficherSalle(
-                model.getJoueur().getSalleActuelle(),
-                model.getJoueur()
-            );
-        view.afficherJoueur(model.getJoueur());
-        view.afficherMessage("Impossible, Objet introuvable !!");
+            model.getJoueur().getSalleActuelle(),
+            model.getJoueur()
+        );
 
+        view.afficherSac(model.getJoueur());
+    }
 
-     }
+    
     private void traiterConsommer(String cmd) {
 
         Nourriture nourriture = null;
 
         for (Objet o : model.getJoueur().getSac().getObjets()) {
-
             if (o instanceof Nourriture) {
                 nourriture = (Nourriture) o;
                 break;
@@ -230,19 +252,21 @@ public class GameController {
         }
 
         if (nourriture == null) {
-            view.afficherMessage("Impossible, pas de nourriture !");
+            view.afficherMessage("Vous n'avez pas de nourriture !");
             return;
         }
 
-        model.getJoueur().consommer(nourriture);
-        view.afficherSalle(
-                model.getJoueur().getSalleActuelle(),
-                model.getJoueur()
-            );
-        view.afficherJoueur(model.getJoueur());
+        try {
+            model.consommer(nourriture);
 
-        view.afficherMessage("Nourriture consommee !");
+            view.afficherMessage("Nourriture consommée !");
+            view.afficherJoueur(model.getJoueur());
+
+        } catch (IllegalStateException e) {
+            view.afficherMessage(e.getMessage());
+        }
     }
+
 
     private void traiterDeplacement(String cmd) {
 

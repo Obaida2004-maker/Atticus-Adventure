@@ -396,7 +396,16 @@ public class AdventureGame{
     }
 
 
+    public boolean deposer(Objet o) {
 
+        if (etat != EtatJeu.EN_COURS
+                || monstreEnCombat != null
+                || o == null) {
+            return false;
+        }
+
+        return joueur.deposerObjet(o);
+    }
 
 
 }

@@ -19,8 +19,7 @@ public class Joueur extends Personnage {
 
     public Joueur(Salle salleDepart) {
         super("Joueur", Configuration.getPvJoueur(), new Arme());
-        Arme hands = new Arme();
-        this.sac = new Sac(hands);
+        this.sac = new Sac(this.getArmeEquipee());
         this.salleActuelle = salleDepart;
         this.possedeTresor = false;
         this.groupe = new ArrayList<>();
@@ -41,23 +40,29 @@ public class Joueur extends Personnage {
      * @return boolean
      */
     public boolean ramasserObjet(Objet o) {
-        if (salleActuelle.getObjets().contains(o) && !sac.estPlein()) {
-            if (o == null || salleActuelle == null) {
-                return false;
-            }
-            if(!sac.ajouter(o))return false;
-            
-            if(!salleActuelle.retirerObjet(o)){
-                sac.retirer(o);
-                return false;
-            }
-            if(o instanceof Tresor){
-                this.possedeTresor=true;
-            }
-            return true;
-        } else {
+
+        if (o == null || salleActuelle == null) {
             return false;
         }
+
+        if (!salleActuelle.getObjets().contains(o) || sac.estPlein()) {
+            return false;
+        }
+
+        if (!sac.ajouter(o)) {
+            return false;
+        }
+
+        if (!salleActuelle.retirerObjet(o)) {
+            sac.retirer(o);
+            return false;
+        }
+
+        if (o instanceof Tresor) {
+            this.possedeTresor = true;
+        }
+
+        return true;
     }
 
     /**
@@ -227,8 +232,11 @@ public class Joueur extends Personnage {
         if (!sac.retirer(o)) {
             return false;
         }
+        if (o == this.getArmeEquipee()) {
+            this.setArmeEquipee(new Arme());
+        }
 
-        salleActuelle.ajouterObjet(o);
+        salleActuelle.ajouterObjet(o, this.getPosition());
 
         if (o instanceof Tresor) {
             this.possedeTresor = false;
