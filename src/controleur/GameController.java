@@ -152,7 +152,7 @@ public class GameController {
         Salle salle = model.getJoueur().getSalleActuelle();
 
         
-        for (PersonnageSecondaire p : salle.getPersonnages()) {
+        for (PersonnageSecondaire p : model.getPersonnagesSecondairesAlentours()) {
 
             if (nomRecherche.equalsIgnoreCase(p.getNom())) {
 
