@@ -31,6 +31,9 @@ public class Monstre extends Personnage {
      */
     //Comment je choisis la cible ?? En utilisant l'agressivité ??
     public Personnage choisirCible(List<Personnage> cibles) {
+        if(cibles==null || cibles.isEmpty()){
+            return null;
+        }
         int indice = ThreadLocalRandom.current().nextInt(cibles.size());
         return cibles.get(indice);
     }
