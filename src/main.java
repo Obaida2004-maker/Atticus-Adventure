@@ -20,7 +20,7 @@ class Main {
         Scanner saisieUtilisateur=new Scanner(System.in);
         Gameview view=new TextView(saisieUtilisateur);
         
-        Configuration config = new Configuration(20, 10, 10, 5, 2, 0.8);
+        Configuration config = new Configuration(20, 10, 10, 2, 0.8);
 
         //parcourir le dossier contenant les maisons pour réaliser un dictionnaire des chemins des maisons.
         File dir = new File("src/maisons");

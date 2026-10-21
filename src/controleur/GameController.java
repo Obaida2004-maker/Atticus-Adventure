@@ -60,7 +60,9 @@ public class GameController {
         if (commande.equals("z")
                 || commande.equals("s")
                 || commande.equals("q")
-                || commande.equals("d")) {
+                || commande.equals("d")
+                || commande.equals("monter")
+                || commande.equals("descendre")) {
 
             traiterDeplacement(commande);
 
@@ -302,6 +304,12 @@ public class GameController {
                 case "d":
                     direction = Direction.EST;
                     break;
+                case "monter":
+                     direction=Direction.HAUT;
+                     break;
+                case "descendre":
+                     direction=Direction.BAS;
+                     break;
                 default:
                     view.afficherMessage("Direction invalide !");
                     return;

@@ -114,6 +114,45 @@ public class Joueur extends Personnage {
      */
     public boolean seDeplacer(Direction d) {
         Position actuelle = getPosition();
+        if(d==Direction.HAUT || d==Direction.BAS){
+            for(Porte porte : salleActuelle.getPortes(d)){
+                Position depart =porte.getPosition(salleActuelle);
+
+                if(depart==null || !actuelle.equals(depart)){
+                    continue;
+                }
+                if(porte.estVerrouillee())return false;
+                Salle destination =porte.autreCote(salleActuelle);
+
+                if(destination==null)return false;
+
+                Position arrivee =porte.getPosition(destination);
+
+                if(arrivee==null || destination.getTypeCase(arrivee.get_x(), arrivee.get_y())==TypeCase.MUR){
+                    return false;
+                }
+                if (destination.getMonstre(arrivee) != null) {
+                     return false;
+                }
+
+                // Collision avec un personnage secondaire
+                for (PersonnageSecondaire perso :
+                        destination.getPersonnages()) {
+
+                    if (arrivee.equals(perso.getPosition())) {
+                        return false;
+                    }
+                }
+
+                // Changer d'étage
+                salleActuelle = destination;
+                setPosition(arrivee);
+                return true;
+            }
+
+                return false;
+            }
+        
         Position nouvelle = actuelle.deplacer(d);
         Porte porteTrouvee=null;
 
@@ -142,6 +181,12 @@ public class Joueur extends Personnage {
 
                 if(destination.getMonstre(arrivee)!=null){
                     return false;
+                }
+
+                for(PersonnageSecondaire perso: destination.getPersonnages()){
+                    if(arrivee.equals(perso.getPosition())){
+                        return false;
+                    }
                 }
 
                 salleActuelle=destination;

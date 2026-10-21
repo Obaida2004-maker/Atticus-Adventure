@@ -8,19 +8,19 @@ public class Configuration {
     static private int pvJoueur;
     static private int pvMonstre;
     static private int capaciteSac;
-    static private int nbPersonnageSecondaires;
+   
     static private int degatsSansArme;
     static private double probabiliteTouche;
 
    
     public Configuration(int pvJoueur, int pvMonstre,
-                         int capaciteSac, int nbPersonnageSecondaires,
+                         int capaciteSac,
                          int degatsSansArme, double probabiliteTouche) {
 
         setPvJoueur(pvJoueur);
         setPvMonstre(pvMonstre);
         setCapaciteSac(capaciteSac);
-        setNbPersonnageSecondaires(nbPersonnageSecondaires);
+        
         setDegatsSansArme(degatsSansArme);
         setProbabiliteTouche(probabiliteTouche);
     }
@@ -37,9 +37,7 @@ public class Configuration {
         return capaciteSac;
     }
 
-    static public int getNbPersonnageSecondaires() {
-        return nbPersonnageSecondaires;
-    }
+    
 
     static public int getDegatsSansArme() {
         return degatsSansArme;
@@ -76,14 +74,7 @@ public class Configuration {
         Configuration.capaciteSac = capaciteSac;
     }
 
-    static public void setNbPersonnageSecondaires(int nbPersonnageSecondaires) {
-        if (nbPersonnageSecondaires < 0) {
-            throw new IllegalArgumentException(
-                "Le nombre de personnages secondaires ne peut pas être négatif"
-            );
-        }
-        Configuration.nbPersonnageSecondaires = nbPersonnageSecondaires;
-    }
+    
 
     static public void setDegatsSansArme(int degatsSansArme) {
         if (degatsSansArme < 0) {

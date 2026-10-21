@@ -296,6 +296,17 @@ public class TextView implements Gameview {
         return "";
     }
 
+    private boolean estEscalier(Salle salle,Position position){
+        for(Direction direction:new Direction[]{Direction.HAUT,Direction.BAS}){
+            for(Porte porte :salle.getPortes(direction)){
+                if(position.equals(porte.getPosition(salle))){
+                    return true;
+                }
+            }
+        }
+        return false;
+    }
+
     /** Personnage secondaire présent sur la case, ou {@code null}. */
     private PersonnageSecondaire personnageEn(Salle salle, Position position) {
         for (PersonnageSecondaire perso : salle.getPersonnages()) {
@@ -352,6 +363,8 @@ public class TextView implements Gameview {
                         && s == maison.getSalleSortie()
                         && p.equals(maison.getPositionSortie())) {
                     System.out.print("🏁");
+                }else if(estEscalier(s, p)){
+                    System.out.print("🪜");
                 }
 
                 else {
