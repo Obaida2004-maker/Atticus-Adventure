@@ -9,7 +9,7 @@ public class Sac {
     private final List<Objet> objets;
 
     public Sac() {
-        this.capacite = Configuration.getCapaciteSac() ; //on ne compte par l'arme de départ Poing, comme un objet prenant de la place dans le sac
+        this.capacite = Configuration.getCapaciteSac() ; 
         this.objets = new ArrayList<Objet>();
         
     }

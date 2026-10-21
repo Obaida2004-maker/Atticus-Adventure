@@ -85,7 +85,7 @@ public class TextView implements Gameview {
             System.out.println("Aucun personnage secondaire");
         }else{
             for (PersonnageSecondaire p : s.getPersonnages()) {
-                System.out.println("- "+p.getNom()+": ("+p.getPosition().get_x()+","+p.getPosition().get_y()+")");
+                System.out.println("- "+p.getNom()+": ("+p.getPosition().get_x()+","+p.getPosition().get_y()+"), Pv:"  +p.getPointsVie());
 
             }
         }
