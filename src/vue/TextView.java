@@ -156,7 +156,15 @@ public class TextView implements Gameview {
             System.out.println("Groupe vide !");
         } else {
             for (PersonnageSecondaire g : groupe) {
-                System.out.println("- " + g.getNom());
+                String camp;
+                if(!g.estRevele()){
+                    camp="Camp inconnu";
+                }else if(g.estAllie()){
+                    camp="ALLIE";
+                }else{
+                    camp="TRAITRE";
+                }
+                System.out.println("- " + g.getNom()+ " : "+camp +", Pv : "+g.getPointsVie());
             }
         }
 

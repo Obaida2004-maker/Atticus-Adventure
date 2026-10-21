@@ -28,8 +28,17 @@ public class GameController {
         afficherSituation();
 
         while (!model.estTermine()) {
-            traiterCommande(view.lireCommande());
-        }
+
+                String commande = view.lireCommande();
+
+            // L'utilisateur a fermé l'entrée standard
+            if (commande == null) {
+                view.afficherMessage("Fin de la saisie.");
+                break;
+            }
+
+            traiterCommande(commande);
+        }   
 
         view.afficherMessage("Fin du jeu !");
     }
@@ -94,7 +103,7 @@ public class GameController {
 
             traiterFuite(commande);
 
-        }  else if (commande.startsWith("consommer ")) {
+        }  else if (commande.equals("consommer")|| commande.startsWith("consommer ")) {
 
             traiterConsommer(commande);
         }else if (commande.equals("deposer")
@@ -243,11 +252,17 @@ public class GameController {
 
     
     private void traiterConsommer(String cmd) {
+        String[] mots = cmd.trim().split("\\s+", 2);
 
+        if (mots.length != 1) {
+            view.afficherMessage("Utilisation : consommer");
+            return;
+        }
         Nourriture nourriture = null;
 
         for (Objet o : model.getJoueur().getSac().getObjets()) {
             if (o instanceof Nourriture) {
+                
                 nourriture = (Nourriture) o;
                 break;
             }
@@ -444,7 +459,7 @@ public class GameController {
 
             view.afficherCombat(resultat);
             if(monstre.estVivant()){
-                view.afficherMessage("Points de vies du monstre : " + model.getMonstreEnCombat().getPointsVie());
+                view.afficherMessage("Points de vies du monstre : " + monstre.getPointsVie());
             }else{
                 view.afficherMessage("Le monstre est mort !");
             }
