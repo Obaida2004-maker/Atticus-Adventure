@@ -87,7 +87,7 @@ public class TextView implements Gameview {
         }else{
             Map<String, List<PersonnageSecondaire>> parNom = new LinkedHashMap<>();
             for (PersonnageSecondaire p : s.getPersonnages()) {
-<<<<<<< HEAD
+
                 parNom.computeIfAbsent(p.getNom(), k -> new ArrayList<>()).add(p);
             }
             for (List<PersonnageSecondaire> memes : parNom.values()) {
@@ -102,10 +102,7 @@ public class TextView implements Gameview {
                 }
                 System.out.println("- " + emojiPersonnage(premier) + premier.getNom()
                         + (memes.size() > 1 ? " x" + memes.size() : "") + " : " + positions);
-=======
-                System.out.println("- "+p.getNom()+": ("+p.getPosition().get_x()+","+p.getPosition().get_y()+"), Pv:"  +p.getPointsVie());
 
->>>>>>> 154e32923e3c4b4fb92c3c95c16b44d4cc74f77c
             }
         }
 
@@ -219,24 +216,12 @@ public class TextView implements Gameview {
         } else {
             Map<String, Integer> effectifs = new LinkedHashMap<>();
             for (PersonnageSecondaire g : groupe) {
-<<<<<<< HEAD
                 String libelle = emojiPersonnage(g) + g.getNom()
                         + (g.estRevele() ? (g.estAllie() ? " (allié)" : " (traître)") : "");
                 effectifs.merge(libelle, 1, Integer::sum);
             }
             for (Map.Entry<String, Integer> e : effectifs.entrySet()) {
                 System.out.println("- " + e.getKey() + (e.getValue() > 1 ? " x" + e.getValue() : ""));
-=======
-                String camp;
-                if(!g.estRevele()){
-                    camp="Camp inconnu";
-                }else if(g.estAllie()){
-                    camp="ALLIE";
-                }else{
-                    camp="TRAITRE";
-                }
-                System.out.println("- " + g.getNom()+ " : "+camp +", Pv : "+g.getPointsVie());
->>>>>>> 154e32923e3c4b4fb92c3c95c16b44d4cc74f77c
             }
         }
 

@@ -30,7 +30,6 @@ public class GameController {
         afficherSituation();
 
         while (!model.estTermine()) {
-<<<<<<< HEAD
             String cmd = view.lireCommande();
             if (cmd == null) {
                 // fin de l'entrée (Ctrl+D) : on arrête au lieu de boucler indéfiniment
@@ -39,19 +38,6 @@ public class GameController {
             }
             traiterCommande(cmd);
         }
-=======
-
-                String commande = view.lireCommande();
-
-            // L'utilisateur a fermé l'entrée standard
-            if (commande == null) {
-                view.afficherMessage("Fin de la saisie.");
-                break;
-            }
-
-            traiterCommande(commande);
-        }   
->>>>>>> 154e32923e3c4b4fb92c3c95c16b44d4cc74f77c
 
         view.afficherMessage("Fin du jeu !");
     }
