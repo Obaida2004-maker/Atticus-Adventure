@@ -253,17 +253,20 @@ public class GameController {
     private void traiterConsommer(String cmd) {
         String[] mots = cmd.trim().split("\\s+", 2);
 
-        if (mots.length != 1) {
-            view.afficherMessage("Utilisation : consommer");
+        if (mots.length < 2 || mots[1].trim().isEmpty()) {
+            view.afficherMessage("Utilisation : consommer <nom_objet>");
             return;
         }
         Nourriture nourriture = null;
 
         for (Objet o : model.getJoueur().getSac().getObjets()) {
+
             if (o instanceof Nourriture) {
-                
-                nourriture = (Nourriture) o;
+                Nourriture ob=(Nourriture) o;
+                if(ob.getNom().equalsIgnoreCase(mots[1])) {
+                nourriture = ob;
                 break;
+                }
             }
         }
 
