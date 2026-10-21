@@ -6,12 +6,24 @@ import objet.Arme;
 
 public class Monstre extends Personnage {
     final private int agressivite;
+    final private TypeMonstre type;
 
     public Monstre(String nom, int pointsVieMax, Arme armeEquipee, int agressivite) {
         super(nom, pointsVieMax, armeEquipee);
         this.agressivite = agressivite;
+        this.type = null ;
     }
 
+    public Monstre(TypeMonstre type) {
+        super(type.getNom(), type.getPointsVie(), type.getArme().creer());
+        this.agressivite = type.getAgressivite();
+        this.type = type;
+    }
+
+    public TypeMonstre getType() {
+        return type;
+    }
+    
     /**
      * Sélectionne la cible que va attaquer le monstre parmi une liste de personnage
      * @param cibles {@code List<Personnage>}

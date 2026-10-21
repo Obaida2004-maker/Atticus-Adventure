@@ -1,14 +1,15 @@
 package vue;
 
-import combat.EtatCombat;
-import combat.ResultatCombat;
+import combat.*;
+import java.util.ArrayList;
+import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.Scanner;
-import objet.Objet;
+import objet.*;
 import personnage.*;
 import salle.*;
-import util.Configuration;
-import util.Direction;
+import util.*;
 
 
 
@@ -62,7 +63,7 @@ public class TextView implements Gameview {
                 Position position = element.getPosition();
 
                 System.out.println(
-                    "- " + objet.getNom()
+                    "- " + emojiObjet(objet) + objet.getNom()
                     + " : (" + position.get_x()
                     + ", " + position.get_y() + ")"
                 );
@@ -75,7 +76,7 @@ public class TextView implements Gameview {
             System.out.println("Aucun monstre");
         } else {
             for (Monstre m : s.getMonstres()) {
-                System.out.print("- " + m.getNom()+" ");
+                System.out.print("- " + emojiMonstre(m) + m.getNom()+" ");
                 System.out.println("PV: " + m.getPointsVie());
             }
         }
@@ -84,9 +85,22 @@ public class TextView implements Gameview {
         if (s.getPersonnages().isEmpty()) {
             System.out.println("Aucun personnage secondaire");
         }else{
+            Map<String, List<PersonnageSecondaire>> parNom = new LinkedHashMap<>();
             for (PersonnageSecondaire p : s.getPersonnages()) {
-                System.out.println("- "+p.getNom()+": ("+p.getPosition().get_x()+","+p.getPosition().get_y()+")");
-
+                parNom.computeIfAbsent(p.getNom(), k -> new ArrayList<>()).add(p);
+            }
+            for (List<PersonnageSecondaire> memes : parNom.values()) {
+                PersonnageSecondaire premier = memes.get(0);
+                StringBuilder positions = new StringBuilder();
+                for (PersonnageSecondaire p : memes) {
+                    if (positions.length() > 0) {
+                        positions.append(", ");
+                    }
+                    positions.append("(").append(p.getPosition().get_x())
+                             .append(",").append(p.getPosition().get_y()).append(")");
+                }
+                System.out.println("- " + emojiPersonnage(premier) + premier.getNom()
+                        + (memes.size() > 1 ? " x" + memes.size() : "") + " : " + positions);
             }
         }
 
@@ -124,6 +138,49 @@ public class TextView implements Gameview {
         afficherCarte(s,j);
     }
 
+    /**
+     * Emoji d'un objet : celui de son type s'il en a un, sinon un emoji par défaut
+     * selon sa classe. C'est la seule source d'emojis pour les listes et pour la carte.
+     */
+    private String symboleObjet(Objet objet) {
+        if (objet instanceof Arme) {
+            TypeArme t = ((Arme) objet).getType();
+            return (t != null) ? t.getEmoji() : "⚔️";
+        }
+        if (objet instanceof Nourriture) {
+            TypeNourriture t = ((Nourriture) objet).getType();
+            return (t != null) ? t.getEmoji() : "🍖";
+        }
+        if (objet instanceof Cle) {
+            return "🗝️";
+        }
+        if (objet instanceof Tresor) {
+            return "💎";
+        }
+        return "🔲";
+    }
+
+    private String symboleMonstre(Monstre m) {
+        return (m.getType() != null) ? m.getType().getEmoji() : "👹";
+    }
+
+    private String symbolePersonnage(PersonnageSecondaire p) {
+        return (p.getType() != null) ? p.getType().getEmoji() : "🧙";
+    }
+
+    /** Versions pour les listes : l'emoji suivi d'une espace. */
+    private String emojiObjet(Objet objet) {
+        return symboleObjet(objet) + " ";
+    }
+
+    private String emojiMonstre(Monstre m) {
+        return symboleMonstre(m) + " ";
+    }
+
+    private String emojiPersonnage(PersonnageSecondaire p) {
+        return symbolePersonnage(p) + " ";
+    }
+
     @Override
     /**
      * Affiche l'état du joueur : nom, position, points de vie, compagnons,
@@ -155,8 +212,14 @@ public class TextView implements Gameview {
         if (j.getGroupe().isEmpty()) {
             System.out.println("Groupe vide !");
         } else {
+            Map<String, Integer> effectifs = new LinkedHashMap<>();
             for (PersonnageSecondaire g : groupe) {
-                System.out.println("- " + g.getNom());
+                String libelle = emojiPersonnage(g) + g.getNom()
+                        + (g.estRevele() ? (g.estAllie() ? " (allié)" : " (traître)") : "");
+                effectifs.merge(libelle, 1, Integer::sum);
+            }
+            for (Map.Entry<String, Integer> e : effectifs.entrySet()) {
+                System.out.println("- " + e.getKey() + (e.getValue() > 1 ? " x" + e.getValue() : ""));
             }
         }
 
@@ -230,26 +293,25 @@ public class TextView implements Gameview {
 
         return "";
     }
-    private boolean personnagePresent(Salle salle, Position position) {
 
-    for (PersonnageSecondaire perso : salle.getPersonnages()) {
-
-        Position pos = perso.getPosition();
-
-        if (pos != null && pos.equals(position)) {
-            return true;
+    /** Personnage secondaire présent sur la case, ou {@code null}. */
+    private PersonnageSecondaire personnageEn(Salle salle, Position position) {
+        for (PersonnageSecondaire perso : salle.getPersonnages()) {
+            Position pos = perso.getPosition();
+            if (pos != null && pos.equals(position)) {
+                return perso;
+            }
         }
+        return null;
     }
 
-        return false;
-    }
      /**
-     * Affiche une représentation de la salle case par case.
+     * Affiche une représentation de la salle case par case, avec des emojis.
      *
-     * <p>Les symboles sont {@code J} (joueur), {@code M} (monstre),
-     * {@code O} (objet), {@code #} (mur) et {@code .} (autre case).
-     * Lorsque plusieurs éléments occupent une même case, l'ordre de test
-     * dans la méthode détermine le symbole affiché.</p>
+     * <p>Chaque case montre, par ordre de priorité : le joueur (🧍), un monstre
+     * (emoji de son type), un objet (emoji de son type), un mur (🧱), un personnage
+     * secondaire (emoji de son type), la sortie (🏁) ou une case vide (🔲).
+     * Les bordures affichent les murs (🧱) et les portes (🚪 ouverte, ⛩ verrouillée).</p>
      *
      * @param s salle dont la carte doit être affichée
      * @param j joueur dont la position doit apparaître sur la carte
@@ -275,26 +337,15 @@ public class TextView implements Gameview {
                     System.out.print("🧍");
                 }
                 else if (s.getMonstre(p) != null) {
-                    System.out.print("👹");
+                    System.out.print(symboleMonstre(s.getMonstre(p)));
                 }
                 else if (s.getObjet(p) != null) {
-                    Objet obj = s.getObjet(p);
-                    if(obj.getNom().equals("Nourriture")){
-                        System.out.print("🍖");
-                    }else if(obj.getNom().equals("Clé")){
-                        System.out.print("🗝️");
-                    }else if(obj.getNom().equals("Trésor")){
-                        System.out.print("💎");
-                    }else if(obj.getNom().equals("Arme")){
-                        System.out.print("⚔️");
-                    }else{
-                        System.err.print("\uD83D\uDD32");
-                    }
+                    System.out.print(symboleObjet(s.getObjet(p)));
                 }
                 else if (s.getTypeCase(x, y) == TypeCase.MUR) {
                     System.out.print("🧱");
-                }else if (personnagePresent(s, p)) {
-                    System.out.print("🧙");
+                }else if (personnageEn(s, p) != null) {
+                    System.out.print(symbolePersonnage(personnageEn(s, p)));
                 }else if (maison != null
                         && s == maison.getSalleSortie()
                         && p.equals(maison.getPositionSortie())) {

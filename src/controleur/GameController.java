@@ -1,6 +1,8 @@
 package controleur;
 
 import combat.ResultatCombat;
+import java.util.ArrayList;
+import java.util.List;
 import jeu.AdventureGame;
 import objet.*;
 import personnage.Joueur;
@@ -28,7 +30,13 @@ public class GameController {
         afficherSituation();
 
         while (!model.estTermine()) {
-            traiterCommande(view.lireCommande());
+            String cmd = view.lireCommande();
+            if (cmd == null) {
+                // fin de l'entrée (Ctrl+D) : on arrête au lieu de boucler indéfiniment
+                view.afficherMessage("Fin de la saisie, partie interrompue.");
+                return;
+            }
+            traiterCommande(cmd);
         }
 
         view.afficherMessage("Fin du jeu !");
@@ -444,7 +452,9 @@ public class GameController {
             }else{
                 view.afficherMessage("Le monstre est mort !");
             }
-            
+
+            signalerTraitres(monstre);
+
             view.afficherJoueur(model.getJoueur());
             view.afficherCarte(
                 model.getJoueur().getSalleActuelle(),
@@ -453,6 +463,29 @@ public class GameController {
 
         } catch (IllegalArgumentException | IllegalStateException e) {
             view.afficherMessage(e.getMessage());
+        }
+    }
+
+    /**
+     * Si le combat continue alors que le monstre est mort, c'est que des traîtres
+     * (personnages secondaires ennemis révélés) du groupe attaquent encore le joueur :
+     * on le dit, sinon le joueur ne comprend pas pourquoi il ne peut plus se déplacer.
+     */
+    private void signalerTraitres(Monstre monstre) {
+        if (model.getMonstreEnCombat() == null) {
+            return;
+        }
+        List<String> noms = new ArrayList<>();
+        for (PersonnageSecondaire p : model.getJoueur().getGroupe()) {
+            if (p.estVivant() && p.estRevele() && !p.estAllie()) {
+                noms.add(p.getNom());
+            }
+        }
+        if (!noms.isEmpty() && !monstre.estVivant()) {
+            view.afficherMessage("Des traîtres de votre groupe vous attaquent : " + String.join(", ", noms)
+                    + ". Tapez \"attaquer\" pour les combattre.");
+        } else if (!noms.isEmpty()) {
+            view.afficherMessage("Traîtres révélés dans votre groupe : " + String.join(", ", noms) + ".");
         }
     }
 

@@ -10,12 +10,26 @@ public class Arme extends Objet {
     final private int degats;
     final private double precision;
     final private Random r;
+    final private TypeArme type;
 
     public Arme(String nom, String description, Position pos, int degats, double precision) {
         super(nom, description, pos);
         this.degats = degats;
         this.precision = precision;
         this.r = new Random();
+        this.type = null;
+    }
+
+    public Arme(TypeArme type, Position pos) {
+        super(type.getNom(), type.getDescription(), pos);
+        this.degats = type.getDegats();
+        this.precision = type.getPrecision();
+        this.r = new Random();
+        this.type = type;
+    }
+
+    public TypeArme getType() {
+        return type;
     }
 
     /**
@@ -26,6 +40,7 @@ public class Arme extends Objet {
         this.degats = Configuration.getDegatsSansArme();
         this.precision = Configuration.getProbabiliteTouche();
         this.r = new Random();
+        this.type = null;
     }
 
     /**

@@ -1,4 +1,3 @@
-
 import chargement.CarteInvalideException;
 import chargement.ChargeurMaisonTexte;
 import combat.CombatTourParTour;
@@ -65,6 +64,10 @@ class Main {
         while (maison == null) {
             System.out.println("Entrer le nom de la maison choisie :");
 
+            if (!saisieUtilisateur.hasNextLine()) {
+                // fin de l'entrée (Ctrl+D) pendant le choix de la maison
+                return;
+            }
             nomMaison = saisieUtilisateur.nextLine().trim();
 
             if (!cheminsMaisons.containsKey(nomMaison)) {
@@ -100,7 +103,9 @@ class Main {
         controller.demarrer();
 
         //message de fin de jeu
-        if (adventureGame.verifierVictoire()) {
+        if (!adventureGame.estTermine()) {
+            view.afficherMessage("Partie interrompue. À bientôt !");
+        } else if (adventureGame.verifierVictoire()) {
             view.afficherMessage("Vous avez gagné !");
         } else {
             view.afficherMessage("Vous avez perdu !");

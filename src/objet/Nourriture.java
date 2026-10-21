@@ -5,12 +5,23 @@ import salle.Position;
 
 public class Nourriture extends Objet {
     private final int pointsSoin;
+    private final TypeNourriture type;
 
     public Nourriture(String nom, String description, int pointsSoin, Position pos) {
         super(nom, description, pos);
         this.pointsSoin = pointsSoin;
+        this.type = null;
     }
 
+    public Nourriture(TypeNourriture type, Position pos) {
+        super(type.getNom(), type.getDescription(), pos);
+        this.pointsSoin = type.getPointsSoin();
+        this.type = type;
+    }
+
+    public TypeNourriture getType() {
+        return type;
+    }
     /**
      * Méthode pour consommer de la nourriture
      * @param p {@code Jouer}

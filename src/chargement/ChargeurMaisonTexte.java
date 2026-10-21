@@ -16,20 +16,10 @@ import java.util.List;
 import java.util.Map;
 import java.util.Random;
 import java.util.Set;
-import objet.Arme;
-import objet.Cle;
-import objet.Nourriture;
-import objet.Tresor;
-import personnage.Monstre;
-import personnage.PersonnageSecondaire;
-import salle.Maison;
-import salle.Porte;
-import salle.Position;
-import salle.Salle;
-import salle.TypeCase;
-import util.Camp;
-import util.Configuration;
-import util.Direction;
+import objet.*;
+import personnage.*;
+import salle.*;
+import util.*;
 
 public class ChargeurMaisonTexte implements ChargeurMaison {
     private static final boolean VERROUILLER_PORTES_AVEC_CLES = true;
@@ -40,6 +30,9 @@ public class ChargeurMaisonTexte implements ChargeurMaison {
     private static final Set<String> TYPES_CONNUS = new HashSet<>(Arrays.asList(
             "TERRAIN_LIBRE", "MUR", "PORTE", "FOOD", "CLE", "ARME", "TRESOR",
             "MONSTRE", "REVEIL", "SORTIE", "ESCALIER"));
+    /** Cases qui s'écrivent NOM:SOUS_TYPE (ex : FOOD:POMME, ARME:EPEE, MONSTRE:DRAGON). */
+    private static final Set<String> TYPES_AVEC_SOUS_TYPE = new HashSet<>(Arrays.asList(
+            "FOOD", "ARME", "MONSTRE"));
     private String chemin;
     private List<Etage> etages;
     private Maison maison;
@@ -156,13 +149,8 @@ public class ChargeurMaisonTexte implements ChargeurMaison {
                 ? Camp.ALLIE
                 : Camp.ENNEMI;
 
-        PersonnageSecondaire personnage =
-                new PersonnageSecondaire(
-                    "Compagnon " + (i + 1),
-                    Configuration.getPvJoueur(),
-                    new Arme(),
-                    camp
-                );
+        TypePersonnageSecondaire[] types = TypePersonnageSecondaire.values();
+        PersonnageSecondaire personnage = types[hasard.nextInt(types.length)].creer(camp);
 
         personnage.setPosition(p);
         salle.ajouterPersonnage(personnage);
@@ -242,9 +230,14 @@ public class ChargeurMaisonTexte implements ChargeurMaison {
             Etage etage = etages.get(e);
             for (int r = 0; r < etage.nbLignes; r++) {
                 for (int c = 0; c < etage.nbColonnes; c++) {
-                    if (!TYPES_CONNUS.contains(etage.type(r, c))) {
-                        throw new CarteInvalideException("Type de case inconnu \"" + etage.type(r, c) + "\" ("
+                    String type = etage.type(r, c);
+                    if (!TYPES_CONNUS.contains(base(type))) {
+                        throw new CarteInvalideException("Type de case inconnu \"" + type + "\" ("
                                 + position(e, r, c) + ").");
+                    }
+                    if (sousType(type) != null && !TYPES_AVEC_SOUS_TYPE.contains(base(type))) {
+                        throw new CarteInvalideException("La case " + base(type) + " n'accepte pas de sous-type (\""
+                                + type + "\", " + position(e, r, c) + ").");
                     }
                 }
             }
@@ -332,10 +325,16 @@ public class ChargeurMaisonTexte implements ChargeurMaison {
         Etage etage = etages.get(e);
         Salle salle = etage.salleDeCase[r][c];
         Position p = positionLocale(salle, r, c);
-        switch (etage.type(r, c)) {
+        String type = etage.type(r, c);
+        String sous = sousType(type);
+        switch (base(type)) {
             case "FOOD":
-                salle.ajouterObjet(new Nourriture( "Nourriture",
-                        "De quoi reprendre des forces.", SOIN_NOURRITURE, p), p);
+                if (sous == null) {
+                    salle.ajouterObjet(new Nourriture("Nourriture",
+                            "De quoi reprendre des forces.", SOIN_NOURRITURE, p), p);
+                } else {
+                    salle.ajouterObjet(valeur(TypeNourriture.class, sous, e, r, c).creer(p), p);
+                }
                 break;
             case "CLE":
                 Cle cle=new Cle("Clé", "Une clé qui ouvre une porte.", p);
@@ -343,16 +342,24 @@ public class ChargeurMaisonTexte implements ChargeurMaison {
                 clesParSalle.computeIfAbsent(salle, s -> new ArrayList<>()).add(cle.getId());
                 break;
             case "ARME":
-                salle.ajouterObjet(new Arme( "Arme", "Une arme.", p,
-                        DEGATS_ARME, Configuration.getProbabiliteTouche()), p);
+                if (sous == null) {
+                    salle.ajouterObjet(new Arme("Arme", "Une arme.", p,
+                            DEGATS_ARME, Configuration.getProbabiliteTouche()), p);
+                } else {
+                    salle.ajouterObjet(valeur(TypeArme.class, sous, e, r, c).creer(p), p);
+                }
                 break;
             case "TRESOR":
-                salle.ajouterObjet(new Tresor( "Trésor",
+                salle.ajouterObjet(new Tresor("Trésor",
                         "Le trésor de la maison.", p, VALEUR_TRESOR), p);
                 break;
             case "MONSTRE":
-                salle.ajouterMonstre(new Monstre("Monstre", Configuration.getPvMonstre(),
-                        new Arme(), AGRESSIVITE_MONSTRE), p);
+                if (sous == null) {
+                    salle.ajouterMonstre(new Monstre("Monstre", Configuration.getPvMonstre(),
+                            new Arme(), AGRESSIVITE_MONSTRE), p);
+                } else {
+                    salle.ajouterMonstre(valeur(TypeMonstre.class, sous, e, r, c).creer(p), p);
+                }
                 break;
             case "REVEIL":
                 if (maison.getSalleDepart() != null) {
@@ -481,6 +488,29 @@ public class ChargeurMaisonTexte implements ChargeurMaison {
         return new Position(c - o[0], r - o[1]);
     }
 
+    /** Partie avant ':' d'une case (FOOD:POMME -> FOOD). */
+    private String base(String type) {
+        int i = type.indexOf(':');
+        return (i < 0) ? type : type.substring(0, i);
+    }
+
+    /** Partie après ':' d'une case (FOOD:POMME -> POMME), ou {@code null} s'il n'y en a pas. */
+    private String sousType(String type) {
+        int i = type.indexOf(':');
+        return (i < 0) ? null : type.substring(i + 1);
+    }
+
+    /** Retrouve la valeur d'un enum à partir de son nom, ou signale une carte invalide. */
+    private <E extends Enum<E>> E valeur(Class<E> enumeration, String nom, int e, int r, int c)
+            throws CarteInvalideException {
+        try {
+            return Enum.valueOf(enumeration, nom);
+        } catch (IllegalArgumentException ex) {
+            throw new CarteInvalideException("Sous-type inconnu \"" + nom + "\" (" + position(e, r, c)
+                    + "). Valeurs possibles : " + Arrays.toString(enumeration.getEnumConstants()) + ".");
+        }
+    }
+
     /** Majuscules et sans accents, pour accepter CLÉ, clé, CLE, cle... */
     private String normaliser(String mot) {
         String sansAccents = Normalizer.normalize(mot, Normalizer.Form.NFD).replaceAll("\\p{M}", "");
@@ -568,12 +598,9 @@ public class ChargeurMaisonTexte implements ChargeurMaison {
             this.casesA.add(positionA);
         }
 
-        /** Vrai si la case p touche une des cases de cette porte (porte large). */
         boolean estCollee(Position p) {
             for (Position q : casesA) {
-                if (q.distance(p) <= 1) {
-                    return true;
-                }
+                if (q.distance(p) <= 1) { return true; }
             }
             return false;
         }

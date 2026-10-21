@@ -5,14 +5,27 @@ import static util.Camp.ALLIE;
 
 public class PersonnageSecondaire extends Personnage {
     final private Camp campReel;
+    final private TypePersonnageSecondaire type;
     private boolean campRevele;
+    
 
     public PersonnageSecondaire(String nom, int pointsVieMax, Arme armeEquipee, Camp campReel) {
         super(nom, pointsVieMax, armeEquipee);
         this.campReel = campReel;
         this.campRevele = false;
+        this.type = null;
     }
 
+    public PersonnageSecondaire(TypePersonnageSecondaire type, Camp campReel) {
+        super(type.getNom(), type.getPointsVie(), type.getArme().creer());
+        this.campReel = campReel;
+        this.campRevele = false;
+        this.type = type;
+    }
+
+    public TypePersonnageSecondaire getType() {
+        return type;
+    }
     /**
      * Permet de révéler le camp de ce personnage Secondaire
      */
@@ -33,5 +46,4 @@ public class PersonnageSecondaire extends Personnage {
      * @return {@code boolean}
      */
     public boolean estRevele() { return campRevele; }
-
 }
