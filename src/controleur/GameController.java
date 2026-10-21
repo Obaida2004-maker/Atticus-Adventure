@@ -104,6 +104,10 @@ public class GameController {
         }  else if (commande.startsWith("equiper ")) {
 
             traiterequiper(commande);
+        }else if (commande.equals("quitter")) {
+
+            view.afficherMessage("FIn du jeu !!");
+            System.exit(0);
         }else {
 
             view.afficherMessage("Commande inconnue !");
