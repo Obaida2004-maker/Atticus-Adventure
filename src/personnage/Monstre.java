@@ -1,8 +1,11 @@
 package personnage;
 
+
 import java.util.List;
 import java.util.concurrent.ThreadLocalRandom;
 import objet.Arme;
+import util.Configuration;
+
 
 public class Monstre extends Personnage {
     final private int agressivite;
@@ -15,7 +18,7 @@ public class Monstre extends Personnage {
     }
 
     public Monstre(TypeMonstre type) {
-        super(type.getNom(), type.getPointsVie(), type.getArme().creer());
+        super(type.getNom(), Configuration.getPvMonstre(), type.getArme().creer());
         this.agressivite = type.getAgressivite();
         this.type = type;
     }

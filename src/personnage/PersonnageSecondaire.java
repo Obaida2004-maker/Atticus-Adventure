@@ -2,6 +2,7 @@ package personnage;
 import objet.Arme;
 import util.Camp;
 import static util.Camp.ALLIE;
+import util.Configuration;
 
 public class PersonnageSecondaire extends Personnage {
     final private Camp campReel;
@@ -17,7 +18,7 @@ public class PersonnageSecondaire extends Personnage {
     }
 
     public PersonnageSecondaire(TypePersonnageSecondaire type, Camp campReel) {
-        super(type.getNom(), type.getPointsVie(), type.getArme().creer());
+        super(type.getNom(),Configuration.getPvJoueur(), type.getArme().creer());
         this.campReel = campReel;
         this.campRevele = false;
         this.type = type;

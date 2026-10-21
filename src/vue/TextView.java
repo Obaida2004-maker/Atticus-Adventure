@@ -101,7 +101,7 @@ public class TextView implements Gameview {
                              .append(",").append(p.getPosition().get_y()).append(")");
                 }
                 System.out.println("- " + emojiPersonnage(premier) + premier.getNom()
-                        + (memes.size() > 1 ? " x" + memes.size() : "") + " : " + positions);
+                        + (memes.size() > 1 ? " x" + memes.size() : "") + " : " + positions + " , PV: "+premier.getPointsVie());
 
             }
         }
@@ -217,7 +217,7 @@ public class TextView implements Gameview {
             Map<String, Integer> effectifs = new LinkedHashMap<>();
             for (PersonnageSecondaire g : groupe) {
                 String libelle = emojiPersonnage(g) + g.getNom()
-                        + (g.estRevele() ? (g.estAllie() ? " (allié)" : " (traître)") : "");
+                        + (g.estRevele() ? (g.estAllie() ? " (allié)" : " (traître)") : "")+" PV: "+g.getPointsVie();
                 effectifs.merge(libelle, 1, Integer::sum);
             }
             for (Map.Entry<String, Integer> e : effectifs.entrySet()) {

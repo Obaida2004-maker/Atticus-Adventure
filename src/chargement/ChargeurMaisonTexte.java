@@ -14,7 +14,6 @@ import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
-import java.util.Random;
 import java.util.Set;
 import objet.*;
 import personnage.*;
@@ -29,10 +28,10 @@ public class ChargeurMaisonTexte implements ChargeurMaison {
     private static final int AGRESSIVITE_MONSTRE = 1;
     private static final Set<String> TYPES_CONNUS = new HashSet<>(Arrays.asList(
             "TERRAIN_LIBRE", "MUR", "PORTE", "FOOD", "CLE", "ARME", "TRESOR",
-            "MONSTRE", "REVEIL", "SORTIE", "ESCALIER"));
+            "MONSTRE", "REVEIL", "SORTIE", "ESCALIER","PERSONNAGE"));
     /** Cases qui s'écrivent NOM:SOUS_TYPE (ex : FOOD:POMME, ARME:EPEE, MONSTRE:DRAGON). */
     private static final Set<String> TYPES_AVEC_SOUS_TYPE = new HashSet<>(Arrays.asList(
-            "FOOD", "ARME", "MONSTRE"));
+            "FOOD", "ARME", "MONSTRE","PERSONNAGE"));
     private String chemin;
     private List<Etage> etages;
     private Maison maison;
@@ -77,87 +76,9 @@ public class ChargeurMaisonTexte implements ChargeurMaison {
         maison = new Maison(nomDepuisChemin());
         creerSalles();
         creerPortes();
-        placerPersonnagesSecondaires();
         return maison;
     }
-    private void placerPersonnagesSecondaires() throws CarteInvalideException {
-        int nbr =Configuration.getNbPersonnageSecondaires();
-
-        List<Salle> sallesLibres=new ArrayList<>();
-        List<Position> positionsLibres=new ArrayList<>();
-
-        for (Salle salle : maison.getSalles()) {
-            for(int y=0;y<salle.getHauteur();y++){
-                for (int x=0;x<salle.getLargeur();x++)  {
-                    if(salle.getTypeCase(x, y)!=TypeCase.SOL){
-                        continue;
-                    }
-                    Position p=new Position(x, y);
-
-                    if(salle.getObjet(p)!=null || salle.getMonstre(p)!=null){
-                        continue;
-                    }
-
-                    if (salle == maison.getSalleDepart()&& p.equals(maison.getPositionDepart())) {
-                        continue;   
-                       
-                    }
-
-                    if(salle==maison.getSalleSortie() && p.equals(maison.getPositionSortie())){
-                        continue;
-                    }
-
-                    boolean occupe=false;
-
-                    for(PersonnageSecondaire autre : salle.getPersonnages()){
-                        if(p.equals(autre.getPosition())){
-                            occupe=true;
-                            break;
-                        }
-                    }
-
-                    if(occupe){
-                        continue;
-                    }
-
-                    sallesLibres.add(salle);
-                    positionsLibres.add(p);
-
-
-                }
-            }
-        }
-
-        if (nbr > positionsLibres.size()) {
-        throw new CarteInvalideException(
-            "Pas assez de cases libres pour "
-            + nbr + " personnages secondaires."
-        );
-    }
-
-    Random hasard = new Random(42);
-
-    // Créer les personnages
-    for (int i = 0; i < nbr; i++) {
-
-        int indice = hasard.nextInt(positionsLibres.size());
-
-        Salle salle = sallesLibres.remove(indice);
-        Position p = positionsLibres.remove(indice);
-
-        Camp camp = (i % 2 == 0)
-                ? Camp.ALLIE
-                : Camp.ENNEMI;
-
-        TypePersonnageSecondaire[] types = TypePersonnageSecondaire.values();
-        PersonnageSecondaire personnage = types[hasard.nextInt(types.length)].creer(camp);
-
-        personnage.setPosition(p);
-        salle.ajouterPersonnage(personnage);
-    }
-
-
-    }
+   
 
     private void reinitialiser() {
         etages.clear();
@@ -375,6 +296,38 @@ public class ChargeurMaisonTexte implements ChargeurMaison {
                 }
                 maison.definirSortie(salle, p);
                 break;
+            case "PERSONNAGE":
+                if (sous == null) {
+                throw new CarteInvalideException(
+                    "Format attendu : PERSONNAGE:TYPE:CAMP"
+                );
+            }
+
+            String[] parties = sous.split(":", -1);
+
+            if (parties.length != 2
+                    || parties[0].isEmpty()
+                    || parties[1].isEmpty()) {
+                throw new CarteInvalideException(
+                    "Personnage mal défini : " + type
+                );
+            }
+
+            TypePersonnageSecondaire typePersonnage =
+                valeur(TypePersonnageSecondaire.class,
+                    parties[0], e, r, c);
+
+            Camp camp =
+                valeur(Camp.class, parties[1], e, r, c);
+
+            PersonnageSecondaire personnage =
+                typePersonnage.creer(camp);
+
+            personnage.setPosition(p);
+
+            salle.ajouterPersonnage(personnage);
+
+            break;
             default:
                 break;
         }
