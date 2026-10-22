@@ -97,10 +97,7 @@ public class Salle {
     }
 
     public List<Objet> getObjets() {
-        List<Objet> liste = new ArrayList<>();
-        for (Objet element : objets) {
-            liste.add(element);
-        }
+        List<Objet> liste = new ArrayList<>(objets);
         return Collections.unmodifiableList(liste);
     }
 
@@ -190,7 +187,7 @@ public class Salle {
     /** Première porte dans cette direction, ou null. */
     public Porte getPorte(Direction d) {
         List<Porte> liste = portes.get(d);
-        return (liste == null || liste.isEmpty()) ? null : liste.get(0);
+        return (liste == null || liste.isEmpty()) ? null : liste.getFirst();
     }
 
     public Porte getPorte(Direction d, Position p) {
@@ -209,14 +206,14 @@ public class Salle {
 
     public List<Porte> getPortes(Direction d) {
         List<Porte> liste = portes.get(d);
-        return (liste == null) ? Collections.<Porte>emptyList() : Collections.unmodifiableList(liste);
+        return (liste == null) ? Collections.emptyList() : Collections.unmodifiableList(liste);
     }
 
     public Map<Direction, Porte> getPortes() {
         Map<Direction, Porte> premieres = new EnumMap<>(Direction.class);
         for (Map.Entry<Direction, List<Porte>> e : portes.entrySet()) {
             if (!e.getValue().isEmpty()) {
-                premieres.put(e.getKey(), e.getValue().get(0));
+                premieres.put(e.getKey(), e.getValue().getFirst());
             }
         }
         return Collections.unmodifiableMap(premieres);

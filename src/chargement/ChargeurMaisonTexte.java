@@ -24,7 +24,6 @@ public class ChargeurMaisonTexte implements ChargeurMaison {
     private static final boolean VERROUILLER_PORTES_AVEC_CLES = true;
     private static final int SOIN_NOURRITURE = 10;
     private static final int DEGATS_ARME = 5;
-    private static final int VALEUR_TRESOR = 100;
     private static final int AGRESSIVITE_MONSTRE = 1;
     private static final Set<String> TYPES_CONNUS = new HashSet<>(Arrays.asList(
             "TERRAIN_LIBRE", "MUR", "PORTE", "FOOD", "CLE", "ARME", "TRESOR",
@@ -112,7 +111,7 @@ public class ChargeurMaisonTexte implements ChargeurMaison {
         }
 
         String[] mots = l.split("\\s+");
-        Etage courant = etages.isEmpty() ? null : etages.get(etages.size() - 1);
+        Etage courant = etages.isEmpty() ? null : etages.getLast();
 
         if (courant == null || courant.complet()) {
             String aide = (courant == null) ? "" : " (ou trop de cases dans la carte précédente)";
@@ -272,7 +271,7 @@ public class ChargeurMaisonTexte implements ChargeurMaison {
                 break;
             case "TRESOR":
                 salle.ajouterObjet(new Tresor("Trésor",
-                        "Le trésor de la maison.", p, VALEUR_TRESOR), p);
+                        "Le trésor de la maison.", p), p);
                 break;
             case "MONSTRE":
                 if (sous == null) {

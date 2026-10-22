@@ -91,10 +91,10 @@ public class TextView implements Gameview {
                 parNom.computeIfAbsent(p.getNom(), k -> new ArrayList<>()).add(p);
             }
             for (List<PersonnageSecondaire> memes : parNom.values()) {
-                PersonnageSecondaire premier = memes.get(0);
+                PersonnageSecondaire premier = memes.getFirst();
                 StringBuilder positions = new StringBuilder();
                 for (PersonnageSecondaire p : memes) {
-                    if (positions.length() > 0) {
+                    if (!positions.isEmpty()) {
                         positions.append(", ");
                     }
                     positions.append("(").append(p.getPosition().get_x())
