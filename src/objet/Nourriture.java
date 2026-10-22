@@ -22,6 +22,9 @@ public class Nourriture extends Objet {
     public TypeNourriture getType() {
         return type;
     }
+    public int getPv() {
+        return pointsSoin;
+    }
     /**
      * Méthode pour consommer de la nourriture
      * @param p {@code Jouer}

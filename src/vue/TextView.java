@@ -62,11 +62,15 @@ public class TextView implements Gameview {
                 Objet objet = element;
                 Position position = element.getPosition();
 
-                System.out.println(
+                System.out.print(
                     "- " + emojiObjet(objet) + objet.getNom()
                     + " : (" + position.get_x()
                     + ", " + position.get_y() + ")"
                 );
+                if(element instanceof Nourriture){
+                    System.out.print(" ,PV: "+((Nourriture) element).getPv());
+                }
+                System.out.println();
             }
         }
 
@@ -412,7 +416,13 @@ public class TextView implements Gameview {
         this.afficherMessage("====== INVENTAIRE ======");
 
         for (Objet objet : j.getSac().getObjets()) {
-            this.afficherMessage("- " + objet.getNom());
+            if(objet instanceof Nourriture){
+
+                this.afficherMessage("- " + objet.getNom()+" ,PV: "+((Nourriture) objet).getPv());
+            }else{
+
+                this.afficherMessage("- " + objet.getNom());
+            }
         }
 
         this.afficherMessage("========================");
