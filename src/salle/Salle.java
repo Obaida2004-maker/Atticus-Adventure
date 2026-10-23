@@ -11,20 +11,24 @@ import personnage.Monstre;
 import personnage.PersonnageSecondaire;
 import util.Direction;
 
+/**
+ * Salle de la maison : une grille de cases (sol ou mur) contenant des objets,
+ * des monstres, des personnages secondaires et des portes.
+ */
+
 public class Salle {
     private String id;
     private String nom;
     private String description;
     private int largeur;
     private int hauteur;
-    private TypeCase[][] grille; // grille[y][x]
+    private TypeCase[][] grille;
     private List<Objet> objets  = new ArrayList<>();
     private Map<Monstre, Position> monstres = new LinkedHashMap<>();
     private List<PersonnageSecondaire> personnages = new ArrayList<>();
     private Map<Direction, List<Porte>> portes = new EnumMap<>(Direction.class);
-    private int etage; // numéro de l'étage (0 = rez-de-chaussée)
+    private int etage; 
 
-    /** Salle d'une seule case libre (utile pour les tests). */
     public Salle(String id, String nom, String description) {
         this(id, nom, description, 1, 1);
     }
@@ -46,9 +50,7 @@ public class Salle {
             }
         }
     }
-
-    // ---------- Grille ----------
-
+ 
     public int getLargeur() {
         return largeur;
     }
@@ -72,9 +74,6 @@ public class Salle {
         grille[y][x] = type;
     }
 
-    // ---------- Objets ----------
-
-    /** Ajoute l'objet à la position (0, 0). Préférer ajouterObjet(o, position). */
     public void ajouterObjet(Objet o) {
         ajouterObjet(o, new Position(0, 0));
     }
@@ -88,11 +87,7 @@ public class Salle {
 
     public boolean retirerObjet(Objet o) {
         boolean retire = objets.removeIf(element -> element == o);
-
-        if (retire) {
-            o.setPosition(null);
-        }
-
+        if (retire) { o.setPosition(null); }
         return retire;
     }
 
@@ -116,9 +111,7 @@ public class Salle {
 
     private boolean contientObjet(Objet o) {
         for (Objet element : objets) {
-            if (element == o) {
-                return true;
-            }
+            if (element == o) { return true; }
         }
         return false;
     }

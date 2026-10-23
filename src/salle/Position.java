@@ -3,6 +3,9 @@ package salle;
 import java.util.Objects;
 import util.*;
 
+/**
+ * Position (x, y) d'une case dans la grille d'une salle.
+ */ 
 
 public class Position {
     private int x;
@@ -13,27 +16,14 @@ public class Position {
         this.y=y;
     }
 
-    /**
-     * Renvoie la position x
-     * @return {@code int}
-     */
     public int  get_x(){
         return this.x;
     }
 
-    /**
-     * Renvoie la position y
-     * @return {@code int}
-     */
     public int  get_y(){
         return this.y;
     }
 
-    /**
-     * Modifie la position de 1 dans la direction fournie
-     * @param d {@code Direction}
-     * @return {@code Position}
-     */
     public Position deplacer(Direction d){
         int nouveauX = this.x;
         int nouveauY = this.y;
@@ -61,21 +51,10 @@ public class Position {
         return new Position(nouveauX,nouveauY);
     }
 
-    /**
-     * calcule la distance entre cette position et celle fournie
-     * @param other {@code Position}
-     * @return {@code int}
-     */
     public int distance(Position other){
         return Math.abs(this.x-other.x)+Math.abs(this.y-other.y);
     }
 
-    /**
-     * Vérifie l'égalité de 2 positions
-     * @param  obj {@code Object}
-     * @return {@code boolean}
-     */
-    @Override 
     public boolean equals(Object obj){
         if ((obj instanceof Position)){
             Position p=(Position) obj;
@@ -86,9 +65,7 @@ public class Position {
 
     /**
      * Renvoie le hash des positions x et y
-     * @return {@code int}
      */
-    @Override 
     public int hashCode(){
         return Objects.hash(this.x,this.y);
     }

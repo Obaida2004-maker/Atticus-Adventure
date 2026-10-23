@@ -20,6 +20,15 @@ import personnage.*;
 import salle.*;
 import util.*;
 
+/**
+ * Chargeur qui construit une Maison à partir d'un fichier texte.
+ *
+ * Le fichier décrit un ou plusieurs étages : une ligne de dimensions (hauteur
+ * largeur), puis un type de case par cellule (MUR, PORTE, FOOD, CLE, ARME, TRESOR,
+ * MONSTRE, PERSONNAGE, REVEIL, SORTIE, ESCALIER, TERRAIN_LIBRE). Les cases contiguës
+ * forment des salles, les cases PORTE et ESCALIER les relient, et les portes sont
+ * verrouillées avec les clés trouvées dans les salles déjà atteintes.
+ */
 public class ChargeurMaisonTexte implements ChargeurMaison {
     private static final boolean VERROUILLER_PORTES_AVEC_CLES = true;
     private static final int SOIN_NOURRITURE = 10;
@@ -37,6 +46,7 @@ public class ChargeurMaisonTexte implements ChargeurMaison {
     private Map<Salle, int[]> origine;
     private Map<Salle, List<String>> clesParSalle;
 
+    /** Crée un chargeur pour le fichier de carte indiqué.*/
     public ChargeurMaisonTexte(String chemin) {
         this.chemin = chemin;
         this.etages = new ArrayList<>();
@@ -45,10 +55,13 @@ public class ChargeurMaisonTexte implements ChargeurMaison {
         this.clesParSalle = new HashMap<>();
     }
 
+    /* Crée un chargeur sans chemin */
     public ChargeurMaisonTexte() {
         this(null);
     }
 
+    /* Lit le fichier, vérifie que chaque étage est complet, puis crée les salles
+     * (avec leur contenu) et les portes de la maison. */
     public Maison charger(String chemin) throws CarteInvalideException {
         if (chemin == null) {
             throw new CarteInvalideException("Aucun fichier de carte indiqué.");
@@ -79,6 +92,7 @@ public class ChargeurMaisonTexte implements ChargeurMaison {
     }
    
 
+    /* Vide l'état interne pour pouvoir charger une nouvelle carte.*/
     private void reinitialiser() {
         etages.clear();
         maison = null;
@@ -86,6 +100,7 @@ public class ChargeurMaisonTexte implements ChargeurMaison {
         clesParSalle.clear();
     }
 
+    /* Lit toutes les lignes du fichier en UTF-8 (en ISO-8859-1 si l'encodage est invalide). */
     private List<String> lireFichier() throws CarteInvalideException {
         try {
             try {
@@ -99,6 +114,10 @@ public class ChargeurMaisonTexte implements ChargeurMaison {
         }
     }
 
+    /**
+     * Analyse une ligne du fichier après suppression du BOM, des commentaires
+     * et des espaces. Elle contient soit les dimensions d'une nouvelle carte (étage),
+     * soit des types de cases qui sont ajoutés à l'étage en cours de lecture. */
     private void analyserCase(String ligne) throws CarteInvalideException {
         String l = ligne.replace("﻿", "");
         int commentaire = l.indexOf('#');
@@ -145,6 +164,9 @@ public class ChargeurMaisonTexte implements ChargeurMaison {
         }
     }
 
+    /**
+     * Crée les salles de la maison : vérifie les types de cases, regroupe les cases
+     * contiguës (ni mur ni porte) en salles, puis place le contenu de chaque case. */
     private void creerSalles() throws CarteInvalideException {
         for (int e = 0; e < etages.size(); e++) {
             Etage etage = etages.get(e);
@@ -197,6 +219,11 @@ public class ChargeurMaisonTexte implements ChargeurMaison {
         }
     }
 
+    /**
+     * Crée une salle à partir de la zone de cases contiguës contenant la case (r0, c0),
+     * par parcours en profondeur. La salle a la taille du rectangle englobant la zone ;
+     * les cases hors de la zone sont des murs.
+     */
     private void creerUneSalle(int e, int r0, int c0, int numero, boolean[][] vu) {
         Etage etage = etages.get(e);
         int[][] voisins = {{-1, 0}, {1, 0}, {0, -1}, {0, 1}};
@@ -241,6 +268,10 @@ public class ChargeurMaisonTexte implements ChargeurMaison {
         maison.ajouterSalle(salle);
     }
 
+    /**
+     * Place dans sa salle le contenu de la case (r, c) : nourriture, clé, arme, trésor,
+     * monstre ou personnage secondaire, ou définit le départ (REVEIL) ou la sortie (SORTIE).
+     */
     private void placerContenu(int e, int r, int c) throws CarteInvalideException {
         Etage etage = etages.get(e);
         Salle salle = etage.salleDeCase[r][c];
@@ -333,6 +364,11 @@ public class ChargeurMaisonTexte implements ChargeurMaison {
     }
 
 
+    /**
+     * Crée les portes de la maison : les cases PORTE entre deux salles voisines et les
+     * escaliers entre deux étages. Les portes sont ensuite verrouillées avec des clés
+     * (si cette option est activée) puis enregistrées dans les deux salles qu'elles relient.
+     */
     private void creerPortes() throws CarteInvalideException {
         List<DefPorte> defs = new ArrayList<>();
 
@@ -435,6 +471,9 @@ public class ChargeurMaisonTexte implements ChargeurMaison {
         }
     }
 
+    /**
+     * Convertit une case de la carte en position dans la grille de la salle.
+    */
     private Position positionLocale(Salle s, int r, int c) {
         int[] o = origine.get(s);
         return new Position(c - o[0], r - o[1]);
@@ -469,10 +508,16 @@ public class ChargeurMaisonTexte implements ChargeurMaison {
         return sansAccents.toUpperCase();
     }
 
+    /**
+     * Indique si une case appartient à l'intérieur d'une salle (ni mur ni porte).
+     */
     private boolean estEspace(String type) {
         return !type.equals("MUR") && !type.equals("PORTE");
     }
 
+    /**
+     * Construit un identifiant de la forme {@code prefixe_étage_ligne_colonne}.
+     */
     private String identifiant(String prefixe, int e, int r, int c) {
         return prefixe + "_" + e + "_" + r + "_" + c;
     }
@@ -482,6 +527,9 @@ public class ChargeurMaisonTexte implements ChargeurMaison {
         return (etages.size() > 1) ? " de l'étage " + e : "";
     }
 
+    /**
+     * Décrit l'emplacement d'une case pour les messages d'erreur (étage, ligne, colonne).
+     */
     private String position(int e, int r, int c) {
         return ((etages.size() > 1) ? "étage " + e + ", " : "") + "ligne " + r + ", colonne " + c;
     }
@@ -500,31 +548,47 @@ public class ChargeurMaisonTexte implements ChargeurMaison {
         final List<String> cases = new ArrayList<>();
         Salle[][] salleDeCase;
 
+        /**
+         * Crée une carte vide de la taille indiquée. */
         Etage(int nbLignes, int nbColonnes) {
             this.nbLignes = nbLignes;
             this.nbColonnes = nbColonnes;
         }
 
+        /** le nombre total de cases attendues (lignes x colonnes) */
         int attendues() {
             return nbLignes * nbColonnes;
         }
 
+    
         boolean complet() {
             return cases.size() == attendues();
         }
 
+        /**
+         * Renvoie le type de la case (r, c).
+        */
         String type(int r, int c) {
             return cases.get(r * nbColonnes + c);
         }
 
+        /**
+         * Indique si (r, c) est une case de la carte.
+       */
         boolean dans(int r, int c) {
             return r >= 0 && r < nbLignes && c >= 0 && c < nbColonnes;
         }
 
+        /**
+         * Renvoie la salle à laquelle appartient la case (r, c).
+         */
         Salle salleVoisine(int r, int c) {
             return dans(r, c) ? salleDeCase[r][c] : null;
         }
 
+        /**
+         * Indique si la case (r, c) est un escalier.
+         */
         boolean estEscalier(int r, int c) {
             return dans(r, c) && type(r, c).equals("ESCALIER");
         }
@@ -540,6 +604,9 @@ public class ChargeurMaisonTexte implements ChargeurMaison {
         final List<Position> casesA = new ArrayList<>();
         String cle;
 
+        /**
+         * Crée la définition d'une porte entre deux salles.
+         */
         DefPorte(Salle a, Salle b, Direction dir, Position positionA, Position positionB) {
             this.a = a;
             this.b = b;
@@ -550,6 +617,9 @@ public class ChargeurMaisonTexte implements ChargeurMaison {
             this.casesA.add(positionA);
         }
 
+        /**
+         * Indique si la position est adjacente à une case de cette porte (porte large).
+         */
         boolean estCollee(Position p) {
             for (Position q : casesA) {
                 if (q.distance(p) <= 1) { return true; }

@@ -4,6 +4,10 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 
+/**
+ * Maison dans laquelle se déroule l'aventure : un ensemble de salles reliées par des portes,
+ * avec un point de départ pour le joueur et une sortie.
+ */
 public class Maison {
     private String nom;
     private List<Salle> salles = new ArrayList<>();
@@ -41,6 +45,9 @@ public class Maison {
         this.positionDepart = p;
     }
 
+    /**
+     * Définit la sortie de la maison et crée la porte de sortie correspondante.
+     */
     public void definirSortie(Salle s, Position p) {
         this.salleSortie = s;
         this.positionSortie = p;

@@ -2,6 +2,12 @@ package salle;
 
 import objet.Cle;
 
+/**
+ * Porte reliant deux salles (ou deux étages dans le cas d'un escalier).
+ *
+ * Elle peut être verrouillée et ne s'ouvre alors qu'avec la clé correspondante.
+ */
+
 public class Porte {
     private boolean verrouille;
     private String cleRequise;
@@ -24,7 +30,7 @@ public class Porte {
         this(salleA, null, salleB, null, cleRequise);
     }
 
-    public Porte(Salle salleA, Salle salleB) { //par défaut
+    public Porte(Salle salleA, Salle salleB) { 
         this(salleA, salleB, null);
     }
 
