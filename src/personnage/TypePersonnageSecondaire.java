@@ -3,6 +3,11 @@ package personnage;
 import objet.TypeArme;
 import util.Camp;
 
+/**
+ * Types de personnages secondaires prédéfinis (paysan, ninja, archer, mage, chevalier),
+ * avec leur arme et leur emoji.
+ */
+
 public enum TypePersonnageSecondaire {
     PAYSAN("Paysan",  TypeArme.GROS_GOURDIN, "🧑"),
     NINJA("Ninja",  TypeArme.DAGUE, "🥷"),

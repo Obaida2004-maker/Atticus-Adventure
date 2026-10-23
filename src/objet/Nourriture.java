@@ -3,6 +3,10 @@ package objet;
 import personnage.Joueur;
 import salle.Position;
 
+/**
+ * Objet que le joueur peut consommer pour regagner des points de vie.
+ */
+
 public class Nourriture extends Objet {
     private final int pointsSoin;
     private final TypeNourriture type;

@@ -3,6 +3,10 @@ package objet;
 import salle.Porte;
 import salle.Position;
 
+/**
+ * Clé permettant d'ouvrir une porte verrouillée. Elle est consommée à l'ouverture.
+ */
+
 public class Cle extends Objet {
     public Cle(String nom, String description, Position pos) {
         super(nom, description, pos);
