@@ -1,10 +1,15 @@
 package objet;
 
 import java.util.Random;
-import objet.*;
 import salle.Position;
 import util.Configuration;
 
+/**
+ * Arme utilisable par un personnage.
+ *
+ * <p>Chaque attaque touche avec une probabilité égale à la précision de l'arme,
+ * et inflige alors ses dégâts.</p>
+ */
 
 public class Arme extends Objet {
     final private int degats;

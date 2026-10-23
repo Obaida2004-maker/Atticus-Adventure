@@ -6,6 +6,9 @@ import java.util.concurrent.ThreadLocalRandom;
 import objet.Arme;
 import util.Configuration;
 
+/**
+ * Monstre que le joueur peut combattre. Il choisit ses cibles parmi le joueur et ses alliés.
+ */
 
 public class Monstre extends Personnage {
     final private int agressivite;

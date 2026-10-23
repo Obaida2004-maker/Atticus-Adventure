@@ -3,6 +3,11 @@ package personnage;
 import objet.TypeArme;
 import salle.Position;
 
+/**
+ * Types de monstres prédéfinis (gobelin, squelette, loup-garou, vampire, troll, dragon),
+ * avec leur arme, leur agressivité et leur emoji.
+ */
+
 public enum TypeMonstre {
     GOBELIN("Gobelin",  TypeArme.POIGNARD_GOBELIN, 1, "👺"),
     SQUELETTE("Squelette",  TypeArme.LAME_ROUILLEE, 2, "💀"),

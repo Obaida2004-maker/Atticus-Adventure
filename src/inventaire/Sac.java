@@ -4,6 +4,13 @@ import java.util.List;
 import objet.*;
 import util.Configuration;
 
+/**
+ * Sac à dos du joueur.
+ *
+ * <p>Il contient des objets, dans la limite d'une capacité définie par la
+ * {@code Configuration}.</p>
+ */
+
 public class Sac {
     private final int capacite;
     private final List<Objet> objets;

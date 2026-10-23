@@ -2,6 +2,11 @@ package objet;
 
 import salle.Position;
 
+/**
+ * Types de nourriture prédéfinis, pour le joueur
+ * avec leurs points de soin et leur emoji.
+ */
+
 public enum TypeNourriture {
     POMME("Pomme", "Une pomme croquante.", 3, "🍎"),
     PAIN("Pain", "Un morceau de pain rassis.", 5, "🍞"),

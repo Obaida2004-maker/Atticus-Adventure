@@ -4,6 +4,12 @@ import util.Camp;
 import static util.Camp.ALLIE;
 import util.Configuration;
 
+/**
+ * Personnage que le joueur peut recruter.
+ *
+ * <p>Il est allié ou ennemi, mais son camp n'est révélé qu'au premier combat :
+ * un ennemi recruté devient alors un traître qui attaque le joueur.</p>
+ */
 public class PersonnageSecondaire extends Personnage {
     final private Camp campReel;
     final private TypePersonnageSecondaire type;

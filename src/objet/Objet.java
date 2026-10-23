@@ -2,6 +2,12 @@ package objet;
 
 import salle.Position;
 
+/**
+ * Objet du jeu, posé dans une salle ou rangé dans le sac.
+ *
+ * <p>Chaque objet a un identifiant unique, un nom, une description et une position.</p>
+ */
+
 public abstract class Objet {
     private final String id;
     private final String nom;

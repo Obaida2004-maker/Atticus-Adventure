@@ -11,6 +11,14 @@ import salle.TypeCase;
 import util.Configuration;
 import util.Direction;
 
+/**
+ * Personnage contrôlé par le joueur.
+ *
+ * <p>Il se déplace de salle en salle, ramasse et dépose des objets dans son sac,
+ * équipe des armes, se soigne, ouvre des portes avec des clés et recrute des
+ * personnages secondaires dans son groupe.</p>
+ */
+
 public class Joueur extends Personnage {
     final private Sac sac;
     private Salle salleActuelle;
