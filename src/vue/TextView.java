@@ -235,7 +235,11 @@ public class TextView implements Gameview {
             System.out.println("Sac vide !");
         } else {
             for (Objet elem : j.getSac().getObjets()) {
-                System.out.println("-"+elem.getNom());
+                System.out.print("-"+elem.getNom());
+                if(elem instanceof Nourriture){
+                    System.out.print(" ,PV: "+((Nourriture) elem).getPv());
+                }
+                System.out.println("");
             }
         }
 
