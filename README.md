@@ -145,4 +145,4 @@ Les noms exacts des objets et des personnages dépendent des éléments présent
 
 ## 8. Documentation utilisateur
 
-Le document **`documentation_utilisateur.pdf`**, fourni avec le rendu, présente les règles du jeu, les symboles utilisés pour afficher les salles et l’ensemble des commandes nécessaires pour jouer.
+Le document **`Guide_utilisateur.pdf`**, fourni avec le rendu, présente les règles du jeu, les symboles utilisés pour afficher les salles et l’ensemble des commandes nécessaires pour jouer.
