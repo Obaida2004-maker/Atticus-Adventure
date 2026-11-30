@@ -10,7 +10,10 @@ compiler:
 run: compiler 
 	java -cp $(OUT) Main
 
+run-gui: compiler
+	java -cp $(OUT) MainGraphique
+
 clean:
 	rm -rf $(OUT)
 
-.PHONY : compiler run clean	
+.PHONY : compiler run run-gui clean

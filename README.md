@@ -146,3 +146,23 @@ Les noms exacts des objets et des personnages dépendent des éléments présent
 ## 8. Documentation utilisateur
 
 Le document **`Guide_utilisateur.pdf`**, fourni avec le rendu, présente les règles du jeu, les symboles utilisés pour afficher les salles et l’ensemble des commandes nécessaires pour jouer.
+
+## 9. Interface graphique (partie optionnelle)
+
+Une interface graphique **Java Swing** est disponible en complément de la version terminal. Elle utilise uniquement le JDK 21, sans bibliothèque supplémentaire, et se lance depuis la racine du projet :
+
+```bash
+make run-gui
+```
+
+Une session de bureau avec un écran est nécessaire. L’écran d’accueil permet de choisir une maison, puis la fenêtre de jeu présente la carte de la salle, le joueur, son inventaire et les interactions disponibles. Les déplacements se font avec les **flèches** ou **ZQSD** ; les boutons permettent d’effectuer les actions du jeu.
+
+- **Souris** : sélectionner un élément pour l’examiner, ou cliquer une case libre voisine pour se déplacer.
+- **E** : effectuer l’action proposée sur la sélection ; **Espace** : jouer le prochain tour d’un combat.
+- **I** : ouvrir le sac pour équiper une arme, consommer de la nourriture ou déposer un objet.
+- **Page précédente / Page suivante** : monter ou descendre lorsqu’on se trouve sur un escalier.
+- **Entrée** : saisir une commande libre ; **Échap** : ouvrir le menu ; **F1** ou **?** : afficher l’aide.
+
+Le carnet conserve les événements et les résultats des combats. Les salles découvertes restent consultables pendant l’exploration. Dans une petite fenêtre, les boutons **Personnage** et **Carnet** donnent accès aux panneaux détaillés pour conserver une carte lisible.
+
+Le point d’entrée graphique est `src/MainGraphique.java` et les composants d’affichage se trouvent dans `src/graphique/`. Cette interface réutilise le modèle et le contrôleur existants. La commande `make run` continue de lancer la version terminal.
