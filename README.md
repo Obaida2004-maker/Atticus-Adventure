@@ -1,11 +1,14 @@
 # Les Aventures d’Atticus — Jeu d’aventure
 
 **TP d’Analyse, Conception et Programmation Orientée Objet — Ensimag 2A (2026)**  
-**Rendu intermédiaire — 23 octobre 2026**
+**Rendu final — 5 décembre 2026**
 
 ## 1. Présentation du projet
 
-Ce projet est un jeu d’aventure développé en Java avec une interface textuelle. Le joueur explore une maison composée de plusieurs salles reliées par des portes, dont certaines nécessitent une clé. Au fil de l’exploration, il peut ramasser des objets, équiper des armes, se soigner, combattre des monstres et recruter des personnages secondaires.
+Ce projet est un jeu d’aventure développé en Java, 
+reposant sur une architecture MVC (Modèle – Vue – Contrôleur).
+Il propose une interface textuelle et une interface graphique 
+Java Swing qui partagent le même modèle et le même contrôleur. Le joueur explore une maison composée de plusieurs salles reliées par des portes, dont certaines nécessitent une clé. Au fil de l’exploration, il peut ramasser des objets, équiper des armes, se soigner, combattre des monstres et recruter des personnages secondaires.
 
 **Le but du jeu est de trouver le trésor, rejoindre la sortie et rester en vie.**
 
@@ -39,6 +42,14 @@ Pour supprimer les fichiers compilés :
 make clean
 ```
 
+Pour compiler et lancer le jeu en mode graphique :
+
+```bash
+make run-gui
+```
+
+Une session graphique est nécessaire pour utiliser cette version.
+
 Les classes compilées sont placées dans le dossier `out/`, créé par le Makefile.
 
 Au démarrage, le jeu affiche les maisons disponibles. Il suffit de saisir le nom de la maison souhaitée, par exemple :
@@ -55,8 +66,18 @@ puis d’appuyer sur **Entrée** pour commencer l’aventure.
 poo_projetct/
 ├── Makefile                    # Compilation, lancement et nettoyage
 ├── README.md                   # Présentation et instructions
+├── Docs/                       # Documentation et rapports
+│   ├── Rapport_final_POO.pdf    # Rapport final
+│   ├── Rapport_intermediaire.pdf
+│   ├── Guide_utilisateur.pdf
+│   ├── Diagramme_de_classe.jpg
+│   ├── 2_c_diagramme_classes.pdf
+│   ├── 2_D.pdf
+│   └── 2_a_b.pdf
 ├── src/
-│   ├── main.java               # Point d’entrée (classe Main)
+│   ├── main.java               # Point d’entrée textuel
+│   ├── MainGraphique.java      # Point d’entrée graphique
+│   ├── graphique/              # Interface graphique Java Swing
 │   ├── chargement/             # Lecture des fichiers de maisons
 │   ├── combat/                 # Stratégie et résultats des combats
 │   ├── controleur/             # Traitement des commandes du joueur
@@ -67,7 +88,7 @@ poo_projetct/
 │   ├── personnage/             # Joueur, monstres et compagnons
 │   ├── salle/                  # Maison, salles, portes et positions
 │   ├── util/                   # Configuration et types communs
-│   └── vue/                    # Affichage dans le terminal
+│   └── vue/                    # Interface commune et vue textuelle
 ```
 
 ### Principales classes
@@ -86,6 +107,11 @@ poo_projetct/
 | `StrategieCombat`, `CombatTourParTour` | Définissent et implémentent le déroulement des combats. |
 | `ResultatCombat`, `EtatCombat` | Représentent les résultats et l’état d’un combat. |
 | `Configuration` | Regroupe les paramètres de points de vie, d’inventaire et de combat. |
+| `MainGraphique` | Point d’entrée de la version graphique. |
+| `GraphicalView` | Implémentation graphique de l’interface Gameview. |
+| `AccueilPanel` | Interface de sélection de la maison. |
+| `CartePanel` | Affichage graphique de la carte. |
+| `Symboles`, `Theme` | Gestion des symboles et de l’apparence graphique. |
 
 ## 5. Maisons disponibles
 
@@ -143,9 +169,18 @@ Les noms exacts des objets et des personnages dépendent des éléments présent
 
 **Fin de partie.** Le joueur gagne lorsqu’il atteint la sortie en vie après avoir obtenu le trésor. Si ses points de vie tombent à zéro, il perd la partie.
 
-## 8. Documentation utilisateur
+## 8. Documentation du projet
 
-Le document **`Guide_utilisateur.pdf`**, fourni avec le rendu, présente les règles du jeu, les symboles utilisés pour afficher les salles et l’ensemble des commandes nécessaires pour jouer.
+Le dossier `Docs/` contient les documents suivants :
+
+- `Guide_utilisateur.pdf` : règles du jeu, symboles et commandes.
+- `Rapport_intermediaire.pdf` : présentation de la conception initiale.
+- `Rapport_final_POO.pdf` : architecture MVC, diagrammes UML
+  et présentation de l’interface graphique.
+- `Diagramme_de_classe.jpg` : diagramme de classes en haute résolution.
+- `2_c_diagramme_classes.pdf` : diagramme de classes détaillé.
+- `2_D.pdf` : diagramme de séquence.
+- `2_a_b.pdf` : documentation complémentaire sur l’architecture MVC.
 
 ## 9. Interface graphique (partie optionnelle)
 
